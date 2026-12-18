@@ -1,5 +1,5 @@
 import 'package:injectable/injectable.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 abstract class VaultRemoteDataSource {
   Future<Map<String, dynamic>> sync({

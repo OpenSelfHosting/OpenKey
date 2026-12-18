@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
 class AboutAppPage extends StatelessWidget {

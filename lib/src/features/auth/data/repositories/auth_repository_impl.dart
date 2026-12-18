@@ -4,8 +4,8 @@ import 'dart:typed_data';
 import 'package:cryptography/cryptography.dart';
 import 'package:drift/drift.dart';
 import 'package:injectable/injectable.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 @LazySingleton(as: AuthRepository)
 class AuthRepositoryImpl implements AuthRepository {
@@ -121,12 +121,18 @@ class AuthRepositoryImpl implements AuthRepository {
         saltBase64: saltB64,
       );
 
+      await OpenKeyProduct.current.onCredentialsApplied(
+        email: normalized,
+        masterPassword: masterPassword,
+      );
+
       return const Right(null);
     } catch (e) {
       if (createdId != null) {
         await _discardNewAccount(accountId: createdId, previousId: previousId);
       }
       _session.lock();
+      OpenKeyProduct.current.onServerUserChanged(_metadata.serverUserId);
       return Left(FailureMessage(e.toString()));
     }
   }
@@ -148,6 +154,8 @@ class AuthRepositoryImpl implements AuthRepository {
       } else {
         await _metadata.clearVault();
       }
+      OpenKeyProduct.current.onServerUserChanged(_metadata.serverUserId);
+      await OpenKeyProduct.current.onAccountScopeChanged();
       return const Right(null);
     } catch (e) {
       return Left(FailureMessage(e.toString()));
@@ -217,6 +225,7 @@ class AuthRepositoryImpl implements AuthRepository {
         refreshToken: refresh,
         serverUserId: userId,
       );
+      OpenKeyProduct.current.onServerUserChanged(userId);
 
       final me = await _remote.me();
       final wrapped = me['encrypted_vault_key'] as String?;
@@ -273,30 +282,39 @@ class AuthRepositoryImpl implements AuthRepository {
         saltBase64: meSalt,
       );
 
+      await OpenKeyProduct.current.onCredentialsApplied(
+        email: normalized,
+        masterPassword: masterPassword,
+      );
+
       return const Right(null);
     } on _AccountSetupFailure catch (e) {
       if (createdId != null) {
         await _discardNewAccount(accountId: createdId, previousId: previousId);
       }
       _session.lock();
+      OpenKeyProduct.current.onServerUserChanged(_metadata.serverUserId);
       return Left(e.failure);
     } on _AccountSetupException catch (e) {
       if (createdId != null) {
         await _discardNewAccount(accountId: createdId, previousId: previousId);
       }
       _session.lock();
+      OpenKeyProduct.current.onServerUserChanged(_metadata.serverUserId);
       return Left(FailureMessage(e.message));
     } on ApiException catch (e) {
       if (createdId != null) {
         await _discardNewAccount(accountId: createdId, previousId: previousId);
       }
       _session.lock();
+      OpenKeyProduct.current.onServerUserChanged(_metadata.serverUserId);
       return Left(FailureMessage(e.message));
     } catch (e) {
       if (createdId != null) {
         await _discardNewAccount(accountId: createdId, previousId: previousId);
       }
       _session.lock();
+      OpenKeyProduct.current.onServerUserChanged(_metadata.serverUserId);
       return Left(FailureMessage(e.toString()));
     }
   }
@@ -366,6 +384,8 @@ class AuthRepositoryImpl implements AuthRepository {
         vaultKey,
         authHash: authHash,
       );
+
+      await OpenKeyProduct.current.onCredentialsApplied(email: email, masterPassword: masterPassword);
 
       return const Right(null);
     } catch (e) {
@@ -474,6 +494,7 @@ class AuthRepositoryImpl implements AuthRepository {
         refreshToken: refresh,
         serverUserId: userId,
       );
+      OpenKeyProduct.current.onServerUserChanged(userId);
 
       if (_dbManager.isOpen) {
         await _dbManager.db.accountDao.updateTokens(
@@ -517,6 +538,7 @@ class AuthRepositoryImpl implements AuthRepository {
         refreshToken: refresh,
         serverUserId: userId,
       );
+      OpenKeyProduct.current.onServerUserChanged(userId);
 
       if (_dbManager.isOpen) {
         await _dbManager.db.accountDao.updateTokens(
@@ -624,6 +646,8 @@ class AuthRepositoryImpl implements AuthRepository {
         authHash: newAuthHash,
       );
 
+      await OpenKeyProduct.current.onCredentialsApplied(email: email, masterPassword: newPassword);
+
       return const Right(null);
     } on ApiException catch (e) {
       return Left(FailureMessage(e.message));
@@ -672,6 +696,7 @@ class AuthRepositoryImpl implements AuthRepository {
       await _remote.deleteAccount(authHash: authHash);
 
       await _metadata.clearServerLink();
+      OpenKeyProduct.current.onServerUserChanged(null);
       _api.accessToken = null;
       if (_dbManager.isOpen) {
         await _dbManager.db.accountDao.updateTokens(
@@ -707,6 +732,7 @@ class AuthRepositoryImpl implements AuthRepository {
         refreshToken: nextRefresh ?? refresh,
         serverUserId: userId,
       );
+      OpenKeyProduct.current.onServerUserChanged(userId);
       if (_dbManager.isOpen) {
         await _dbManager.db.accountDao.updateTokens(
           serverUserId: userId,
@@ -850,6 +876,11 @@ class AuthRepositoryImpl implements AuthRepository {
         authHash: newAuthHash,
       );
 
+      await OpenKeyProduct.current.onCredentialsApplied(
+        email: normalized,
+        masterPassword: currentPassword,
+      );
+
       return const Right(null);
     } on ApiException catch (e) {
       return Left(FailureMessage(e.message));
@@ -883,6 +914,7 @@ class AuthRepositoryImpl implements AuthRepository {
       } else {
         _api.accessToken = null;
       }
+      OpenKeyProduct.current.onServerUserChanged(_metadata.serverUserId);
       return const Right(null);
     } catch (e) {
       return Left(FailureMessage(e.toString()));
@@ -907,8 +939,12 @@ class AuthRepositoryImpl implements AuthRepository {
       try {
         await sl<BiometricUnlockService>().disable(accountId: accountId);
       } catch (_) {}
+      await OpenKeyProduct.current.onAccountDeleted(accountId);
       await _metadata.removeAccount(accountId);
-      if (removingActive) {}
+      if (removingActive) {
+        OpenKeyProduct.current.onServerUserChanged(_metadata.serverUserId);
+        await OpenKeyProduct.current.onAccountScopeChanged();
+      }
       return const Right(null);
     } catch (e) {
       return Left(FailureMessage(e.toString()));

@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 class PickedBackupFile {
   const PickedBackupFile({required this.bytes, required this.name, this.email});

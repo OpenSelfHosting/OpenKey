@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Full-screen busy state for vault setup / unlock (KDF + DB open can take seconds).
 class AuthBusyOverlay extends StatelessWidget {

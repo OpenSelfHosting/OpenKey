@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 /// Resolves [VaultEntry.icon], falling back to a brand / favicon suggestion.
 class ResolvedEntryIcon extends StatefulWidget {

@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 import 'package:video_player/video_player.dart';
 
 /// Full-screen preview for a decrypted vault attachment.

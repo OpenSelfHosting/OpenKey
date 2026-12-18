@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 /// Read-only password entry details, built with Material 3 Expressive widgets.
 class PasswordDetailsPage extends StatefulWidget {
@@ -279,6 +279,7 @@ class _PasswordDetailsPageState extends State<PasswordDetailsPage> {
         onPressed: () => context.pop(),
       ),
       appBarActions: [
+        ...OpenKeyProduct.current.passwordDetailActions(context, entry),
         MEIconButton(
           tooltip: s.edit,
           variant: MEButtonVariant.tonal,

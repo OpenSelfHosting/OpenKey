@@ -1,4 +1,4 @@
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Shared passkey counter bump for AutofillBridge and NativeMessagingHost.
 ///

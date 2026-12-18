@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Manages the encrypted database lifecycle (open on unlock, close on lock).
 class DatabaseManager {

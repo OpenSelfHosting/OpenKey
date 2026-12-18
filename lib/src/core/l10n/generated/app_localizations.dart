@@ -4763,6 +4763,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your vault was restored from the encrypted backup.'**
   String get restoreCompletedBody;
+
+  /// No description provided for @getOfficialApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the official app'**
+  String get getOfficialApp;
+
+  /// No description provided for @communityEdition.
+  ///
+  /// In en, this message translates to:
+  /// **'Community edition'**
+  String get communityEdition;
+
+  /// No description provided for @officialAppLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. Unlimited items, export, encrypted backups, attachments, and Nearby are in the official OpenKey app.'**
+  String get officialAppLimitBody;
+
+  /// No description provided for @officialAppProBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature ships in the official OpenKey app (export, encrypted backups, attachments, Nearby, and Pro).'**
+  String get officialAppProBody;
+
+  /// No description provided for @failureOfficialAppOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is available in the official OpenKey app.'**
+  String get failureOfficialAppOnly;
 }
 
 class _AppLocalizationsDelegate

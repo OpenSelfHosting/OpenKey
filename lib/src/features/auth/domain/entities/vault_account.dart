@@ -1,1 +1,1 @@
-export 'package:openkey_app/src/core/models/vault_account.dart';
+export 'package:openkey/src/core/models/vault_account.dart';

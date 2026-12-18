@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:openkey_app/src/core/database/reserved_collections.dart';
+import 'package:openkey/src/core/database/reserved_collections.dart';
 
 /// Reserved collection id for payment-card wallet entries in the encrypted DB.
 abstract final class WalletIds {

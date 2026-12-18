@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:openkey_app/src/core/l10n/l10n.dart';
+import 'package:openkey/src/core/l10n/l10n.dart';
 
 abstract class AppFailure {
   const AppFailure();
@@ -39,7 +39,8 @@ enum CommonFailures implements AppFailure {
   connectServerFirst,
   attachmentTooLarge,
   attachmentMissing,
-  accountEmailExists;
+  accountEmailExists,
+  officialAppOnly;
 
   @override
   String getMessage(BuildContext context) {
@@ -68,6 +69,7 @@ enum CommonFailures implements AppFailure {
       attachmentTooLarge => s.failureAttachmentTooLarge,
       attachmentMissing => s.failureAttachmentMissing,
       accountEmailExists => s.failureAccountEmailExists,
+      officialAppOnly => s.failureOfficialAppOnly,
     };
   }
 }

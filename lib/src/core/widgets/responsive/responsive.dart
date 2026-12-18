@@ -19,6 +19,32 @@ class Breakpoints {
       isDesktop(MediaQuery.sizeOf(context).width);
 }
 
+class ResponsiveWidget extends StatelessWidget {
+  const ResponsiveWidget({
+    super.key,
+    required this.mobile,
+    required this.tablet,
+    required this.desktop,
+  });
+
+  final Widget mobile;
+  final Widget tablet;
+  final Widget desktop;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        if (Breakpoints.isDesktop(width)) return desktop;
+        if (Breakpoints.isTablet(width)) return tablet;
+        return mobile;
+      },
+    );
+  }
+}
+
+
 /// Caps [child] width on large screens (forms, auth, sheets).
 ///
 /// Defaults to centering; pass [alignment] (e.g. [AlignmentDirectional.topStart])

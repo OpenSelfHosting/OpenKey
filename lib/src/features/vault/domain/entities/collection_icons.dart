@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/custom_icons.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/entry_icons.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/material_icon_catalog.dart';
+import 'package:openkey/src/features/vault/domain/entities/custom_icons.dart';
+import 'package:openkey/src/features/vault/domain/entities/entry_icons.dart';
+import 'package:openkey/src/features/vault/domain/entities/material_icon_catalog.dart';
 
 /// Collection icon keys share the [EntryIcons] catalog / suggestions.
 ///

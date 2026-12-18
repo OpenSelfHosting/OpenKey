@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/custom_icons.dart';
+import 'package:openkey/src/features/vault/domain/entities/custom_icons.dart';
 
 /// Loads installed Android app icons via the native autofill channel.
 class AppIconFetcher {

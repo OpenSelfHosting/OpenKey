@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Full-screen page to enable, disable, and drag-reorder entry fields.
 class ManageEntryFieldsPage extends StatefulWidget {

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 class SecurityPage extends StatefulWidget {
   const SecurityPage({super.key});
@@ -382,6 +382,8 @@ class _SecurityPageState extends State<SecurityPage>
       } else {
         await bio.disable();
       }
+      await sl<AutofillBridge>().setVaultBiometricUnlockEnabled(enable);
+      await sl<AutofillBridge>().syncCredentials();
       if (!mounted) return;
       setState(() => _bioEnabled = enable);
       showMEToast(
@@ -425,6 +427,7 @@ class _SecurityPageState extends State<SecurityPage>
       }
       await cubit.setAutofillRequireBiometric(enable);
       await sl<AutofillBridge>().setRequireBiometric(enable);
+      await sl<AutofillBridge>().syncCredentials();
       if (!mounted) return;
       showMEToast(
         context,

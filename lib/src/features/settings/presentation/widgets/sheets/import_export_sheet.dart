@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'export_io.dart' if (dart.library.html) 'export_io_stub.dart' as export_io;
@@ -235,6 +235,7 @@ class _ImportExportSheetState extends State<ImportExportSheet> {
 
   Future<void> _export(ExportFormat format) async {
     if (_busy) return;
+    if (!OpenKeyProduct.current.allowPro(context, 'export')) return;
 
     String? keePassPassword;
     Uint8List? keePassKeyFile;
@@ -523,6 +524,7 @@ class _ExportOptions extends StatelessWidget {
             backgroundColor: scheme.primaryContainer,
             foregroundColor: scheme.onPrimaryContainer,
           ),
+          trailing: OpenKeyProduct.current.premiumBadge(context),
           itemPosition: ItemPosition.top,
           onTap: () => onExport(ExportFormat.openKeyJson),
         ),
@@ -534,6 +536,7 @@ class _ExportOptions extends StatelessWidget {
             backgroundColor: scheme.secondaryContainer,
             foregroundColor: scheme.onSecondaryContainer,
           ),
+          trailing: OpenKeyProduct.current.premiumBadge(context),
           itemPosition: ItemPosition.center,
           onTap: () => onExport(ExportFormat.bitwardenJson),
         ),
@@ -545,6 +548,7 @@ class _ExportOptions extends StatelessWidget {
             backgroundColor: scheme.tertiaryContainer,
             foregroundColor: scheme.onTertiaryContainer,
           ),
+          trailing: OpenKeyProduct.current.premiumBadge(context),
           itemPosition: ItemPosition.center,
           onTap: () => onExport(ExportFormat.chromeCsv),
         ),
@@ -556,6 +560,7 @@ class _ExportOptions extends StatelessWidget {
             backgroundColor: scheme.errorContainer,
             foregroundColor: scheme.onErrorContainer,
           ),
+          trailing: OpenKeyProduct.current.premiumBadge(context),
           itemPosition: ItemPosition.center,
           onTap: () => onExport(ExportFormat.lastPassCsv),
         ),
@@ -567,6 +572,7 @@ class _ExportOptions extends StatelessWidget {
             backgroundColor: scheme.primaryContainer,
             foregroundColor: scheme.onPrimaryContainer,
           ),
+          trailing: OpenKeyProduct.current.premiumBadge(context),
           itemPosition: ItemPosition.center,
           onTap: () => onExport(ExportFormat.keePassKdbx),
         ),
@@ -578,6 +584,7 @@ class _ExportOptions extends StatelessWidget {
             backgroundColor: scheme.surfaceContainerHighest,
             foregroundColor: scheme.onSurfaceVariant,
           ),
+          trailing: OpenKeyProduct.current.premiumBadge(context),
           itemPosition: ItemPosition.bottom,
           onTap: () => onExport(ExportFormat.onePasswordCsv),
         ),

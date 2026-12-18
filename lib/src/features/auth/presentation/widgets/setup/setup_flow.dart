@@ -1,8 +1,9 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 const kSetupMinPasswordLength = 12;
 
@@ -28,6 +29,7 @@ class SetupFlowScaffold extends StatelessWidget {
     this.loading = false,
     this.busyMessage,
     this.showBack = true,
+    this.offerPostVaultSheet = false,
   });
 
   final Widget body;
@@ -35,6 +37,9 @@ class SetupFlowScaffold extends StatelessWidget {
   final bool loading;
   final String? busyMessage;
   final bool showBack;
+
+  /// Store builds may show a follow-up sheet after the first vault is created.
+  final bool offerPostVaultSheet;
 
   @override
   Widget build(BuildContext context) {
@@ -116,13 +121,26 @@ class SetupFlowScaffold extends StatelessWidget {
       if (state.error != null) {
         showMESnackBar(context, message: state.error!.getMessage(context));
       }
-      context.go(AppRoutes.vault.path);
+      unawaited(_finishUnlocked(context));
       return;
     }
     if (!state.addingAccount && state.hasVault && !state.isUnlocked) {
       okDebugLog('[add-account] SetupPage back → unlock');
       context.go(AppRoutes.unlock.path);
     }
+  }
+
+  Future<void> _finishUnlocked(BuildContext context) async {
+    final route = await OpenKeyProduct.current.routeAfterSetupUnlock(
+      context,
+      offerPostVaultSheet: offerPostVaultSheet,
+    );
+    if (!context.mounted) return;
+    context.go(route ?? AppRoutes.vault.path);
+    await OpenKeyProduct.current.afterSetupNavigated(
+      context,
+      offerPostVaultSheet: offerPostVaultSheet,
+    );
   }
 }
 

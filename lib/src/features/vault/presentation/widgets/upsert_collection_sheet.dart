@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Create / edit a flat collection (folder) with customizable icon.
 class UpsertCollectionSheet extends StatefulWidget {
@@ -67,6 +67,16 @@ class _UpsertCollectionSheetState extends State<UpsertCollectionSheet> {
         ),
       );
     } else {
+      final collectionCount = bloc.state.allCollections
+          .where((c) => !ReservedCollections.isReserved(c.uuid))
+          .length;
+      if (!OpenKeyProduct.current.allowQuota(
+        context,
+        OpenKeyQuota.collections,
+        collectionCount,
+      )) {
+        return;
+      }
       bloc.add(CollectionCreated(name, icon: _iconKey));
     }
     Navigator.of(context).pop();

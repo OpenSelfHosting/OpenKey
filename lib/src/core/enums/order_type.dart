@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/core/l10n/l10n.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/vault_collection.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/vault_entry.dart';
-import 'package:openkey_app/src/features/crypto/domain/entities/crypto_wallet.dart';
-import 'package:openkey_app/src/features/secrets/domain/entities/dev_secret.dart';
-import 'package:openkey_app/src/features/wallets/domain/entities/wallet_card.dart';
+import 'package:openkey/src/core/l10n/l10n.dart';
+import 'package:openkey/src/features/vault/domain/entities/vault_collection.dart';
+import 'package:openkey/src/features/vault/domain/entities/vault_entry.dart';
+import 'package:openkey/src/features/crypto/domain/entities/crypto_wallet.dart';
+import 'package:openkey/src/features/secrets/domain/entities/dev_secret.dart';
+import 'package:openkey/src/features/wallets/domain/entities/wallet_card.dart';
 
 enum OrderType {
   byCreationTime,

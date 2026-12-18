@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:injectable/injectable.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 @lazySingleton
 class SyncService {
@@ -35,6 +35,7 @@ class SyncService {
 
   /// Push/pull when a server account is linked.
   Future<void> syncIfConnected() async {
+    OpenKeyProduct.current.onSyncIfConnected();
     if (isConfigured && _dbManager.isOpen && _session.isUnlocked) {
       unawaited(syncNow());
     }

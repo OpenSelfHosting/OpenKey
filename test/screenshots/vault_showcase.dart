@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Static first-page onboarding composition used by screenshot-oriented tests.
 class OnboardingShowcase extends StatelessWidget {

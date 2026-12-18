@@ -867,5 +867,10 @@
   "backupCompleteLocalDetail": "احتفظ بهذا الملف في مكان آمن. تحتاج كلمة المرور الرئيسية لاستعادته.",
   "backupError": "خطأ في النسخ الاحتياطي",
   "restoreCompleted": "اكتملت الاستعادة",
-  "restoreCompletedBody": "تمت استعادة خزنتك من النسخة المشفّرة."
+  "restoreCompletedBody": "تمت استعادة خزنتك من النسخة المشفّرة.",
+  "getOfficialApp": "حمّل التطبيق الرسمي",
+  "communityEdition": "النسخة المجتمعية",
+  "officialAppLimitBody": "النسخة المجتمعية تشمل حتى 50 دخولاً و3 مجلدات وبطاقات ومحافظ وأسرار. العناصر بلا حد، والتصدير، والنسخ المشفّر، والمرفقات، وNearby موجودة في تطبيق OpenKey الرسمي.",
+  "officialAppProBody": "هذه الميزة متوفرة في تطبيق OpenKey الرسمي (التصدير، النسخ المشفّر، المرفقات، Nearby، وPro).",
+  "failureOfficialAppOnly": "هذه الميزة متوفرة في تطبيق OpenKey الرسمي."
 }

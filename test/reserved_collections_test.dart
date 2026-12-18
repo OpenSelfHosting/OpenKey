@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/core/database/reserved_collections.dart';
+import 'package:openkey/src/core/database/reserved_collections.dart';
 
 void main() {
   test('known reserved ids', () {

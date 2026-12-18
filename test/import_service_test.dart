@@ -2,10 +2,10 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kpasslib/kpasslib.dart';
-import 'package:openkey_app/src/core/services/totp_service.dart';
-import 'package:openkey_app/src/features/import/data/export_service.dart';
-import 'package:openkey_app/src/features/import/data/import_service.dart';
-import 'package:openkey_app/src/features/vault/domain/repositories/vault_repositories.dart';
+import 'package:openkey/src/core/services/totp_service.dart';
+import 'package:openkey/src/features/import/data/export_service.dart';
+import 'package:openkey/src/features/import/data/import_service.dart';
+import 'package:openkey/src/features/vault/domain/repositories/vault_repositories.dart';
 
 class _UnusedCollections implements CollectionRepository {
   @override

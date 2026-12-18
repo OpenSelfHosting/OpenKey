@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// File picker + master password for restoring an encrypted `.okbak` backup.
 class RestoreBackupFields extends StatelessWidget {

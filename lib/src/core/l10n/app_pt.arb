@@ -867,5 +867,10 @@
   "invalidWebPurchaseTokenMsg": "O token de compra web é inválido.",
   "purchaseBelongsToOtherUserMsg": "Esta compra pertence a outro utilizador.",
   "expiredWebPurchaseTokenMsg": "O token de compra web expirou.",
-  "testStoreSimulatedPurchaseErrorMsg": "Erro de compra simulada da loja de teste."
+  "testStoreSimulatedPurchaseErrorMsg": "Erro de compra simulada da loja de teste.",
+  "getOfficialApp": "Get the official app",
+  "communityEdition": "Community edition",
+  "officialAppLimitBody": "The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. Unlimited items, export, encrypted backups, attachments, and Nearby are in the official OpenKey app.",
+  "officialAppProBody": "This feature ships in the official OpenKey app (export, encrypted backups, attachments, Nearby, and Pro).",
+  "failureOfficialAppOnly": "This feature is available in the official OpenKey app."
 }

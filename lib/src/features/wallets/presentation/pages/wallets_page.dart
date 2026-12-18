@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 /// Payment cards list — folder navigation + multi-select like the vault home.
 class WalletsPage extends StatelessWidget {
@@ -505,6 +505,18 @@ class _WalletsPageBodyState extends State<_WalletsPageBody> {
                     : MEFab(
                         icon: const Icon(Icons.add),
                         onPressed: () {
+                          final cardCount = context
+                              .read<WalletBloc>()
+                              .state
+                              .cards
+                              .length;
+                          if (!OpenKeyProduct.current.allowQuota(
+                            context,
+                            OpenKeyQuota.wallets,
+                            cardCount,
+                          )) {
+                            return;
+                          }
                           context.push(AppRoutes.walletNew.path);
                         },
                       ),

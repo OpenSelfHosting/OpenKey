@@ -125,3 +125,8 @@ class AuthAddAccountRequested extends AuthEvent {
 class AuthAddAccountCancelled extends AuthEvent {
   const AuthAddAccountCancelled();
 }
+
+/// A store build installed a vault from outside this bloc (Nearby clone).
+class AuthVaultCloneCompleted extends AuthEvent {
+  const AuthVaultCloneCompleted();
+}

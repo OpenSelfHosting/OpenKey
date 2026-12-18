@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 import 'package:uuid/uuid.dart';
 
 class CryptoWalletEditorPage extends StatefulWidget {
@@ -75,6 +75,16 @@ class _CryptoWalletEditorPageState extends State<CryptoWalletEditorPage> {
 
   Future<void> _save() async {
     if (_saving) return;
+    if (widget.isNew) {
+      final walletCount = context.read<CryptoBloc>().state.wallets.length;
+      if (!OpenKeyProduct.current.allowQuota(
+        context,
+        OpenKeyQuota.cryptoWallets,
+        walletCount,
+      )) {
+        return;
+      }
+    }
     final folder = _folder.trim();
     final wallet = CryptoWallet(
       uuid: widget.isNew ? const Uuid().v4() : widget.uuid!,

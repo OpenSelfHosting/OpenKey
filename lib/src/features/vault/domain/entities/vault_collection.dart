@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/collection_icons.dart';
+import 'package:openkey/src/features/vault/domain/entities/collection_icons.dart';
 
 class VaultCollection extends Equatable {
   const VaultCollection({

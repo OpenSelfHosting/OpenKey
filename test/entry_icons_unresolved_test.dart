@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/entry_icons.dart';
+import 'package:openkey/src/features/vault/domain/entities/entry_icons.dart';
 
 void main() {
   group('EntryIcons.isUnresolved', () {

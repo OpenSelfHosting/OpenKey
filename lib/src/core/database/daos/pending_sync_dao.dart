@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 part 'pending_sync_dao.g.dart';
 

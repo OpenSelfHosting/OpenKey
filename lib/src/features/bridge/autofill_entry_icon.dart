@@ -4,9 +4,9 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/core/utils/ok_debug_log.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/custom_icons.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/entry_icons.dart';
+import 'package:openkey/src/core/utils/ok_debug_log.dart';
+import 'package:openkey/src/features/vault/domain/entities/custom_icons.dart';
+import 'package:openkey/src/features/vault/domain/entities/entry_icons.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
 /// Rasterizes a vault [VaultEntry.icon] to a small PNG for native Autofill.

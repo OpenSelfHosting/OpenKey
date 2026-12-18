@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/features/bridge/native_entry_json.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/vault_entry.dart';
+import 'package:openkey/src/features/bridge/native_entry_json.dart';
+import 'package:openkey/src/features/vault/domain/entities/vault_entry.dart';
 
 void main() {
   test('list JSON keeps favicons and drops attachment ciphertext', () {

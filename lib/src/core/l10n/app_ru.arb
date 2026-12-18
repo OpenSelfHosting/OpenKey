@@ -867,5 +867,10 @@
   "invalidWebPurchaseTokenMsg": "Недействительный веб-токен покупки.",
   "purchaseBelongsToOtherUserMsg": "Эта покупка принадлежит другому пользователю.",
   "expiredWebPurchaseTokenMsg": "Срок действия веб-токена покупки истёк.",
-  "testStoreSimulatedPurchaseErrorMsg": "Ошибка имитации покупки тестового магазина."
+  "testStoreSimulatedPurchaseErrorMsg": "Ошибка имитации покупки тестового магазина.",
+  "getOfficialApp": "Get the official app",
+  "communityEdition": "Community edition",
+  "officialAppLimitBody": "The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. Unlimited items, export, encrypted backups, attachments, and Nearby are in the official OpenKey app.",
+  "officialAppProBody": "This feature ships in the official OpenKey app (export, encrypted backups, attachments, Nearby, and Pro).",
+  "failureOfficialAppOnly": "This feature is available in the official OpenKey app."
 }
