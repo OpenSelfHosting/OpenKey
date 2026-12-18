@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Cookie-shaped icon used across settings rows (matches maham-app).
 class SettingsIcon extends StatelessWidget {

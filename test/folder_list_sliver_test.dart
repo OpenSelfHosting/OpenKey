@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/core/widgets/responsive/responsive.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/vault_collection.dart';
-import 'package:openkey_app/src/features/vault/presentation/widgets/collection_item.dart';
-import 'package:openkey_app/src/features/vault/presentation/widgets/folder_list_sliver.dart';
+import 'package:openkey/src/core/widgets/responsive/responsive.dart';
+import 'package:openkey/src/features/vault/domain/entities/vault_collection.dart';
+import 'package:openkey/src/features/vault/presentation/widgets/collection_item.dart';
+import 'package:openkey/src/features/vault/presentation/widgets/folder_list_sliver.dart';
 
 import 'screenshots/screenshot_pump.dart';
 

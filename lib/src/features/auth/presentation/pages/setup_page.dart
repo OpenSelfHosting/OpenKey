@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// First-run / add-account hub — pick how to bring a vault onto this device.
 class SetupPage extends StatelessWidget {
@@ -15,25 +15,27 @@ class SetupPage extends StatelessWidget {
     final addingAccount = context.watch<AuthBloc>().state.addingAccount;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
-    final options = [
-      (
+    final options = <OpenKeySetupChoice>[
+      OpenKeySetupChoice(
         title: s.setupChooseCreateTitle,
         subtitle: s.setupChooseCreateSubtitle,
         icon: Icons.add_rounded,
         route: AppRoutes.setupCreate.path,
       ),
-      (
+      OpenKeySetupChoice(
         title: s.setupChooseSignInTitle,
         subtitle: s.setupChooseSignInSubtitle,
         icon: Icons.login_rounded,
         route: AppRoutes.setupSignIn.path,
       ),
-      (
-        title: s.setupChooseRestoreTitle,
-        subtitle: s.setupChooseRestoreSubtitle,
-        icon: Icons.restore_rounded,
-        route: AppRoutes.setupRestore.path,
-      ),
+      ...OpenKeyProduct.current.extraSetupChoices(context),
+      if (OpenKeyProduct.current.hasEncryptedBackup)
+        OpenKeySetupChoice(
+          title: s.setupChooseRestoreTitle,
+          subtitle: s.setupChooseRestoreSubtitle,
+          icon: Icons.restore_rounded,
+          route: AppRoutes.setupRestore.path,
+        ),
     ];
 
     return SetupFlowScaffold(

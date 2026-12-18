@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite3_lib;
 
 part 'app_database.g.dart';

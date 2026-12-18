@@ -6,7 +6,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
-import 'package:openkey_app/src/features/vault/domain/entities/custom_icons.dart';
+import 'package:openkey/src/features/vault/domain/entities/custom_icons.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 

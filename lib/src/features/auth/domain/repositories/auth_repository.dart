@@ -1,5 +1,5 @@
 import 'package:cryptography/cryptography.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 abstract class AuthRepository {
   bool get hasVault;

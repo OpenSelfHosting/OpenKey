@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
-import 'package:openkey_app/src/core/l10n/l10n.dart';
-import 'package:openkey_app/src/features/vault/presentation/models/entry_editor_field.dart';
+import 'package:openkey/src/core/l10n/l10n.dart';
+import 'package:openkey/src/features/vault/presentation/models/entry_editor_field.dart';
 
 /// Type-aware validation and input filtering for entry editor fields.
 class EntryFieldValidators {

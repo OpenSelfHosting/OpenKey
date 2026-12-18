@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Flat folder row matching maham-app [HomeFoldersList] / [ActionItem] style.
 class CollectionItem extends StatelessWidget {

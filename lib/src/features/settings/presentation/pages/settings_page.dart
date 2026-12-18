@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -54,6 +54,7 @@ class SettingsPage extends StatelessWidget {
                         itemPosition: pos,
                         onTap: () => context.push(AppRoutes.account.path),
                       ),
+                      ...OpenKeyProduct.current.extraAccountSettings(context),
                     ]),
                   ],
                 ),
@@ -105,6 +106,7 @@ class SettingsPage extends StatelessWidget {
                         itemPosition: pos,
                         onTap: () => context.push(AppRoutes.security.path),
                       ),
+                      ...OpenKeyProduct.current.extraToolSettings(context),
                       (pos) => ActionItem(
                         title: s.generatorTitle,
                         subtitle: Text(
@@ -147,6 +149,7 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
             ),
+            ...OpenKeyProduct.current.extraSettingsSlivers(context),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.only(top: 16),

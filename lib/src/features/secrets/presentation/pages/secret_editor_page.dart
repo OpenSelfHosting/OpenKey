@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 import 'package:uuid/uuid.dart';
 
 class SecretEditorPage extends StatefulWidget {
@@ -91,6 +91,16 @@ class _SecretEditorPageState extends State<SecretEditorPage> {
 
   Future<void> _save() async {
     if (_saving) return;
+    if (widget.isNew) {
+      final count = context.read<SecretsBloc>().state.secrets.length;
+      if (!OpenKeyProduct.current.allowQuota(
+        context,
+        OpenKeyQuota.secrets,
+        count,
+      )) {
+        return;
+      }
+    }
     final device = _device.trim();
     final secret = DevSecret(
       uuid: widget.isNew ? const Uuid().v4() : widget.uuid!,

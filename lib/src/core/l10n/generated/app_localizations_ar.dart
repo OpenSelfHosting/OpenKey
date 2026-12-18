@@ -2499,4 +2499,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get restoreCompletedBody => 'تمت استعادة خزنتك من النسخة المشفّرة.';
+
+  @override
+  String get getOfficialApp => 'حمّل التطبيق الرسمي';
+
+  @override
+  String get communityEdition => 'النسخة المجتمعية';
+
+  @override
+  String get officialAppLimitBody =>
+      'النسخة المجتمعية تشمل حتى 50 دخولاً و3 مجلدات وبطاقات ومحافظ وأسرار. العناصر بلا حد، والتصدير، والنسخ المشفّر، والمرفقات، وNearby موجودة في تطبيق OpenKey الرسمي.';
+
+  @override
+  String get officialAppProBody =>
+      'هذه الميزة متوفرة في تطبيق OpenKey الرسمي (التصدير، النسخ المشفّر، المرفقات، Nearby، وPro).';
+
+  @override
+  String get failureOfficialAppOnly =>
+      'هذه الميزة متوفرة في تطبيق OpenKey الرسمي.';
 }

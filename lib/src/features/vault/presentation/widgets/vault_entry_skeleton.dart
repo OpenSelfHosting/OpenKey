@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Skeleton placeholders while vault entries are loading.
 class VaultEntrySkeletonList extends StatelessWidget {

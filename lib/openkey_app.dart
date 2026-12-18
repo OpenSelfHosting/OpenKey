@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 class OpenKeyApp extends StatelessWidget {
   const OpenKeyApp({super.key});
@@ -18,7 +18,9 @@ class OpenKeyApp extends StatelessWidget {
           previous.paletteIndex != current.paletteIndex ||
           previous.useHighContrast != current.useHighContrast ||
           previous.font != current.font ||
-          previous.blockScreenshot != current.blockScreenshot,
+          previous.blockScreenshot != current.blockScreenshot ||
+          previous.appIconStyle != current.appIconStyle ||
+          previous.appIconPalette != current.appIconPalette,
       builder: (context, settings) {
         sl<ScreenshotProtectionService>().setBlocked(settings.blockScreenshot);
 
@@ -46,17 +48,25 @@ class OpenKeyApp extends StatelessWidget {
           themeMode: settings.themeMode,
           locale: settings.followsDeviceLocale ? null : settings.locale.locale,
           supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: [
+            ...AppLocalizations.localizationsDelegates,
+            ...OpenKeyProduct.current.extraLocalizationDelegates,
+          ],
           theme: AppTheme.build(colorScheme: light, fontFamily: fontFamily),
           darkTheme: AppTheme.build(colorScheme: dark, fontFamily: fontFamily),
-          builder: (_, child) {
+          builder: (context, child) {
+            OpenKeyProduct.current.onSettingsBuilt(context);
             return AppSystemUiScope(
               child: DesktopWindowFrame(
                 child: METheme(
                   data: METhemeData.expressive,
-                  child: AutoLockLifecycle(
-                    child: AutofillLifecycle(
-                      child: child ?? const SizedBox.shrink(),
+                  child: OpenKeyProduct.current.wrapOuter(
+                    AutoLockLifecycle(
+                      child: AutofillLifecycle(
+                        child: OpenKeyProduct.current.wrapInner(
+                          child ?? const SizedBox.shrink(),
+                        ),
+                      ),
                     ),
                   ),
                 ),

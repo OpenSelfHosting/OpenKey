@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Auth brand mark — Material 3 Expressive.
 ///
@@ -12,6 +12,7 @@ class AuthBrandHero extends StatelessWidget {
     this.markSize,
     this.iconSize,
     this.textSize,
+    this.showWordmark = true,
   });
 
   /// Smaller mark for screens that already have a strong identity block.
@@ -25,6 +26,9 @@ class AuthBrandHero extends StatelessWidget {
 
   /// Controls the text size (font size).
   final double? textSize;
+
+  /// Whether to show the OpenKey wordmark below the animated mark.
+  final bool showWordmark;
 
   @override
   Widget build(BuildContext context) {
@@ -70,29 +74,28 @@ class AuthBrandHero extends StatelessWidget {
               color: scheme.onPrimaryContainer,
             ),
           ),
-          SizedBox(height: compact ? 12 : 20),
-          Text.rich(
-            TextSpan(
-              style: resolvedTextStyle,
-              children: [
-                TextSpan(
-                  text: 'Open',
-                  style: TextStyle(
-                    color: scheme.onSurface,
-                    fontSize: textSize,
+          if (showWordmark) ...[
+            SizedBox(height: compact ? 12 : 20),
+            Text.rich(
+              TextSpan(
+                style: resolvedTextStyle,
+                children: [
+                  TextSpan(
+                    text: 'Open',
+                    style: TextStyle(
+                      color: scheme.onSurface,
+                      fontSize: textSize,
+                    ),
                   ),
-                ),
-                TextSpan(
-                  text: 'Key',
-                  style: TextStyle(
-                    color: scheme.primary,
-                    fontSize: textSize,
+                  TextSpan(
+                    text: 'Key',
+                    style: TextStyle(color: scheme.primary, fontSize: textSize),
                   ),
-                ),
-              ],
+                ],
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          ),
+          ],
         ],
       ),
     );

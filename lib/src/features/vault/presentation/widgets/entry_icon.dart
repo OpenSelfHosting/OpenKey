@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
 /// Renders a vault icon key (`material:*`, `brands/*.svg`, `brand:*`, or `custom:*`).

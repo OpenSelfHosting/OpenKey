@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Identity + account switcher on the unlock screen.
 class UnlockAccountHeader extends StatelessWidget {

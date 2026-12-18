@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/app_icon_fetcher.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/brand_icon_catalog.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/custom_icons.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/favicon_fetcher.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/material_icon_catalog.dart';
+import 'package:openkey/src/features/vault/domain/entities/app_icon_fetcher.dart';
+import 'package:openkey/src/features/vault/domain/entities/brand_icon_catalog.dart';
+import 'package:openkey/src/features/vault/domain/entities/custom_icons.dart';
+import 'package:openkey/src/features/vault/domain/entities/favicon_fetcher.dart';
+import 'package:openkey/src/features/vault/domain/entities/material_icon_catalog.dart';
 
 /// Catalog / key helpers for vault entry icons.
 ///

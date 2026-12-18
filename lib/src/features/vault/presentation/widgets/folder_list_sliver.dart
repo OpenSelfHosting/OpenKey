@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/core/widgets/expressive/expressive.dart';
-import 'package:openkey_app/src/core/widgets/responsive/responsive.dart';
+import 'package:openkey/src/core/widgets/expressive/expressive.dart';
+import 'package:openkey/src/core/widgets/responsive/responsive.dart';
 
 /// Folder rows as a grouped list matching vault [ActionItem] entries.
 ///

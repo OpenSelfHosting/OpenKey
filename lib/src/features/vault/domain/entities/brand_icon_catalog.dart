@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:openkey_app/src/features/vault/domain/entities/entry_icons.dart';
+import 'package:openkey/src/features/vault/domain/entities/entry_icons.dart';
 
 /// A brand SVG listed in `assets/brands_icons_list.json`.
 class BrandIconInfo extends Equatable {

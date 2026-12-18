@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/core/l10n/l10n.dart';
+import 'package:openkey/src/core/l10n/l10n.dart';
 
 enum AppFonts {
   defaultFont('default'),

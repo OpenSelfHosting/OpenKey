@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 class DataSharingPage extends StatelessWidget {
   const DataSharingPage({super.key});
@@ -52,6 +52,7 @@ class DataSharingPage extends StatelessWidget {
                         itemPosition: pos,
                         onTap: () => const ImportExportSheet().show(context),
                       ),
+                      if (OpenKeyProduct.current.hasEncryptedBackup)
                       (pos) => ActionItem(
                         title: s.localBackupRestoreTitle,
                         subtitle: Text(

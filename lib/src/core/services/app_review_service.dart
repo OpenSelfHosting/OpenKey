@@ -2,7 +2,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:in_app_review/in_app_review.dart';
-import 'package:openkey_app/src/core/services/vault_metadata_store.dart';
+import 'package:openkey/src/core/services/vault_metadata_store.dart';
 
 /// Asks for a store rating once the user has enough vault entries.
 class AppReviewService {

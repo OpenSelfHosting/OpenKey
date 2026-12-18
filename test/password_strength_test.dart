@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/core/utils/password_strength.dart';
+import 'package:openkey/src/core/utils/password_strength.dart';
 
 void main() {
   group('passwordStrengthScore / isWeakPassword', () {

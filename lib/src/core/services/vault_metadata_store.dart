@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:openkey_app/src/core/models/named_group.dart';
-import 'package:openkey_app/src/core/models/vault_account.dart';
-import 'package:openkey_app/src/core/services/secure_storage_factory.dart';
-import 'package:openkey_app/src/core/services/vault_paths.dart';
+import 'package:openkey/src/core/models/named_group.dart';
+import 'package:openkey/src/core/models/vault_account.dart';
+import 'package:openkey/src/core/services/secure_storage_factory.dart';
+import 'package:openkey/src/core/services/vault_paths.dart';
 import 'package:uuid/uuid.dart';
 
 /// Account / KDF metadata stored outside the encrypted DB so unlock can work.
@@ -37,6 +37,8 @@ class VaultMetadataStore {
   static const _hasVaultKey = 'ok_has_vault';
 
   static const _themeModeKey = 'ok_theme_mode';
+  static const _appIconStyleKey = 'ok_app_icon_style';
+  static const _appIconPaletteKey = 'ok_app_icon_palette';
   static const _lockMinutesKey = 'ok_lock_minutes';
   static const _blockScreenshotKey = 'ok_block_screenshot';
   static const _autofillRequireBiometricKey = 'ok_autofill_require_biometric';
@@ -56,6 +58,7 @@ class VaultMetadataStore {
   static const _pwAvoidAmbiguousKey = 'ok_pw_gen_avoid_ambiguous';
   static const _pendingSubscriptionOfferKey = 'ok_pending_subscription_offer';
   static const _onboardingCompletedKey = 'ok_onboarding_completed';
+  static const _debugFreeProKey = 'ok_debug_free_pro';
   static const _reviewerProKey = 'ok_reviewer_pro';
 
   static const _vaultStringLeaves = [
@@ -555,6 +558,9 @@ class VaultMetadataStore {
   String? get lastLocalBackupPath =>
       _prefs.getString(_vk('last_local_backup_path'));
 
+  /// Debug builds: unlock Pro without a purchase. Defaults to on.
+  bool get debugFreePro => _prefs.getBool(_debugFreeProKey) ?? true;
+
   /// Store-review account: unlock Pro without a purchase (release builds).
   bool get reviewerPro => _prefs.getBool(_reviewerProKey) ?? false;
 
@@ -586,6 +592,14 @@ class VaultMetadataStore {
       _boolOrLegacy('autofill_popup', _autofillPopupKey, true);
 
   String get themeMode => _prefs.getString(_themeModeKey) ?? 'system';
+
+  /// `auto` | `day` | `night`. Default `day` keeps the day launcher icon
+  /// until the user chooses Auto or Night.
+  String get appIconStyle => _prefs.getString(_appIconStyleKey) ?? 'day';
+
+  /// `forest` | `ocean` | `ember` | `violet` | `slate`
+  String get appIconPalette =>
+      _prefs.getString(_appIconPaletteKey) ?? 'forest';
 
   String? get localeCode => _prefs.getString(_localeKey);
 
@@ -699,12 +713,20 @@ class VaultMetadataStore {
   Future<void> setThemeMode(String mode) =>
       _prefs.setString(_themeModeKey, mode);
 
+  Future<void> setAppIconStyle(String style) =>
+      _prefs.setString(_appIconStyleKey, style);
+
+  Future<void> setAppIconPalette(String palette) =>
+      _prefs.setString(_appIconPaletteKey, palette);
+
   Future<void> setLockMinutes(int minutes) =>
       _setVaultInt('lock_minutes', _lockMinutesKey, minutes);
 
   Future<void> setBlockScreenshot(bool value) =>
       _setVaultBool('block_screenshot', _blockScreenshotKey, value);
 
+  Future<void> setDebugFreePro(bool value) =>
+      _prefs.setBool(_debugFreeProKey, value);
 
   Future<void> setReviewerPro(bool value) =>
       _prefs.setBool(_reviewerProKey, value);

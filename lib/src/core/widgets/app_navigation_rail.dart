@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/core/widgets/expressive/expressive.dart';
+import 'package:openkey/src/core/widgets/expressive/expressive.dart';
 
 /// Side navigation for tablet/desktop, built on [MENavigationRail].
 class AppNavigationRail extends StatelessWidget {

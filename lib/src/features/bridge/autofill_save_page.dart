@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 import 'package:uuid/uuid.dart';
 
 /// Confirms saving a login captured by system Autofill (Android / iOS).
@@ -95,6 +96,19 @@ class _AutofillSavePageState extends State<AutofillSavePage> {
 
   Future<void> _save() async {
     if (_saving) return;
+    final entryCount = context
+        .read<EntryBloc>()
+        .state
+        .entries
+        .where((e) => !ReservedCollections.isReserved(e.collectionUuid))
+        .length;
+    if (!OpenKeyProduct.current.allowQuota(
+      context,
+      OpenKeyQuota.entries,
+      entryCount,
+    )) {
+      return;
+    }
 
     setState(() => _saving = true);
     final urls = _buildUrls();

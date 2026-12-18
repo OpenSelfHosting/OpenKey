@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:material_color_utilities/material_color_utilities.dart';
-import 'package:openkey_app/src/core/l10n/l10n.dart';
+import 'package:openkey/src/core/l10n/l10n.dart';
 
 /// Seed colors + Material dynamic scheme variants for OpenKey themes.
 abstract final class AppColorSchemes {

@@ -867,5 +867,10 @@
   "invalidWebPurchaseTokenMsg": "वेब खरीद टोकन अमान्य है।",
   "purchaseBelongsToOtherUserMsg": "यह खरीद किसी अन्य उपयोगकर्ता की है।",
   "expiredWebPurchaseTokenMsg": "वेब खरीद टोकन की समय सीमा समाप्त।",
-  "testStoreSimulatedPurchaseErrorMsg": "टेस्ट स्टोर सिम्युलेटेड खरीद त्रुटि।"
+  "testStoreSimulatedPurchaseErrorMsg": "टेस्ट स्टोर सिम्युलेटेड खरीद त्रुटि।",
+  "getOfficialApp": "Get the official app",
+  "communityEdition": "Community edition",
+  "officialAppLimitBody": "The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. Unlimited items, export, encrypted backups, attachments, and Nearby are in the official OpenKey app.",
+  "officialAppProBody": "This feature ships in the official OpenKey app (export, encrypted backups, attachments, Nearby, and Pro).",
+  "failureOfficialAppOnly": "This feature is available in the official OpenKey app."
 }

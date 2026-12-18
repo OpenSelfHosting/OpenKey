@@ -1,4 +1,4 @@
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 abstract class SecretsRepository {
   Stream<List<DevSecret>> watchSecrets();

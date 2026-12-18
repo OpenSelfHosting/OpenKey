@@ -2517,4 +2517,22 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get restoreCompletedBody => 'آپ کا والٹ مرموز بیک اپ سے بحال ہو گیا۔';
+
+  @override
+  String get getOfficialApp => 'Get the official app';
+
+  @override
+  String get communityEdition => 'Community edition';
+
+  @override
+  String get officialAppLimitBody =>
+      'The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. Unlimited items, export, encrypted backups, attachments, and Nearby are in the official OpenKey app.';
+
+  @override
+  String get officialAppProBody =>
+      'This feature ships in the official OpenKey app (export, encrypted backups, attachments, Nearby, and Pro).';
+
+  @override
+  String get failureOfficialAppOnly =>
+      'This feature is available in the official OpenKey app.';
 }

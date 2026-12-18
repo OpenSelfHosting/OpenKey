@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 import 'package:uuid/uuid.dart';
 
 class EntryEditorPage extends StatefulWidget {
@@ -523,6 +523,21 @@ class _EntryEditorPageState extends State<EntryEditorPage> {
       );
       return;
     }
+    if (widget.isNew) {
+      final entryCount = context
+          .read<EntryBloc>()
+          .state
+          .entries
+          .where((e) => !ReservedCollections.isReserved(e.collectionUuid))
+          .length;
+      if (!OpenKeyProduct.current.allowQuota(
+        context,
+        OpenKeyQuota.entries,
+        entryCount,
+      )) {
+        return;
+      }
+    }
     final totpRaw = _totpSecret.text.trim();
     TotpConfig? totp;
     if (_visibleFields.contains(EntryEditorField.totp) && totpRaw.isNotEmpty) {
@@ -601,6 +616,7 @@ class _EntryEditorPageState extends State<EntryEditorPage> {
   }
 
   Future<void> _addAttachment() async {
+    if (!OpenKeyProduct.current.allowPro(context, 'attachment')) return;
     final picked = await FilePicker.platform.pickFiles(
       type: FileType.any,
       allowMultiple: false,

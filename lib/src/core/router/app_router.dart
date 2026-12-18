@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/core/router/go_router_refresh_stream.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/core/router/go_router_refresh_stream.dart';
+import 'package:openkey/src/src.dart';
 
 part 'app_routes.dart';
 
@@ -42,10 +42,7 @@ class AppRouter {
               path: 'signin',
               builder: (context, state) => const SetupSignInPage(),
             ),
-            GoRoute(
-              path: 'restore',
-              builder: (context, state) => const SetupRestorePage(),
-            ),
+            ...OpenKeyProduct.current.extraSetupRoutes(),
           ],
         ),
         GoRoute(
@@ -147,6 +144,7 @@ class AppRouter {
                   path: 'about-app',
                   builder: (context, state) => const AboutAppPage(),
                 ),
+                ...OpenKeyProduct.current.extraSettingsRoutes(),
               ],
             ),
             GoRoute(
@@ -268,7 +266,8 @@ class AppRouter {
     if (auth.isUnlocked && onAuth) {
       // After unlock from autofill auth, stay out of vault if a save is pending;
       // AutofillLifecycle will navigate to save.
-      return AppRoutes.vault.path;
+      return OpenKeyProduct.current.redirectInsteadOfVault() ??
+          AppRoutes.vault.path;
     }
     if (auth.isUnlocked && onAutofillSave) {
       return null;

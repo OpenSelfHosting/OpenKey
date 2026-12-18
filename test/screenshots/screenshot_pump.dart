@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Wraps a widget in the app's Material and localization setup for UI tests.
 Widget screenshotMaterialApp({
