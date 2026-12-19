@@ -15,6 +15,10 @@ Future<void> bootstrapOpenKey() async {
   await OpenKeyProduct.current.registerServices(sl);
   await OpenKeyProduct.current.afterStartup();
 
+  // Keep the autofill channel ready while the app is backgrounded so a
+  // biometric unlock can fill credentials without bringing the UI forward.
+  sl<AutofillBridge>().setIntentHandler(() {});
+
   final authBloc = sl<AuthBloc>()..add(const AuthStarted());
 
   runApp(
@@ -47,3 +51,20 @@ Future<void> bootstrapOpenKey() async {
 }
 
 Future<void> main() => bootstrapOpenKey();
+
+/// Headless entry used by Android Autofill after a biometric prompt.
+/// Unlocks the vault and syncs credentials without showing the app UI.
+@pragma('vm:entry-point')
+Future<void> autofillUnlockMain() => openkeyAutofillUnlockMain();
+
+/// Shared headless bootstrap. The official app sets [OpenKeyProduct] first.
+Future<void> openkeyAutofillUnlockMain() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (!sl.isRegistered<VaultSession>()) {
+    await configureDependencies();
+    await OpenKeyProduct.current.registerServices(sl);
+    await OpenKeyProduct.current.afterStartup();
+  }
+  sl<AutofillBridge>().setIntentHandler(() {});
+  sl<AuthBloc>();
+}

@@ -40,6 +40,12 @@ class AuthBiometricUnlockRequested extends AuthEvent {
   const AuthBiometricUnlockRequested();
 }
 
+/// Unlocks with the stored biometric vault key after native autofill already
+/// confirmed the user. Does not show a second prompt or the app UI.
+class AuthAutofillUnlockRequested extends AuthEvent {
+  const AuthAutofillUnlockRequested();
+}
+
 class AuthLockRequested extends AuthEvent {
   const AuthLockRequested();
 }

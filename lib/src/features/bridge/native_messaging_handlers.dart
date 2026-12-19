@@ -15,13 +15,20 @@ mixin _NativeMessagingHandlers on _NativeMessagingHostBase {
           return {'ok': false, 'error': 'Vault locked'};
         }
         final origin = msg['origin']?.toString() ?? '';
+        final pageTitle = msg['pageTitle']?.toString();
+        final usernameHint = msg['username']?.toString();
         // Include every vault login (root + nested folders), same as AutofillBridge.
         final result = await _entries.getEntries(collectionUuid: '__all__');
         return result.fold(
           (_) => {'ok': false, 'error': 'Failed to load entries'},
           (entries) => {
             'ok': true,
-            'entries': _matchOrigin(entries, origin)
+            'entries': _matchOrigin(
+              entries,
+              origin,
+              pageTitle: pageTitle,
+              usernameHint: usernameHint,
+            )
                 .where((e) => e.isAutofillFillable)
                 .map(_entryJson)
                 .toList(),
@@ -897,12 +904,26 @@ mixin _NativeMessagingHandlers on _NativeMessagingHostBase {
     return {'ok': true, 'entry': _entryJson(saved)};
   }
 
-  List<VaultEntry> _matchOrigin(List<VaultEntry> entries, String origin) {
+  List<VaultEntry> _matchOrigin(
+    List<VaultEntry> entries,
+    String origin, {
+    String? pageTitle,
+    String? usernameHint,
+  }) {
     return matchByOrigin(
       candidates: entries,
       origin: origin,
       urlsOf: (e) => e.urls,
       idOf: (e) => e.uuid,
+      titleOf: (e) => e.title,
+      notesOf: (e) => e.notes,
+      tagsOf: (e) => e.tags,
+      extrasOf: (e) => [
+        for (final field in e.fields) '${field.type} ${field.value}',
+      ],
+      usernameOf: (e) => e.username,
+      pageTitle: pageTitle,
+      usernameHint: usernameHint,
     );
   }
 

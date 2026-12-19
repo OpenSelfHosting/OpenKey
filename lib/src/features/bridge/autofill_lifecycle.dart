@@ -36,7 +36,7 @@ class _AutofillLifecycleState extends State<AutofillLifecycle> {
   @override
   void dispose() {
     if (sl<AutofillBridge>().isSupported) {
-      sl<AutofillBridge>().setIntentHandler(null);
+      sl<AutofillBridge>().setIntentHandler(() {});
     }
     super.dispose();
   }

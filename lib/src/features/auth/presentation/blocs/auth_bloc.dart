@@ -35,6 +35,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthSetupRequested>(_onSetup);
     on<AuthUnlockRequested>(_onUnlock);
     on<AuthBiometricUnlockRequested>(_onBiometricUnlock);
+    on<AuthAutofillUnlockRequested>(_onAutofillUnlock);
     on<AuthLockRequested>(_onLock);
     on<AuthResetLocalVaultRequested>(_onResetLocalVault);
     on<AuthRestoreFromServerRequested>(_onRestoreFromServer);
@@ -235,6 +236,58 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     );
     if (payload == null) {
       // Cancel or failed auth — stay on unlock without a hard error snackbar.
+      emit(
+        state.copyWith(
+          status: AuthStatus.locked,
+          hasVault: true,
+          clearError: true,
+        ),
+      );
+      return;
+    }
+    final result = await _unlockWithKey(
+      UnlockWithVaultKeyParams(
+        vaultKey: payload.vaultKey,
+        authHash: payload.authHash,
+      ),
+    );
+    await result.fold(
+      (f) async => emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          error: f,
+          failedUnlockAttempts: state.failedUnlockAttempts + 1,
+        ),
+      ),
+      (_) async {
+        await sl<NativeMessagingHost>().start();
+        await sl<AutofillBridge>().syncCredentials();
+        _startVaultWatchers();
+        OpenKeyProduct.current.resumeAfterUnlock();
+
+        emit(
+          _withAccounts(
+            state.copyWith(
+              status: AuthStatus.unlocked,
+              hasVault: true,
+              email: _authRepository.email,
+              failedUnlockAttempts: 0,
+              addingAccount: false,
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _onAutofillUnlock(
+    AuthAutofillUnlockRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    if (state.isUnlocked) return;
+    emit(state.copyWith(status: AuthStatus.loading, clearError: true));
+    final payload = await sl<BiometricUnlockService>().unlockStoredVaultKey();
+    if (payload == null) {
       emit(
         state.copyWith(
           status: AuthStatus.locked,

@@ -10,6 +10,8 @@ data class AutofillCredential(
     val username: String,
     val password: String,
     val urls: List<String>,
+    val notes: String = "",
+    val tags: List<String> = emptyList(),
     val passkey: PasskeyAuthenticator.PasskeyPayload? = null,
     val iconPng: String? = null,
 ) {

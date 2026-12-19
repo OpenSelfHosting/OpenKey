@@ -214,6 +214,27 @@ class BiometricUnlockService {
       );
       if (!ok) return null;
 
+      return await unlockStoredVaultKey();
+    } on PlatformException catch (e) {
+      // -128 = errSecUserCanceled (Touch ID / Keychain prompt dismissed).
+      if (_isUserCanceled(e)) return null;
+      debugPrint('Biometric unlock PlatformException: $e');
+      return null;
+    } catch (e) {
+      debugPrint('Biometric unlock error: $e');
+      return null;
+    }
+  }
+
+  /// Unwraps the stored vault key after the caller already confirmed biometrics.
+  ///
+  /// Autofill uses this so the system prompt can stay on the login screen
+  /// instead of opening the full app.
+  Future<BiometricUnlockPayload?> unlockStoredVaultKey() async {
+    try {
+      final enabled = await isEnabled;
+      if (!enabled) return null;
+
       final wrapped = await _storage.read(key: _scoped(_wrappedKey));
       final deviceKeyB64 = await _storage.read(key: _scoped(_deviceKey));
       if (wrapped == null || deviceKeyB64 == null) return null;

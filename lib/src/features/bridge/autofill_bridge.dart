@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:openkey/dependency_injection.dart';
 import 'package:openkey/src/src.dart';
 import 'package:uuid/uuid.dart';
 
@@ -74,6 +75,8 @@ class AutofillBridge {
         return _handleUpdatePasskeySignCount(call.arguments);
       case 'savePasskeyFromAutofill':
         return _handleSavePasskeyFromAutofill(call.arguments);
+      case 'unlockVaultForAutofill':
+        return unlockVaultForAutofill();
       default:
         return null;
     }
@@ -105,6 +108,8 @@ class AutofillBridge {
             'username': e.username,
             'password': e.password,
             'urls': e.urls,
+            if (e.notes.trim().isNotEmpty) 'notes': e.notes,
+            if (e.tags.isNotEmpty) 'tags': e.tags,
             if (e.passkey != null) 'passkey': e.passkey!.toJson(),
             ...?(iconPng == null ? null : {'iconPng': iconPng}),
           };
@@ -240,6 +245,37 @@ class AutofillBridge {
     } catch (e, st) {
       okDebugLog('AutofillBridge.takePendingSave failed: $e\n$st');
       return null;
+    }
+  }
+
+  /// Unlocks the vault for Android Autofill after the native biometric prompt.
+  ///
+  /// Returns `true` when credentials were synced and suggestions can be shown.
+  Future<bool> unlockVaultForAutofill() async {
+    if (!isAndroid) return false;
+    try {
+      if (_session.isUnlocked) {
+        await syncCredentials();
+        return true;
+      }
+      if (!sl.isRegistered<AuthBloc>()) return false;
+      final bloc = sl<AuthBloc>();
+      if (bloc.state.isUnlocked) {
+        await syncCredentials();
+        return true;
+      }
+      final next = bloc.stream.firstWhere(
+        (state) =>
+            state.isUnlocked ||
+            state.status == AuthStatus.failure ||
+            state.status == AuthStatus.locked,
+      );
+      bloc.add(const AuthAutofillUnlockRequested());
+      final state = await next.timeout(const Duration(seconds: 25));
+      return state.isUnlocked;
+    } catch (e, st) {
+      okDebugLog('AutofillBridge.unlockVaultForAutofill failed: $e\n$st');
+      return false;
     }
   }
 

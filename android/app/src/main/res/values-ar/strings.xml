@@ -9,4 +9,6 @@
     <string name="autofill_biometric_title">التأكيد مع OpenKey</string>
     <string name="autofill_biometric_subtitle">تحقق أنه أنت لتعبئة بيانات الدخول</string>
     <string name="autofill_biometric_cancel">إلغاء</string>
+    <string name="autofill_unlock_biometric_title">فتح OpenKey</string>
+    <string name="autofill_unlock_biometric_subtitle">أكد هويتك لإظهار بيانات الدخول المحفوظة</string>
 </resources>
