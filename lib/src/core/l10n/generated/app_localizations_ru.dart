@@ -935,7 +935,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteEntryConfirm =>
-      'Пароль будет безвозвратно удалён из хранилища.';
+      'Пароль будет перемещён в корзину. Элементы в корзине по-прежнему учитываются в лимитах использования.';
 
   @override
   String get entryNotFound => 'Запись не найдена';
@@ -1038,7 +1038,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteCardConfirm =>
-      'Карта будет безвозвратно удалена из кошелька.';
+      'Карта будет перемещена в корзину. Элементы в корзине по-прежнему учитываются в лимитах использования.';
 
   @override
   String get cardNotFound => 'Карта не найдена';
@@ -1143,7 +1143,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteCryptoWalletConfirm =>
-      'Кошелёк и его секреты будут безвозвратно удалены.';
+      'Кошелёк будет перемещён в корзину. Элементы в корзине по-прежнему учитываются в лимитах использования.';
 
   @override
   String get cryptoWalletNotFound => 'Криптокошелёк не найден';
@@ -1271,7 +1271,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteSecretConfirm =>
-      'Секрет будет безвозвратно удалён из хранилища.';
+      'Секрет будет перемещён в корзину. Элементы в корзине по-прежнему учитываются в лимитах использования.';
 
   @override
   String get secretNotFound => 'Секрет не найден';
@@ -1892,7 +1892,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get proSubtitle =>
-      'Разблокируйте премиум-функции и поддержите разработку OpenKey.';
+      'Откройте Nearby, общий доступ и вложения. Хранилище, экспорт и резервные копии остаются бесплатными.';
 
   @override
   String get premiumFeatureTitle => 'Премиум-функция';
@@ -2561,13 +2561,179 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get officialAppLimitBody =>
-      'The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. Unlimited items, export, encrypted backups, attachments, and Nearby are in the official OpenKey app.';
+      'Сообщественная версия включает до 50 логинов и 3 папки, карты, кошельки и секреты. Официальное приложение OpenKey оставляет хранилище, экспорт и шифрованные копии бесплатными. Nearby, общий доступ и вложения — OpenKey Pro.';
 
   @override
   String get officialAppProBody =>
-      'This feature ships in the official OpenKey app (export, encrypted backups, attachments, Nearby, and Pro).';
+      'Эта функция есть в официальном приложении OpenKey. Nearby, общий доступ и вложения — OpenKey Pro.';
 
   @override
   String get failureOfficialAppOnly =>
       'This feature is available in the official OpenKey app.';
+
+  @override
+  String get trash => 'Корзина';
+
+  @override
+  String get trashSubtitle => 'Восстановить или удалить элементы навсегда.';
+
+  @override
+  String get trashEmpty => 'Корзина пуста';
+
+  @override
+  String get trashEmptyMessage =>
+      'Здесь появляются удалённые пароли, карты, кошельки и секреты.';
+
+  @override
+  String get restore => 'Восстановить';
+
+  @override
+  String get deleteForever => 'Удалить навсегда';
+
+  @override
+  String get deleteForeverConfirm =>
+      'Элемент будет удалён окончательно и больше не будет учитываться в лимитах использования.';
+
+  @override
+  String get emptyTrash => 'Очистить корзину';
+
+  @override
+  String get emptyTrashConfirm =>
+      'Окончательно удалить всё содержимое корзины? Это действие нельзя отменить.';
+
+  @override
+  String get trashRestored => 'Восстановлено из корзины';
+
+  @override
+  String get trashDeletedForever => 'Удалено навсегда';
+
+  @override
+  String get trashEmptied => 'Корзина очищена';
+
+  @override
+  String get trashEntries => 'Пароль';
+
+  @override
+  String get trashCollections => 'Папка';
+
+  @override
+  String get trashCards => 'Карта';
+
+  @override
+  String get trashCrypto => 'Криптокошелёк';
+
+  @override
+  String get trashSecrets => 'Секрет';
+
+  @override
+  String get trashCountsTowardLimit =>
+      'Элементы в корзине учитываются в лимитах использования, пока не будут удалены окончательно.';
+
+  @override
+  String get unlockNearbyTitle => 'Синхронизация Nearby';
+
+  @override
+  String get unlockNearbySubtitle =>
+      'Объединяйте хранилища или отправляйте логин по Wi-Fi без сервера.';
+
+  @override
+  String get unlockSharingTitle => 'Общий доступ и организации';
+
+  @override
+  String get unlockSharingSubtitle =>
+      'Делитесь выбранными записями с семьёй или командой на своём сервере.';
+
+  @override
+  String get familyMonthly => 'Семейный месяц';
+
+  @override
+  String get familyYearly => 'Семейный год';
+
+  @override
+  String get familyMonthlySubtitle =>
+      'Одна подписка на семью. Автопродление, отмена в любой момент';
+
+  @override
+  String get familyYearlySubtitle =>
+      'Лучшая цена для семьи. Автопродление, отмена в любой момент';
+
+  @override
+  String familyMonthlySubscribeLabel(String price) {
+    return 'Семейная подписка за $price / месяц';
+  }
+
+  @override
+  String familyYearlySubscribeLabel(String price) {
+    return 'Семейная подписка за $price / год';
+  }
+
+  @override
+  String get trashTabPasswords => 'Пароли';
+
+  @override
+  String get mcpTitle => 'MCP';
+
+  @override
+  String get mcpSubtitle =>
+      'Разрешить ИИ-клиентам сохранять секреты в OpenKey, не читая значения хранилища';
+
+  @override
+  String get mcpSheetSubtitle =>
+      'Подключите Cursor, Claude Code, Codex или другой MCP-клиент. OpenKey запрашивает подтверждение и никогда не возвращает сохранённые секреты агенту.';
+
+  @override
+  String get mcpEnable => 'Интеграция с MCP-клиентами';
+
+  @override
+  String get mcpEnableSubtitle =>
+      'Разрешить локальному MCP-серверу управлять окружениями, пока хранилище разблокировано.';
+
+  @override
+  String get mcpNeverReturnsSecrets =>
+      'Инструменты MCP могут показывать имена секретов и сохранять новые значения. Они не могут вернуть сохранённые значения ИИ.';
+
+  @override
+  String get mcpInstall => 'Установка';
+
+  @override
+  String get mcpConfigure => 'Конфиг MCP-клиента';
+
+  @override
+  String get mcpUnavailable =>
+      'Включите MCP и разблокируйте хранилище, чтобы клиенты могли подключиться.';
+
+  @override
+  String get mcpApproveConnectTitle => 'Разрешить доступ MCP?';
+
+  @override
+  String get mcpApproveEnvironmentTitle => 'Разрешить это окружение?';
+
+  @override
+  String get mcpApproveEnvFileTitle => 'Записать локальный файл .env?';
+
+  @override
+  String get mcpApproveConnectBody =>
+      'ИИ-клиент хочет использовать OpenKey MCP. Разрешение позволит управлять окружениями до блокировки хранилища.';
+
+  @override
+  String mcpApproveEnvironmentBody(String name) {
+    return 'Разрешить MCP-клиенту управлять окружением «$name» до блокировки хранилища?';
+  }
+
+  @override
+  String mcpApproveEnvFileBody(String name, String path) {
+    return 'Записать секреты из «$name» в $path? Файл останется на этом устройстве. Смените секреты, которые раньше хранились открытым текстом.';
+  }
+
+  @override
+  String get mcpClient => 'Клиент';
+
+  @override
+  String get mcpSecretNames => 'Имена секретов';
+
+  @override
+  String get mcpApprove => 'Разрешить';
+
+  @override
+  String get mcpDeny => 'Отклонить';
 }

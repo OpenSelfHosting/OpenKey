@@ -79,7 +79,10 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton(
     () => SyncService(sl(), sl(), sl(), sl(), sl(), sl(), sl()),
   );
+  sl.registerLazySingleton(() => SyncLiveService(sl(), sl(), sl(), sl(), sl()));
   sl.registerLazySingleton(() => ImportService(sl(), sl(), sl()));
+  sl.registerLazySingleton(() => VaultQuotaUsage(sl()));
+  sl.registerLazySingleton(() => TrashService(sl(), sl(), sl()));
   sl.registerLazySingleton(
     () => NativeMessagingHost(
       session: sl(),
@@ -88,6 +91,8 @@ Future<void> configureDependencies() async {
       crypto: sl(),
       secrets: sl(),
       collections: sl(),
+      dbManager: sl(),
+      metadata: sl(),
     ),
   );
   sl.registerLazySingleton(

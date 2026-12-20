@@ -60,6 +60,7 @@ class VaultMetadataStore {
   static const _onboardingCompletedKey = 'ok_onboarding_completed';
   static const _debugFreeProKey = 'ok_debug_free_pro';
   static const _reviewerProKey = 'ok_reviewer_pro';
+  static const _mcpEnabledKey = 'ok_mcp_enabled';
 
   static const _vaultStringLeaves = [
     'email',
@@ -576,6 +577,9 @@ class VaultMetadataStore {
   bool get blockScreenshot =>
       _boolOrLegacy('block_screenshot', _blockScreenshotKey, false);
 
+  /// Local MCP server access. Off until the user enables it in Settings.
+  bool get mcpEnabled => _prefs.getBool(_mcpEnabledKey) ?? false;
+
   /// When true, Autofill asks for biometrics before filling a login.
   bool get autofillRequireBiometric => _boolOrLegacy(
     'autofill_require_biometric',
@@ -724,6 +728,8 @@ class VaultMetadataStore {
 
   Future<void> setBlockScreenshot(bool value) =>
       _setVaultBool('block_screenshot', _blockScreenshotKey, value);
+
+  Future<void> setMcpEnabled(bool value) => _prefs.setBool(_mcpEnabledKey, value);
 
   Future<void> setDebugFreePro(bool value) =>
       _prefs.setBool(_debugFreeProKey, value);

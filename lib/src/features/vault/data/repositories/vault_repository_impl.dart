@@ -176,7 +176,7 @@ class CollectionRepositoryImpl implements CollectionRepository {
         );
       }
       await _dbManager.db.entryDao.unassignCollection(uuid);
-      await _dbManager.db.collectionDao.softDelete(uuid);
+      await _dbManager.db.collectionDao.purge(uuid);
       _scheduleVaultSync();
       return const Right(null);
     } catch (e) {

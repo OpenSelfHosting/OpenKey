@@ -55,7 +55,7 @@ class SetupPage extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            s.setupChooserSubtitle,
+            OpenKeyProduct.current.setupChooserSubtitle(context),
             style: textTheme.bodyMedium?.copyWith(
               color: scheme.onSurfaceVariant,
               height: 1.45,

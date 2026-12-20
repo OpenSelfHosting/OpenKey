@@ -3,13 +3,25 @@ part of 'native_messaging_host.dart';
 mixin _NativeMessagingHandlers on _NativeMessagingHostBase {
   @override
   Future<Map<String, dynamic>> handleMessage(Map<String, dynamic> msg) async {
+    final type = msg['type']?.toString();
+    if (mcpIsMcpType(type)) {
+      if (!_mcpAuthTokenValid(msg)) {
+        return {'ok': false, 'error': 'Unauthorized'};
+      }
+      return handleMcpMessage(msg);
+    }
     if (!_authTokenValid(msg)) {
       return {'ok': false, 'error': 'Unauthorized'};
     }
-    final type = msg['type']?.toString();
     switch (type) {
       case 'ping':
-        return {'ok': true, 'unlocked': _session.isUnlocked};
+        return {
+          'ok': true,
+          'unlocked': _session.isUnlocked,
+          'vaultGeneration': vaultGeneration,
+          'pro': OpenKeyProduct.current.hasProEntitlement,
+          'sharingRequiresPro': OpenKeyProduct.current.requiresPro('sharing'),
+        };
       case 'listForOrigin':
         if (!_session.isUnlocked) {
           return {'ok': false, 'error': 'Vault locked'};

@@ -532,19 +532,14 @@ class _CryptoPageBodyState extends State<_CryptoPageBody> {
                     ? null
                     : MEFab(
                         icon: const Icon(Icons.add),
-                        onPressed: () {
-                          final walletCount = context
-                              .read<CryptoBloc>()
-                              .state
-                              .wallets
-                              .length;
-                          if (!OpenKeyProduct.current.allowQuota(
+                        onPressed: () async {
+                          if (!await allowVaultQuota(
                             context,
                             OpenKeyQuota.cryptoWallets,
-                            walletCount,
                           )) {
                             return;
                           }
+                          if (!context.mounted) return;
                           context.push(AppRoutes.cryptoWalletNew.path);
                         },
                       ),

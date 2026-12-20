@@ -92,14 +92,10 @@ class _SecretEditorPageState extends State<SecretEditorPage> {
   Future<void> _save() async {
     if (_saving) return;
     if (widget.isNew) {
-      final count = context.read<SecretsBloc>().state.secrets.length;
-      if (!OpenKeyProduct.current.allowQuota(
-        context,
-        OpenKeyQuota.secrets,
-        count,
-      )) {
+      if (!await allowVaultQuota(context, OpenKeyQuota.secrets)) {
         return;
       }
+      if (!mounted) return;
     }
     final device = _device.trim();
     final secret = DevSecret(
@@ -160,10 +156,12 @@ class _SecretEditorPageState extends State<SecretEditorPage> {
                   title: SecretKind.values[i].label(context),
                   icon: SettingsIcon(
                     SecretKind.values[i].icon,
-                    backgroundColor:
-                        Theme.of(context).colorScheme.primaryContainer,
-                    foregroundColor:
-                        Theme.of(context).colorScheme.onPrimaryContainer,
+                    backgroundColor: Theme.of(
+                      context,
+                    ).colorScheme.primaryContainer,
+                    foregroundColor: Theme.of(
+                      context,
+                    ).colorScheme.onPrimaryContainer,
                   ),
                   trailing: _kind == SecretKind.values[i]
                       ? Icon(
@@ -175,8 +173,7 @@ class _SecretEditorPageState extends State<SecretEditorPage> {
                     i,
                     SecretKind.values.length,
                   ),
-                  onTap: () =>
-                      Navigator.pop(context, SecretKind.values[i]),
+                  onTap: () => Navigator.pop(context, SecretKind.values[i]),
                 ),
             ],
           ),
@@ -192,9 +189,7 @@ class _SecretEditorPageState extends State<SecretEditorPage> {
     final scheme = Theme.of(context).colorScheme;
 
     if (_loading) {
-      return const Scaffold(
-        body: Center(child: MELoadingIndicator()),
-      );
+      return const Scaffold(body: Center(child: MELoadingIndicator()));
     }
 
     return MESliverScaffold(
@@ -240,10 +235,7 @@ class _SecretEditorPageState extends State<SecretEditorPage> {
               const SizedBox(height: 12),
               METextField(controller: _name, label: s.secretName),
               const SizedBox(height: 12),
-              METextField(
-                controller: _username,
-                label: s.secretUsername,
-              ),
+              METextField(controller: _username, label: s.secretUsername),
               const SizedBox(height: 12),
               METextField(
                 controller: _host,
@@ -267,23 +259,13 @@ class _SecretEditorPageState extends State<SecretEditorPage> {
                   maxLines: 8,
                 )
               else
-                MEPasswordField(
-                  controller: _secret,
-                  label: _secretFieldLabel,
-                ),
+                MEPasswordField(controller: _secret, label: _secretFieldLabel),
               if (_kind == SecretKind.sshKey) ...[
                 const SizedBox(height: 12),
-                MEPasswordField(
-                  controller: _passphrase,
-                  label: s.passphrase,
-                ),
+                MEPasswordField(controller: _passphrase, label: s.passphrase),
               ],
               const SizedBox(height: 12),
-              METextField(
-                controller: _notes,
-                label: s.notes,
-                maxLines: 3,
-              ),
+              METextField(controller: _notes, label: s.notes, maxLines: 3),
               const SizedBox(height: 24),
               MEButton(
                 size: MEButtonSize.large,

@@ -936,7 +936,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteEntryConfirm =>
-      'This permanently removes the password from your vault.';
+      'This moves the password to Trash. Items in Trash still count toward usage limits.';
 
   @override
   String get entryNotFound => 'Entry not found';
@@ -1039,7 +1039,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteCardConfirm =>
-      'This permanently removes the card from your wallet.';
+      'This moves the card to Trash. Items in Trash still count toward usage limits.';
 
   @override
   String get cardNotFound => 'Card not found';
@@ -1144,7 +1144,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteCryptoWalletConfirm =>
-      'This permanently removes the wallet and its secrets from your vault.';
+      'This moves the wallet to Trash. Items in Trash still count toward usage limits.';
 
   @override
   String get cryptoWalletNotFound => 'Crypto wallet not found';
@@ -1272,7 +1272,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteSecretConfirm =>
-      'This permanently removes the secret from your vault.';
+      'This moves the secret to Trash. Items in Trash still count toward usage limits.';
 
   @override
   String get secretNotFound => 'Secret not found';
@@ -1884,7 +1884,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proSubtitle =>
-      'Unlock premium features and support OpenKey development.';
+      'Unlock Nearby, sharing, and attachments. Your vault, export, and backup stay free.';
 
   @override
   String get premiumFeatureTitle => 'Premium feature';
@@ -2553,13 +2553,179 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get officialAppLimitBody =>
-      'The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. Unlimited items, export, encrypted backups, attachments, and Nearby are in the official OpenKey app.';
+      'The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. The official OpenKey app keeps the vault, export, and encrypted backups free. Nearby, sharing, and attachments are OpenKey Pro.';
 
   @override
   String get officialAppProBody =>
-      'This feature ships in the official OpenKey app (export, encrypted backups, attachments, Nearby, and Pro).';
+      'This feature ships in the official OpenKey app. Nearby, sharing, and attachments are OpenKey Pro.';
 
   @override
   String get failureOfficialAppOnly =>
       'This feature is available in the official OpenKey app.';
+
+  @override
+  String get trash => 'Trash';
+
+  @override
+  String get trashSubtitle => 'Restore or permanently delete items.';
+
+  @override
+  String get trashEmpty => 'Trash is empty';
+
+  @override
+  String get trashEmptyMessage =>
+      'Deleted passwords, cards, wallets, and secrets appear here.';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get deleteForever => 'Delete forever';
+
+  @override
+  String get deleteForeverConfirm =>
+      'This permanently removes the item. It will no longer count toward usage limits.';
+
+  @override
+  String get emptyTrash => 'Empty trash';
+
+  @override
+  String get emptyTrashConfirm =>
+      'Permanently delete everything in Trash? This cannot be undone.';
+
+  @override
+  String get trashRestored => 'Restored from Trash';
+
+  @override
+  String get trashDeletedForever => 'Deleted forever';
+
+  @override
+  String get trashEmptied => 'Trash emptied';
+
+  @override
+  String get trashEntries => 'Password';
+
+  @override
+  String get trashCollections => 'Folder';
+
+  @override
+  String get trashCards => 'Card';
+
+  @override
+  String get trashCrypto => 'Crypto wallet';
+
+  @override
+  String get trashSecrets => 'Secret';
+
+  @override
+  String get trashCountsTowardLimit =>
+      'Items in Trash still count toward usage limits until they are permanently deleted.';
+
+  @override
+  String get unlockNearbyTitle => 'Nearby sync';
+
+  @override
+  String get unlockNearbySubtitle =>
+      'Merge vaults or send a login over Wi-Fi with no server.';
+
+  @override
+  String get unlockSharingTitle => 'Sharing and organizations';
+
+  @override
+  String get unlockSharingSubtitle =>
+      'Share selected items with family or a team on your self-hosted server.';
+
+  @override
+  String get familyMonthly => 'Family monthly';
+
+  @override
+  String get familyYearly => 'Family yearly';
+
+  @override
+  String get familyMonthlySubtitle =>
+      'One subscription for the household. Auto-renew, cancel anytime';
+
+  @override
+  String get familyYearlySubtitle =>
+      'Best household value. Auto-renew, cancel anytime';
+
+  @override
+  String familyMonthlySubscribeLabel(String price) {
+    return 'Subscribe to Family for $price / month';
+  }
+
+  @override
+  String familyYearlySubscribeLabel(String price) {
+    return 'Subscribe to Family for $price / year';
+  }
+
+  @override
+  String get trashTabPasswords => 'Passwords';
+
+  @override
+  String get mcpTitle => 'MCP';
+
+  @override
+  String get mcpSubtitle =>
+      'Let AI clients store secrets in OpenKey without reading vault values';
+
+  @override
+  String get mcpSheetSubtitle =>
+      'Connect Cursor, Claude Code, Codex, or another MCP client. OpenKey asks for approval and never returns stored secret values to the agent.';
+
+  @override
+  String get mcpEnable => 'Integrate with MCP clients';
+
+  @override
+  String get mcpEnableSubtitle =>
+      'Allow a local MCP server to manage Environments while the vault is unlocked.';
+
+  @override
+  String get mcpNeverReturnsSecrets =>
+      'MCP tools can list secret names and store new values. They cannot read stored secret values back to the AI.';
+
+  @override
+  String get mcpInstall => 'Install';
+
+  @override
+  String get mcpConfigure => 'MCP client config';
+
+  @override
+  String get mcpUnavailable =>
+      'Enable MCP and unlock the vault to let clients connect.';
+
+  @override
+  String get mcpApproveConnectTitle => 'Allow MCP access?';
+
+  @override
+  String get mcpApproveEnvironmentTitle => 'Allow this Environment?';
+
+  @override
+  String get mcpApproveEnvFileTitle => 'Write a local .env file?';
+
+  @override
+  String get mcpApproveConnectBody =>
+      'An AI client wants to use OpenKey MCP. Approving lets it manage Environments until the vault locks.';
+
+  @override
+  String mcpApproveEnvironmentBody(String name) {
+    return 'Allow the MCP client to manage the Environment “$name” until the vault locks?';
+  }
+
+  @override
+  String mcpApproveEnvFileBody(String name, String path) {
+    return 'Write secrets from “$name” to $path? The file stays on this device. Rotate any secret that was previously stored in plaintext.';
+  }
+
+  @override
+  String get mcpClient => 'Client';
+
+  @override
+  String get mcpSecretNames => 'Secret names';
+
+  @override
+  String get mcpApprove => 'Allow';
+
+  @override
+  String get mcpDeny => 'Deny';
 }

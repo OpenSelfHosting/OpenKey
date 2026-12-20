@@ -84,14 +84,10 @@ class _WalletEditorPageState extends State<WalletEditorPage> {
   Future<void> _save() async {
     if (_saving) return;
     if (widget.isNew) {
-      final cardCount = context.read<WalletBloc>().state.cards.length;
-      if (!OpenKeyProduct.current.allowQuota(
-        context,
-        OpenKeyQuota.wallets,
-        cardCount,
-      )) {
+      if (!await allowVaultQuota(context, OpenKeyQuota.wallets)) {
         return;
       }
+      if (!mounted) return;
     }
     final bank = _bank.trim();
     final card = WalletCard(

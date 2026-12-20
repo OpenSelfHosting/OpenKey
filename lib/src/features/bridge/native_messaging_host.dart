@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
+import 'package:get_it/get_it.dart';
 import 'package:openkey/src/src.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -11,6 +12,7 @@ import 'package:uuid/uuid.dart';
 
 part 'native_messaging_register.dart';
 part 'native_messaging_handlers.dart';
+part 'native_messaging_mcp.dart';
 
 /// Local bridge for the browser extension.
 ///
@@ -19,7 +21,7 @@ part 'native_messaging_handlers.dart';
 /// (`openkey_native_host` / `openkey_native_host.py`) speaks Chrome's stdio
 /// framing and forwards JSON to this endpoint.
 class NativeMessagingHost extends _NativeMessagingHostBase
-    with _NativeMessagingRegister, _NativeMessagingHandlers {
+    with _NativeMessagingRegister, _NativeMessagingHandlers, _NativeMessagingMcp {
   NativeMessagingHost({
     required VaultSession session,
     required EntryRepository entries,
@@ -27,6 +29,8 @@ class NativeMessagingHost extends _NativeMessagingHostBase
     CryptoRepository? crypto,
     SecretsRepository? secrets,
     CollectionRepository? collections,
+    DatabaseManager? dbManager,
+    VaultMetadataStore? metadata,
   }) : super(
           session,
           entries,
@@ -34,6 +38,8 @@ class NativeMessagingHost extends _NativeMessagingHostBase
           crypto,
           secrets,
           collections,
+          dbManager,
+          metadata,
         );
 
   static const hostName = _NativeMessagingHostBase.hostName;
@@ -52,6 +58,8 @@ abstract class _NativeMessagingHostBase {
     this._crypto,
     this._secrets,
     this._collections,
+    this._dbManager,
+    this._metadata,
   );
 
   final VaultSession _session;
@@ -60,10 +68,24 @@ abstract class _NativeMessagingHostBase {
   final CryptoRepository? _crypto;
   final SecretsRepository? _secrets;
   final CollectionRepository? _collections;
+  final DatabaseManager? _dbManager;
+  final VaultMetadataStore? _metadata;
   ServerSocket? _socketServer;
+
+  /// Bumped whenever local vault rows change so the extension can refresh.
+  int vaultGeneration = 0;
+  StreamSubscription<List<EntryTableData>>? _entryGenerationSub;
+  StreamSubscription<List<CollectionTableData>>? _collectionGenerationSub;
 
   /// Per-unlock secret required on every native-messaging request.
   String? _bridgeAuthToken;
+
+  /// Restricted per-unlock token for the local MCP server. Cannot dump the vault.
+  String? _mcpBridgeAuthToken;
+
+  /// MCP approvals last until the vault locks.
+  bool _mcpClientApproved = false;
+  final Set<String> _mcpApprovedEnvironments = <String>{};
 
   static const hostName = 'com.openselfhosting.openkey';
 
@@ -71,6 +93,7 @@ abstract class _NativeMessagingHostBase {
   static const defaultSocketFileName = 'openkey-native.sock';
   static const defaultPortFileName = 'openkey-native.port';
   static const defaultTokenFileName = 'openkey-native.token';
+  static const defaultMcpTokenFileName = 'openkey-mcp.token';
 
   /// Reject oversized frames from a local client (DoS / memory abuse).
   static const _maxFrameBytes = 2 * 1024 * 1024;
@@ -92,6 +115,9 @@ abstract class _NativeMessagingHostBase {
 
   /// Per-unlock auth token for local CLI / native messaging clients.
   String? get cliBridgeAuthToken => _bridgeAuthToken;
+
+  /// Per-unlock auth token for the local MCP server.
+  String? get mcpBridgeAuthToken => _mcpBridgeAuthToken;
 
   Future<Directory> _windowsOpenKeyDir() async {
     final local = Platform.environment['LOCALAPPDATA'];
@@ -141,6 +167,10 @@ abstract class _NativeMessagingHostBase {
     return File(p.join(p.dirname(socketPath), defaultTokenFileName));
   }
 
+  Future<File?> _mcpTokenFileForSocket(String socketPath) async {
+    return File(p.join(p.dirname(socketPath), defaultMcpTokenFileName));
+  }
+
   Future<File?> _windowsTokenFile() async {
     if (!_isWindows) return null;
     final dir = await _windowsOpenKeyDir();
@@ -172,6 +202,54 @@ abstract class _NativeMessagingHostBase {
     );
   }
 
+  bool _mcpAuthTokenValid(Map<String, dynamic> msg) {
+    return nativeBridgeAuthMatches(
+      _mcpBridgeAuthToken,
+      msg['auth']?.toString(),
+    );
+  }
+
+  String _newBridgeToken() =>
+      const Uuid().v4().replaceAll('-', '') +
+      const Uuid().v4().replaceAll('-', '');
+
+  Future<void> _writeMcpAuthToken(File file) async {
+    final token = _newBridgeToken();
+    _mcpBridgeAuthToken = token;
+    await file.writeAsString(token, flush: true);
+    await _chmodOwnerOnly(file.path);
+  }
+
+  Future<void> _clearMcpAuthToken([File? file]) async {
+    _mcpBridgeAuthToken = null;
+    _mcpClientApproved = false;
+    _mcpApprovedEnvironments.clear();
+    if (file == null) return;
+    try {
+      if (await file.exists()) await file.delete();
+    } catch (_) {}
+  }
+
+  Future<File?> _activeMcpTokenFile() async {
+    if (_usesLoopbackTcp) return _loopbackMcpTokenFile();
+    final path = await socketPath();
+    if (path == null) return null;
+    return _mcpTokenFileForSocket(path);
+  }
+
+  /// Writes or removes the MCP token to match the current unlock + setting.
+  Future<void> syncMcpAccess() async {
+    final file = await _activeMcpTokenFile();
+    final enabled = _metadata?.mcpEnabled == true && _session.isUnlocked;
+    if (!enabled) {
+      await _clearMcpAuthToken(file);
+      return;
+    }
+    if (file == null) return;
+    if (_mcpBridgeAuthToken != null && await file.exists()) return;
+    await _writeMcpAuthToken(file);
+  }
+
   Future<void> _chmodOwnerOnly(String path) async {
     if (_isWindows) {
       final user = Platform.environment['USERNAME'];
@@ -192,8 +270,29 @@ abstract class _NativeMessagingHostBase {
     } catch (_) {}
   }
 
+  void _startVaultGenerationWatch() {
+    _stopVaultGenerationWatch();
+    final dbManager = _dbManager;
+    if (dbManager == null || !dbManager.isOpen) return;
+    vaultGeneration++;
+    _entryGenerationSub = dbManager.db.entryDao.watchAll().listen((_) {
+      vaultGeneration++;
+    });
+    _collectionGenerationSub = dbManager.db.collectionDao.watchAll().listen((_) {
+      vaultGeneration++;
+    });
+  }
+
+  void _stopVaultGenerationWatch() {
+    unawaited(_entryGenerationSub?.cancel() ?? Future<void>.value());
+    unawaited(_collectionGenerationSub?.cancel() ?? Future<void>.value());
+    _entryGenerationSub = null;
+    _collectionGenerationSub = null;
+  }
+
   Future<void> start() async {
     await stop();
+    _startVaultGenerationWatch();
 
     if (_usesLoopbackTcp) {
       await _startLoopbackTcp();
@@ -213,6 +312,7 @@ abstract class _NativeMessagingHostBase {
       // Clear any stale token before bind so a failed start cannot leave a
       // usable secret on disk without a live listener.
       await _clearBridgeAuthToken(await _tokenFileForSocket(path));
+      await _clearMcpAuthToken(await _mcpTokenFileForSocket(path));
       _socketServer = await ServerSocket.bind(
         InternetAddress(path, type: InternetAddressType.unix),
         0,
@@ -222,6 +322,7 @@ abstract class _NativeMessagingHostBase {
       if (tokenFile != null) {
         await _writeBridgeAuthToken(tokenFile);
       }
+      await syncMcpAccess();
       _socketServer!.listen(_handleClient);
       okDebugLog('NativeMessagingHost listening on $path');
       // macOS has no C++ host registrar — install the Python bridge + manifests.
@@ -232,6 +333,7 @@ abstract class _NativeMessagingHostBase {
       okDebugLog('NativeMessagingHost failed to start at $path: $e\n$st');
       _socketServer = null;
       await _clearBridgeAuthToken(await _tokenFileForSocket(path));
+      await _clearMcpAuthToken(await _mcpTokenFileForSocket(path));
     }
   }
 
@@ -292,6 +394,7 @@ abstract class _NativeMessagingHostBase {
   Future<void> _startLoopbackTcp() async {
     try {
       await _clearBridgeAuthToken(await _loopbackTokenFile());
+      await _clearMcpAuthToken(await _loopbackMcpTokenFile());
       _socketServer = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
       final port = _socketServer!.port;
       final portFile = await _loopbackPortFile();
@@ -303,12 +406,14 @@ abstract class _NativeMessagingHostBase {
       if (tokenFile != null) {
         await _writeBridgeAuthToken(tokenFile);
       }
+      await syncMcpAccess();
       _socketServer!.listen(_handleClient);
       okDebugLog('NativeMessagingHost listening on 127.0.0.1:$port');
     } catch (e, st) {
       okDebugLog('NativeMessagingHost loopback TCP failed: $e\n$st');
       _socketServer = null;
       await _clearBridgeAuthToken(await _loopbackTokenFile());
+      await _clearMcpAuthToken(await _loopbackMcpTokenFile());
     }
   }
 
@@ -330,11 +435,25 @@ abstract class _NativeMessagingHostBase {
     return null;
   }
 
+  Future<File?> _loopbackMcpTokenFile() async {
+    if (_isWindows) {
+      final dir = await _windowsOpenKeyDir();
+      return File(p.join(dir.path, defaultMcpTokenFileName));
+    }
+    if (_isAndroid) {
+      final dir = await getApplicationSupportDirectory();
+      return File(p.join(dir.path, defaultMcpTokenFileName));
+    }
+    return null;
+  }
+
   Future<void> stop() async {
+    _stopVaultGenerationWatch();
     final server = _socketServer;
     _socketServer = null;
     if (server == null) {
       await _clearBridgeAuthToken(await _loopbackTokenFile());
+      await _clearMcpAuthToken(await _loopbackMcpTokenFile());
       return;
     }
 
@@ -348,6 +467,7 @@ abstract class _NativeMessagingHostBase {
         if (await file.exists()) await file.delete();
       } catch (_) {}
       await _clearBridgeAuthToken(await _tokenFileForSocket(path));
+      await _clearMcpAuthToken(await _mcpTokenFileForSocket(path));
     }
 
     if (_usesLoopbackTcp) {
@@ -358,8 +478,10 @@ abstract class _NativeMessagingHostBase {
         }
       } catch (_) {}
       await _clearBridgeAuthToken(await _loopbackTokenFile());
+      await _clearMcpAuthToken(await _loopbackMcpTokenFile());
     } else {
       _bridgeAuthToken = null;
+      await _clearMcpAuthToken();
     }
   }
 
@@ -435,4 +557,5 @@ abstract class _NativeMessagingHostBase {
   // Implemented by [_NativeMessagingRegister] / [_NativeMessagingHandlers].
   Future<bool> registerBrowserNativeHost({String? chromeExtensionId});
   Future<Map<String, dynamic>> handleMessage(Map<String, dynamic> msg);
+  Future<Map<String, dynamic>> handleMcpMessage(Map<String, dynamic> msg);
 }

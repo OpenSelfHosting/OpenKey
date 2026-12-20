@@ -9,9 +9,14 @@ import 'package:openkey/src/src.dart';
 
 /// Read-only password entry details, built with Material 3 Expressive widgets.
 class PasswordDetailsPage extends StatefulWidget {
-  const PasswordDetailsPage({super.key, required this.uuid});
+  const PasswordDetailsPage({
+    super.key,
+    required this.uuid,
+    this.fromTrash = false,
+  });
 
   final String uuid;
+  final bool fromTrash;
 
   @override
   State<PasswordDetailsPage> createState() => _PasswordDetailsPageState();
@@ -23,6 +28,7 @@ class _PasswordDetailsPageState extends State<PasswordDetailsPage> {
   bool _notFound = false;
   bool _passwordVisible = false;
   bool _attachmentBusy = false;
+  bool _restoring = false;
   String? _totpCode;
   double _totpProgress = 0;
   Timer? _totpTimer;
@@ -45,6 +51,33 @@ class _PasswordDetailsPageState extends State<PasswordDetailsPage> {
         _loading = true;
         _notFound = false;
       });
+    }
+    if (widget.fromTrash) {
+      try {
+        final item = await sl<TrashService>().getItem(widget.uuid);
+        if (!mounted) return;
+        final entry = item?.entry;
+        if (entry == null) {
+          setState(() {
+            _loading = false;
+            _notFound = true;
+          });
+          return;
+        }
+        setState(() {
+          _entry = entry;
+          _loading = false;
+          _passwordVisible = false;
+        });
+        _startTotpTicker(entry.totp);
+      } catch (_) {
+        if (!mounted) return;
+        setState(() {
+          _loading = false;
+          _notFound = true;
+        });
+      }
+      return;
     }
     final result = await sl<GetEntryUsecase>()(widget.uuid);
     if (!mounted) return;
@@ -69,6 +102,46 @@ class _PasswordDetailsPageState extends State<PasswordDetailsPage> {
         _startTotpTicker(entry.totp);
       },
     );
+  }
+
+  Future<void> _restore() async {
+    final entry = _entry;
+    if (entry == null || _restoring) return;
+    setState(() => _restoring = true);
+    try {
+      await restoreTrashItem(
+        context,
+        TrashItem(
+          kind: TrashItemKind.entry,
+          uuid: entry.uuid,
+          title: entry.title,
+          deletedAt: DateTime.now(),
+          entry: entry,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
+  }
+
+  Future<void> _deleteForever() async {
+    final entry = _entry;
+    if (entry == null || _restoring) return;
+    setState(() => _restoring = true);
+    try {
+      await purgeTrashItem(
+        context,
+        TrashItem(
+          kind: TrashItemKind.entry,
+          uuid: entry.uuid,
+          title: entry.title,
+          deletedAt: DateTime.now(),
+          entry: entry,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
   }
 
   void _startTotpTicker(TotpConfig? config) {
@@ -278,24 +351,30 @@ class _PasswordDetailsPageState extends State<PasswordDetailsPage> {
         icon: const Icon(Icons.arrow_back_rounded),
         onPressed: () => context.pop(),
       ),
-      appBarActions: [
-        ...OpenKeyProduct.current.passwordDetailActions(context, entry),
-        MEIconButton(
-          tooltip: s.edit,
-          variant: MEButtonVariant.tonal,
-          size: MEButtonSize.small,
-          onPressed: _edit,
-          icon: const Icon(Icons.edit_outlined),
-        ),
-        SizedBox(width: 4),
-        MEIconButton(
-          tooltip: s.delete,
-          variant: MEButtonVariant.text,
-          size: MEButtonSize.small,
-          onPressed: _confirmDelete,
-          icon: Icon(Icons.delete_outline_rounded, color: scheme.error),
-        ),
-      ],
+      appBarActions: widget.fromTrash
+          ? trashRestoreAppBarActions(
+              context: context,
+              onRestore: _restoring ? null : _restore,
+              onDelete: _restoring ? null : _deleteForever,
+            )
+          : [
+              ...OpenKeyProduct.current.passwordDetailActions(context, entry),
+              MEIconButton(
+                tooltip: s.edit,
+                variant: MEButtonVariant.tonal,
+                size: MEButtonSize.small,
+                onPressed: _edit,
+                icon: const Icon(Icons.edit_outlined),
+              ),
+              SizedBox(width: 4),
+              MEIconButton(
+                tooltip: s.delete,
+                variant: MEButtonVariant.text,
+                size: MEButtonSize.small,
+                onPressed: _confirmDelete,
+                icon: Icon(Icons.delete_outline_rounded, color: scheme.error),
+              ),
+            ],
       slivers: [
         // Hero
         SliverToBoxAdapter(

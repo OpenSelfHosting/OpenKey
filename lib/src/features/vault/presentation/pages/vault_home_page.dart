@@ -72,20 +72,11 @@ class _VaultHomePageState extends State<VaultHomePage> {
     context.read<EntryBloc>().add(const EntrySearchModeChanged(false));
   }
 
-  void _createCollection() {
-    final collectionCount = context
-        .read<CollectionBloc>()
-        .state
-        .allCollections
-        .where((c) => !ReservedCollections.isReserved(c.uuid))
-        .length;
-    if (!OpenKeyProduct.current.allowQuota(
-      context,
-      OpenKeyQuota.collections,
-      collectionCount,
-    )) {
+  Future<void> _createCollection() async {
+    if (!await allowVaultQuota(context, OpenKeyQuota.collections)) {
       return;
     }
+    if (!mounted) return;
     UpsertCollectionSheet.show(context);
   }
 
@@ -305,24 +296,14 @@ class _VaultHomePageState extends State<VaultHomePage> {
                           ? null
                           : MEFab(
                               icon: const Icon(Icons.add),
-                              onPressed: () {
-                                final entryCount = context
-                                    .read<EntryBloc>()
-                                    .state
-                                    .entries
-                                    .where(
-                                      (e) => !ReservedCollections.isReserved(
-                                        e.collectionUuid,
-                                      ),
-                                    )
-                                    .length;
-                                if (!OpenKeyProduct.current.allowQuota(
+                              onPressed: () async {
+                                if (!await allowVaultQuota(
                                   context,
                                   OpenKeyQuota.entries,
-                                  entryCount,
                                 )) {
                                   return;
                                 }
+                                if (!context.mounted) return;
                                 final folder =
                                     collectionState.currentFolderUuid;
                                 final path = folder == null

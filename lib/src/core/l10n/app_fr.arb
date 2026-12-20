@@ -255,7 +255,7 @@
   "delete": "Supprimer",
   "cancel": "Annuler",
   "deleteEntry": "Supprimer l’entrée ?",
-  "deleteEntryConfirm": "Cela supprime définitivement le mot de passe de votre coffre.",
+  "deleteEntryConfirm": "Le mot de passe sera déplacé vers la corbeille. Les éléments de la corbeille comptent toujours dans les limites d'utilisation.",
   "entryNotFound": "Entrée introuvable",
   "entryNotFoundMessage": "Ce mot de passe a peut-être été supprimé.",
   "goBack": "Retour",
@@ -281,7 +281,7 @@
   "copyCvc": "Copier le CVC",
   "tapCardToFlip": "Appuyez sur la carte pour la retourner",
   "deleteCard": "Supprimer la carte ?",
-  "deleteCardConfirm": "Cela supprime définitivement la carte de votre portefeuille.",
+  "deleteCardConfirm": "La carte sera déplacée vers la corbeille. Les éléments de la corbeille comptent toujours dans les limites d'utilisation.",
   "cardNotFound": "Carte introuvable",
   "cardNotFoundMessage": "Cette carte a peut-être été supprimée.",
   "bank": "Banque",
@@ -315,7 +315,7 @@
   "cryptoDetails": "Détails du portefeuille",
   "copyAddress": "Copier l’adresse",
   "deleteCryptoWallet": "Supprimer le portefeuille crypto ?",
-  "deleteCryptoWalletConfirm": "Cela supprime définitivement le portefeuille et ses secrets de votre coffre.",
+  "deleteCryptoWalletConfirm": "Le portefeuille sera déplacé vers la corbeille. Les éléments de la corbeille comptent toujours dans les limites d'utilisation.",
   "cryptoWalletNotFound": "Portefeuille crypto introuvable",
   "cryptoWalletNotFoundMessage": "Ce portefeuille a peut-être été supprimé.",
   "folders": "Dossiers",
@@ -622,7 +622,7 @@
   "secretDetails": "Détails du secret",
   "copySecret": "Copier le secret",
   "deleteSecret": "Supprimer le secret ?",
-  "deleteSecretConfirm": "Cela supprime définitivement le secret de votre coffre.",
+  "deleteSecretConfirm": "Le secret sera déplacé vers la corbeille. Les éléments de la corbeille comptent toujours dans les limites d'utilisation.",
   "secretNotFound": "Secret introuvable",
   "secretNotFoundMessage": "Ce secret a peut-être été supprimé.",
   "reverseOrderSecretsSubtitle": "Afficher les secrets en ordre inverse.",
@@ -643,7 +643,7 @@
   "secretMoved": "Secret déplacé",
   "emptyDevice": "Aucun secret sur cet appareil",
   "openKeyPro": "OpenKey Pro",
-  "proSubtitle": "Débloquez les fonctions premium et soutenez le développement d’OpenKey.",
+  "proSubtitle": "Débloquez Nearby, le partage et les pièces jointes. Le coffre, l’export et la sauvegarde restent gratuits.",
   "premiumFeatureTitle": "Fonctionnalité premium",
   "premiumFeatureSubtitle": "Abonnez-vous pour débloquer cette fonctionnalité premium.",
   "premiumFeatureContent": "Ceci est une fonctionnalité premium. Abonnez-vous pour y accéder.",
@@ -870,7 +870,86 @@
   "testStoreSimulatedPurchaseErrorMsg": "Erreur d’achat simulé du magasin de test.",
   "getOfficialApp": "Get the official app",
   "communityEdition": "Community edition",
-  "officialAppLimitBody": "The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. Unlimited items, export, encrypted backups, attachments, and Nearby are in the official OpenKey app.",
-  "officialAppProBody": "This feature ships in the official OpenKey app (export, encrypted backups, attachments, Nearby, and Pro).",
-  "failureOfficialAppOnly": "This feature is available in the official OpenKey app."
+  "officialAppLimitBody": "L’édition communautaire comprend jusqu’à 50 identifiants et 3 dossiers, cartes, portefeuilles et secrets. L’app officielle OpenKey garde le coffre, l’export et les sauvegardes chiffrées gratuits. Nearby, le partage et les pièces jointes sont OpenKey Pro.",
+  "officialAppProBody": "Cette fonction est dans l’app officielle OpenKey. Nearby, le partage et les pièces jointes sont OpenKey Pro.",
+  "failureOfficialAppOnly": "This feature is available in the official OpenKey app.",
+  "trash": "Corbeille",
+  "trashSubtitle": "Restaurer ou supprimer définitivement des éléments.",
+  "trashEmpty": "La corbeille est vide",
+  "trashEmptyMessage": "Les mots de passe, cartes, portefeuilles et secrets supprimés apparaissent ici.",
+  "restore": "Restaurer",
+  "deleteForever": "Supprimer définitivement",
+  "deleteForeverConfirm": "L'élément sera définitivement supprimé et ne comptera plus dans les limites d'utilisation.",
+  "emptyTrash": "Vider la corbeille",
+  "emptyTrashConfirm": "Supprimer définitivement tout le contenu de la corbeille ? Cette action est irréversible.",
+  "trashRestored": "Restauré depuis la corbeille",
+  "trashDeletedForever": "Supprimé définitivement",
+  "trashEmptied": "Corbeille vidée",
+  "trashEntries": "Mot de passe",
+  "trashCollections": "Dossier",
+  "trashCards": "Carte",
+  "trashCrypto": "Portefeuille crypto",
+  "trashSecrets": "Secret",
+  "trashCountsTowardLimit": "Les éléments de la corbeille comptent dans les limites d'utilisation jusqu'à leur suppression définitive.",
+  "unlockNearbyTitle": "Sync Nearby",
+  "unlockNearbySubtitle": "Fusionnez des coffres ou envoyez un identifiant en Wi-Fi sans serveur.",
+  "unlockSharingTitle": "Partage et organisations",
+  "unlockSharingSubtitle": "Partagez des éléments choisis avec la famille ou une équipe sur votre serveur auto-hébergé.",
+  "familyMonthly": "Famille mensuel",
+  "familyYearly": "Famille annuel",
+  "familyMonthlySubtitle": "Un abonnement pour le foyer. Renouvellement auto, annulable",
+  "familyYearlySubtitle": "Meilleure offre foyer. Renouvellement auto, annulable",
+  "familyMonthlySubscribeLabel": "S’abonner Famille pour {price} / mois",
+  "@familyMonthlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYearlySubscribeLabel": "S’abonner Famille pour {price} / an",
+  "@familyYearlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "trashTabPasswords": "Mots de passe",
+  "mcpTitle": "MCP",
+  "mcpSubtitle": "Permettre aux clients IA d’enregistrer des secrets dans OpenKey sans lire les valeurs du coffre",
+  "mcpSheetSubtitle": "Connectez Cursor, Claude Code, Codex ou un autre client MCP. OpenKey demande votre accord et ne renvoie jamais les valeurs secrètes à l’agent.",
+  "mcpEnable": "Intégrer les clients MCP",
+  "mcpEnableSubtitle": "Autoriser un serveur MCP local à gérer les environnements tant que le coffre est déverrouillé.",
+  "mcpNeverReturnsSecrets": "Les outils MCP peuvent lister les noms des secrets et enregistrer de nouvelles valeurs. Ils ne peuvent pas renvoyer les valeurs stockées à l’IA.",
+  "mcpInstall": "Installer",
+  "mcpConfigure": "Config client MCP",
+  "mcpUnavailable": "Activez MCP et déverrouillez le coffre pour permettre la connexion.",
+  "mcpApproveConnectTitle": "Autoriser l’accès MCP ?",
+  "mcpApproveEnvironmentTitle": "Autoriser cet environnement ?",
+  "mcpApproveEnvFileTitle": "Écrire un fichier .env local ?",
+  "mcpApproveConnectBody": "Un client IA veut utiliser OpenKey MCP. L’autorisation lui permet de gérer les environnements jusqu’au verrouillage du coffre.",
+  "mcpApproveEnvironmentBody": "Autoriser le client MCP à gérer l’environnement « {name} » jusqu’au verrouillage du coffre ?",
+  "@mcpApproveEnvironmentBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpApproveEnvFileBody": "Écrire les secrets de « {name} » vers {path} ? Le fichier reste sur cet appareil. Faites tourner tout secret auparavant stocké en clair.",
+  "@mcpApproveEnvFileBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpClient": "Client",
+  "mcpSecretNames": "Noms des secrets",
+  "mcpApprove": "Autoriser",
+  "mcpDeny": "Refuser"
 }

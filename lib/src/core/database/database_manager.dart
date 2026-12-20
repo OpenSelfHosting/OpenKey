@@ -28,6 +28,7 @@ class DatabaseManager {
     await close();
     _accountId = accountId;
     _db = await AppDatabase.openEncrypted(dbKey, accountId: accountId);
+    await _db!.collectionDao.purgeDeleted();
   }
 
   Future<void> close() async {

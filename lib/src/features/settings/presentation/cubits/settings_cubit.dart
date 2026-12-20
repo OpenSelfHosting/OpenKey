@@ -156,6 +156,11 @@ class SettingsCubit extends Cubit<SettingsState> {
     );
     emit(next);
   }
+
+  Future<void> setMcpEnabled(bool value) async {
+    await _metadata.setMcpEnabled(value);
+    emit(state.copyWith(mcpEnabled: value));
+  }
 }
 
 class SettingsState extends Equatable {
@@ -182,6 +187,7 @@ class SettingsState extends Equatable {
     required this.passwordDigits,
     required this.passwordSymbols,
     required this.passwordAvoidAmbiguous,
+    required this.mcpEnabled,
   });
 
   factory SettingsState.fromStore(VaultMetadataStore store) {
@@ -214,6 +220,7 @@ class SettingsState extends Equatable {
       passwordDigits: store.passwordDigits,
       passwordSymbols: store.passwordSymbols,
       passwordAvoidAmbiguous: store.passwordAvoidAmbiguous,
+      mcpEnabled: store.mcpEnabled,
     );
   }
 
@@ -242,6 +249,7 @@ class SettingsState extends Equatable {
   final bool passwordDigits;
   final bool passwordSymbols;
   final bool passwordAvoidAmbiguous;
+  final bool mcpEnabled;
 
   bool get hasAnyCharset =>
       passwordUpper || passwordLower || passwordDigits || passwordSymbols;
@@ -290,6 +298,7 @@ class SettingsState extends Equatable {
     bool? passwordDigits,
     bool? passwordSymbols,
     bool? passwordAvoidAmbiguous,
+    bool? mcpEnabled,
   }) {
     return SettingsState(
       themeMode: themeMode ?? this.themeMode,
@@ -316,6 +325,7 @@ class SettingsState extends Equatable {
       passwordSymbols: passwordSymbols ?? this.passwordSymbols,
       passwordAvoidAmbiguous:
           passwordAvoidAmbiguous ?? this.passwordAvoidAmbiguous,
+      mcpEnabled: mcpEnabled ?? this.mcpEnabled,
     );
   }
 
@@ -343,5 +353,6 @@ class SettingsState extends Equatable {
     passwordDigits,
     passwordSymbols,
     passwordAvoidAmbiguous,
+    mcpEnabled,
   ];
 }

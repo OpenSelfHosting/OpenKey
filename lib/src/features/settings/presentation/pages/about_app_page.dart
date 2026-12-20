@@ -12,11 +12,7 @@ class AboutAppPage extends StatelessWidget {
     if (version == null || version.isEmpty) return;
     await Clipboard.setData(ClipboardData(text: version));
     if (!context.mounted) return;
-    showMEToast(
-      context,
-      message: context.s.copied,
-      kind: METoastKind.success,
-    );
+    showMEToast(context, message: context.s.copied, kind: METoastKind.success);
   }
 
   @override
@@ -109,8 +105,9 @@ class AboutAppPage extends StatelessWidget {
                       children: [
                         _SocialChip(
                           horizontalPadding: 14,
-                          onTap: () =>
-                              AppContact.openUrl(AppContact.openSelfHostingTelegram),
+                          onTap: () => AppContact.openUrl(
+                            AppContact.openSelfHostingTelegram,
+                          ),
                           child: Icon(
                             Icons.telegram,
                             size: 24,
@@ -119,8 +116,9 @@ class AboutAppPage extends StatelessWidget {
                         ),
                         _SocialChip(
                           horizontalPadding: 14,
-                          onTap: () =>
-                              AppContact.openUrl(AppContact.openSelfHostingWebsite),
+                          onTap: () => AppContact.openUrl(
+                            AppContact.openSelfHostingWebsite,
+                          ),
                           child: Icon(
                             CupertinoIcons.globe,
                             size: 24,
@@ -129,8 +127,9 @@ class AboutAppPage extends StatelessWidget {
                         ),
                         _SocialChip(
                           horizontalPadding: 14,
-                          onTap: () =>
-                              AppContact.openUrl(AppContact.openSelfHostingGithub),
+                          onTap: () => AppContact.openUrl(
+                            AppContact.openSelfHostingGithub,
+                          ),
                           child: Icon(
                             Icons.code_rounded,
                             size: 24,
@@ -146,9 +145,7 @@ class AboutAppPage extends StatelessWidget {
                   shape: ExpressiveShape.cookie12Sided,
                   backgroundColor: scheme.primaryContainer,
                   child: VectorGraphic(
-                    loader: const AssetBytesLoader(
-                      'assets/icon/company_logo.svg',
-                    ),
+                    loader: AssetBytesLoader(OpenKeyAssets.companyLogo),
                     width: 29,
                     height: 29,
                     colorFilter: ColorFilter.mode(

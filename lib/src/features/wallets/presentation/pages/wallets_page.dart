@@ -504,19 +504,14 @@ class _WalletsPageBodyState extends State<_WalletsPageBody> {
                     ? null
                     : MEFab(
                         icon: const Icon(Icons.add),
-                        onPressed: () {
-                          final cardCount = context
-                              .read<WalletBloc>()
-                              .state
-                              .cards
-                              .length;
-                          if (!OpenKeyProduct.current.allowQuota(
+                        onPressed: () async {
+                          if (!await allowVaultQuota(
                             context,
                             OpenKeyQuota.wallets,
-                            cardCount,
                           )) {
                             return;
                           }
+                          if (!context.mounted) return;
                           context.push(AppRoutes.walletNew.path);
                         },
                       ),

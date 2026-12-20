@@ -524,19 +524,10 @@ class _EntryEditorPageState extends State<EntryEditorPage> {
       return;
     }
     if (widget.isNew) {
-      final entryCount = context
-          .read<EntryBloc>()
-          .state
-          .entries
-          .where((e) => !ReservedCollections.isReserved(e.collectionUuid))
-          .length;
-      if (!OpenKeyProduct.current.allowQuota(
-        context,
-        OpenKeyQuota.entries,
-        entryCount,
-      )) {
+      if (!await allowVaultQuota(context, OpenKeyQuota.entries)) {
         return;
       }
+      if (!mounted) return;
     }
     final totpRaw = _totpSecret.text.trim();
     TotpConfig? totp;

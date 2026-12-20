@@ -927,7 +927,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteEntryConfirm =>
-      'سيؤدي هذا إلى إزالة كلمة المرور نهائياً من خزنتك.';
+      'سينتقل هذا إلى سلة المهملات. العناصر في السلة تُحتسب ضمن حدود الاستخدام.';
 
   @override
   String get entryNotFound => 'الإدخال غير موجود';
@@ -1030,7 +1030,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteCardConfirm =>
-      'سيؤدي هذا إلى إزالة البطاقة نهائياً من محفظتك.';
+      'ستنتقل البطاقة إلى سلة المهملات. العناصر في السلة تُحتسب ضمن حدود الاستخدام.';
 
   @override
   String get cardNotFound => 'البطاقة غير موجودة';
@@ -1134,7 +1134,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteCryptoWalletConfirm =>
-      'سيؤدي هذا إلى إزالة المحفظة وأسرارها نهائياً من خزنتك.';
+      'ستنتقل المحفظة إلى سلة المهملات. العناصر في السلة تُحتسب ضمن حدود الاستخدام.';
 
   @override
   String get cryptoWalletNotFound => 'محفظة العملات غير موجودة';
@@ -1259,7 +1259,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteSecret => 'حذف السر؟';
 
   @override
-  String get deleteSecretConfirm => 'سيُزال هذا السر نهائيًا من خزنتك.';
+  String get deleteSecretConfirm =>
+      'سينتقل هذا السر إلى سلة المهملات. العناصر في السلة تُحتسب ضمن حدود الاستخدام.';
 
   @override
   String get secretNotFound => 'السر غير موجود';
@@ -1864,7 +1865,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get openKeyPro => 'OpenKey Pro';
 
   @override
-  String get proSubtitle => 'افتح الميزات المتقدمة وادعم تطوير OpenKey.';
+  String get proSubtitle =>
+      'افتح Nearby والمشاركة والمرفقات. الخزنة والتصدير والنسخ الاحتياطي تبقى مجانية.';
 
   @override
   String get premiumFeatureTitle => 'ميزة مميزة';
@@ -2508,13 +2510,179 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get officialAppLimitBody =>
-      'النسخة المجتمعية تشمل حتى 50 دخولاً و3 مجلدات وبطاقات ومحافظ وأسرار. العناصر بلا حد، والتصدير، والنسخ المشفّر، والمرفقات، وNearby موجودة في تطبيق OpenKey الرسمي.';
+      'النسخة المجتمعية تشمل حتى 50 دخولاً و3 مجلدات وبطاقات ومحافظ وأسرار. تطبيق OpenKey الرسمي يُبقي الخزنة والتصدير والنسخ المشفّر مجانية. Nearby والمشاركة والمرفقات ضمن OpenKey Pro.';
 
   @override
   String get officialAppProBody =>
-      'هذه الميزة متوفرة في تطبيق OpenKey الرسمي (التصدير، النسخ المشفّر، المرفقات، Nearby، وPro).';
+      'هذه الميزة متوفرة في تطبيق OpenKey الرسمي. Nearby والمشاركة والمرفقات ضمن OpenKey Pro.';
 
   @override
   String get failureOfficialAppOnly =>
       'هذه الميزة متوفرة في تطبيق OpenKey الرسمي.';
+
+  @override
+  String get trash => 'سلة المهملات';
+
+  @override
+  String get trashSubtitle => 'استعد العناصر أو احذفها نهائياً.';
+
+  @override
+  String get trashEmpty => 'سلة المهملات فارغة';
+
+  @override
+  String get trashEmptyMessage =>
+      'تظهر هنا كلمات المرور والبطاقات والمحافظ والأسرار المحذوفة.';
+
+  @override
+  String get restore => 'استعادة';
+
+  @override
+  String get deleteForever => 'حذف نهائي';
+
+  @override
+  String get deleteForeverConfirm =>
+      'سيُحذف العنصر نهائياً ولن يُحتسب بعد ذلك ضمن حدود الاستخدام.';
+
+  @override
+  String get emptyTrash => 'إفراغ السلة';
+
+  @override
+  String get emptyTrashConfirm =>
+      'هل تريد حذف كل ما في سلة المهملات نهائياً؟ لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get trashRestored => 'تمت الاستعادة من سلة المهملات';
+
+  @override
+  String get trashDeletedForever => 'تم الحذف نهائياً';
+
+  @override
+  String get trashEmptied => 'تم إفراغ سلة المهملات';
+
+  @override
+  String get trashEntries => 'كلمة مرور';
+
+  @override
+  String get trashCollections => 'مجلد';
+
+  @override
+  String get trashCards => 'بطاقة';
+
+  @override
+  String get trashCrypto => 'محفظة عملات';
+
+  @override
+  String get trashSecrets => 'سر';
+
+  @override
+  String get trashCountsTowardLimit =>
+      'العناصر في سلة المهملات تُحتسب ضمن حدود الاستخدام حتى تُحذف نهائياً.';
+
+  @override
+  String get unlockNearbyTitle => 'مزامنة Nearby';
+
+  @override
+  String get unlockNearbySubtitle =>
+      'ادمج الخزائن أو أرسل تسجيلاً عبر Wi-Fi دون خادم.';
+
+  @override
+  String get unlockSharingTitle => 'المشاركة والمنظمات';
+
+  @override
+  String get unlockSharingSubtitle =>
+      'شارك عناصر محددة مع العائلة أو الفريق على خادمك المستضاف ذاتياً.';
+
+  @override
+  String get familyMonthly => 'عائلي شهري';
+
+  @override
+  String get familyYearly => 'عائلي سنوي';
+
+  @override
+  String get familyMonthlySubtitle =>
+      'اشتراك واحد للأسرة. تجديد تلقائي، إلغاء في أي وقت';
+
+  @override
+  String get familyYearlySubtitle =>
+      'أفضل قيمة للأسرة. تجديد تلقائي، إلغاء في أي وقت';
+
+  @override
+  String familyMonthlySubscribeLabel(String price) {
+    return 'اشترك في العائلي مقابل $price / شهر';
+  }
+
+  @override
+  String familyYearlySubscribeLabel(String price) {
+    return 'اشترك في العائلي مقابل $price / سنة';
+  }
+
+  @override
+  String get trashTabPasswords => 'كلمات المرور';
+
+  @override
+  String get mcpTitle => 'MCP';
+
+  @override
+  String get mcpSubtitle =>
+      'اسمح لعملاء الذكاء الاصطناعي بحفظ الأسرار في OpenKey دون قراءة قيم الخزنة';
+
+  @override
+  String get mcpSheetSubtitle =>
+      'اربط Cursor أو Claude Code أو Codex أو أي عميل MCP. يطلب OpenKey موافقتك ولا يعيد قيم الأسرار المخزّنة إلى الوكيل.';
+
+  @override
+  String get mcpEnable => 'التكامل مع عملاء MCP';
+
+  @override
+  String get mcpEnableSubtitle =>
+      'اسمح لخادم MCP محلي بإدارة البيئات بينما الخزنة مفتوحة.';
+
+  @override
+  String get mcpNeverReturnsSecrets =>
+      'أدوات MCP تعرض أسماء الأسرار وتحفظ قيماً جديدة. لا يمكنها إعادة قيم الأسرار المخزّنة إلى الذكاء الاصطناعي.';
+
+  @override
+  String get mcpInstall => 'التثبيت';
+
+  @override
+  String get mcpConfigure => 'إعداد عميل MCP';
+
+  @override
+  String get mcpUnavailable =>
+      'فعّل MCP وافتح الخزنة حتى يتمكن العملاء من الاتصال.';
+
+  @override
+  String get mcpApproveConnectTitle => 'السماح بوصول MCP؟';
+
+  @override
+  String get mcpApproveEnvironmentTitle => 'السماح بهذه البيئة؟';
+
+  @override
+  String get mcpApproveEnvFileTitle => 'كتابة ملف .env محلي؟';
+
+  @override
+  String get mcpApproveConnectBody =>
+      'يريد عميل ذكاء اصطناعي استخدام OpenKey MCP. الموافقة تسمح له بإدارة البيئات حتى تُقفل الخزنة.';
+
+  @override
+  String mcpApproveEnvironmentBody(String name) {
+    return 'السماح لعميل MCP بإدارة البيئة «$name» حتى تُقفل الخزنة؟';
+  }
+
+  @override
+  String mcpApproveEnvFileBody(String name, String path) {
+    return 'كتابة أسرار «$name» إلى $path؟ يبقى الملف على هذا الجهاز. غيّر أي سر كان محفوظاً سابقاً كنص واضح.';
+  }
+
+  @override
+  String get mcpClient => 'العميل';
+
+  @override
+  String get mcpSecretNames => 'أسماء الأسرار';
+
+  @override
+  String get mcpApprove => 'سماح';
+
+  @override
+  String get mcpDeny => 'رفض';
 }

@@ -255,7 +255,7 @@
   "delete": "हटाएँ",
   "cancel": "रद्द करें",
   "deleteEntry": "प्रविष्टि हटाएँ?",
-  "deleteEntryConfirm": "यह पासवर्ड को आपके वॉल्ट से स्थायी रूप से हटा देगा।",
+  "deleteEntryConfirm": "यह पासवर्ड ट्रैश में चला जाएगा। ट्रैश की वस्तुएँ उपयोग सीमा में गिनी जाती रहेंगी।",
   "entryNotFound": "प्रविष्टि नहीं मिली",
   "entryNotFoundMessage": "यह पासवर्ड हटाया गया हो सकता है।",
   "goBack": "वापस जाएँ",
@@ -281,7 +281,7 @@
   "copyCvc": "CVC कॉपी करें",
   "tapCardToFlip": "फ्लिप करने के लिए कार्ड टैप करें",
   "deleteCard": "कार्ड हटाएँ?",
-  "deleteCardConfirm": "यह कार्ड को आपके वॉलेट से स्थायी रूप से हटा देगा।",
+  "deleteCardConfirm": "यह कार्ड ट्रैश में चला जाएगा। ट्रैश की वस्तुएँ उपयोग सीमा में गिनी जाती रहेंगी।",
   "cardNotFound": "कार्ड नहीं मिला",
   "cardNotFoundMessage": "यह कार्ड हटाया गया हो सकता है।",
   "bank": "बैंक",
@@ -315,7 +315,7 @@
   "cryptoDetails": "वॉलेट विवरण",
   "copyAddress": "पता कॉपी करें",
   "deleteCryptoWallet": "क्रिप्टो वॉलेट हटाएँ?",
-  "deleteCryptoWalletConfirm": "यह वॉलेट और उसके रहस्यों को आपके वॉल्ट से स्थायी रूप से हटा देगा।",
+  "deleteCryptoWalletConfirm": "यह वॉलेट ट्रैश में चला जाएगा। ट्रैश की वस्तुएँ उपयोग सीमा में गिनी जाती रहेंगी।",
   "cryptoWalletNotFound": "क्रिप्टो वॉलेट नहीं मिला",
   "cryptoWalletNotFoundMessage": "यह वॉलेट हटाया गया हो सकता है।",
   "folders": "फ़ोल्डर",
@@ -622,7 +622,7 @@
   "secretDetails": "सीक्रेट विवरण",
   "copySecret": "सीक्रेट कॉपी करें",
   "deleteSecret": "सीक्रेट हटाएँ?",
-  "deleteSecretConfirm": "यह आपके वॉल्ट से सीक्रेट स्थायी रूप से हटा देता है।",
+  "deleteSecretConfirm": "यह सीक्रेट ट्रैश में चला जाएगा। ट्रैश की वस्तुएँ उपयोग सीमा में गिनी जाती रहेंगी।",
   "secretNotFound": "सीक्रेट नहीं मिला",
   "secretNotFoundMessage": "यह सीक्रेट हटाया जा चुका हो सकता है।",
   "reverseOrderSecretsSubtitle": "सीक्रेट उल्टे क्रम में दिखाएँ।",
@@ -643,7 +643,7 @@
   "secretMoved": "सीक्रेट स्थानांतरित",
   "emptyDevice": "इस डिवाइस पर कोई सीक्रेट नहीं",
   "openKeyPro": "OpenKey Pro",
-  "proSubtitle": "प्रीमियम सुविधाएँ अनलॉक करें और OpenKey विकास का समर्थन करें।",
+  "proSubtitle": "Nearby, शेयरिंग और अटैचमेंट खोलें। वॉल्ट, एक्सपोर्ट और बैकअप मुफ़्त रहते हैं।",
   "premiumFeatureTitle": "प्रीमियम सुविधा",
   "premiumFeatureSubtitle": "यह प्रीमियम सुविधा अनलॉक करने के लिए सदस्यता लें।",
   "premiumFeatureContent": "यह प्रीमियम सुविधा है। पहुँच के लिए सदस्यता लें।",
@@ -870,7 +870,86 @@
   "testStoreSimulatedPurchaseErrorMsg": "टेस्ट स्टोर सिम्युलेटेड खरीद त्रुटि।",
   "getOfficialApp": "Get the official app",
   "communityEdition": "Community edition",
-  "officialAppLimitBody": "The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. Unlimited items, export, encrypted backups, attachments, and Nearby are in the official OpenKey app.",
-  "officialAppProBody": "This feature ships in the official OpenKey app (export, encrypted backups, attachments, Nearby, and Pro).",
-  "failureOfficialAppOnly": "This feature is available in the official OpenKey app."
+  "officialAppLimitBody": "कम्युनिटी संस्करण में अधिकतम 50 लॉगिन और 3 फ़ोल्डर, कार्ड, वॉलेट व सीक्रेट हैं। आधिकारिक OpenKey ऐप में वॉल्ट, एक्सपोर्ट और एन्क्रिप्टेड बैकअप मुफ़्त हैं। Nearby, शेयरिंग और अटैचमेंट OpenKey Pro हैं।",
+  "officialAppProBody": "यह सुविधा आधिकारिक OpenKey ऐप में है। Nearby, शेयरिंग और अटैचमेंट OpenKey Pro हैं।",
+  "failureOfficialAppOnly": "This feature is available in the official OpenKey app.",
+  "trash": "ट्रैश",
+  "trashSubtitle": "आइटम पुनर्स्थापित करें या हमेशा के लिए हटाएँ।",
+  "trashEmpty": "ट्रैश खाली है",
+  "trashEmptyMessage": "हटाए गए पासवर्ड, कार्ड, वॉलेट और सीक्रेट यहाँ दिखते हैं।",
+  "restore": "पुनर्स्थापित करें",
+  "deleteForever": "हमेशा के लिए हटाएँ",
+  "deleteForeverConfirm": "यह आइटम स्थायी रूप से हट जाएगा और उपयोग सीमा में नहीं गिना जाएगा।",
+  "emptyTrash": "ट्रैश खाली करें",
+  "emptyTrashConfirm": "ट्रैश की सभी चीज़ें स्थायी रूप से हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
+  "trashRestored": "ट्रैश से पुनर्स्थापित किया गया",
+  "trashDeletedForever": "हमेशा के लिए हटाया गया",
+  "trashEmptied": "ट्रैश खाली कर दिया गया",
+  "trashEntries": "पासवर्ड",
+  "trashCollections": "फ़ोल्डर",
+  "trashCards": "कार्ड",
+  "trashCrypto": "क्रिप्टो वॉलेट",
+  "trashSecrets": "सीक्रेट",
+  "trashCountsTowardLimit": "ट्रैश की वस्तुएँ स्थायी रूप से हटाए जाने तक उपयोग सीमा में गिनी जाती हैं।",
+  "unlockNearbyTitle": "Nearby सिंक",
+  "unlockNearbySubtitle": "बिना सर्वर Wi-Fi पर वॉल्ट मिलाएँ या लॉगिन भेजें।",
+  "unlockSharingTitle": "शेयरिंग और संगठन",
+  "unlockSharingSubtitle": "अपने सेल्फ-होस्टेड सर्वर पर परिवार या टीम के साथ चुने आइटम साझा करें।",
+  "familyMonthly": "परिवार मासिक",
+  "familyYearly": "परिवार वार्षिक",
+  "familyMonthlySubtitle": "पूरे घर के लिए एक सदस्यता। ऑटो-रिन्यू, कभी भी रद्द करें",
+  "familyYearlySubtitle": "परिवार के लिए बेहतर मूल्य। ऑटो-रिन्यू, कभी भी रद्द करें",
+  "familyMonthlySubscribeLabel": "परिवार के लिए {price} / माह सदस्यता",
+  "@familyMonthlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYearlySubscribeLabel": "परिवार के लिए {price} / वर्ष सदस्यता",
+  "@familyYearlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "trashTabPasswords": "पासवर्ड",
+  "mcpTitle": "MCP",
+  "mcpSubtitle": "AI क्लाइंट को वॉल्ट मान पढ़े बिना OpenKey में सीक्रेट सहेजने दें",
+  "mcpSheetSubtitle": "Cursor, Claude Code, Codex या कोई अन्य MCP क्लाइंट जोड़ें। OpenKey आपकी अनुमति माँगता है और संग्रहीत सीक्रेट मान एजेंट को कभी नहीं लौटाता।",
+  "mcpEnable": "MCP क्लाइंट से जोड़ें",
+  "mcpEnableSubtitle": "वॉल्ट अनलॉक रहते स्थानीय MCP सर्वर को एनवायरनमेंट प्रबंधित करने दें।",
+  "mcpNeverReturnsSecrets": "MCP टूल सीक्रेट नाम दिखा सकते हैं और नए मान सहेज सकते हैं। वे संग्रहीत मान AI को वापस नहीं दे सकते।",
+  "mcpInstall": "इंस्टॉल",
+  "mcpConfigure": "MCP क्लाइंट कॉन्फ़िग",
+  "mcpUnavailable": "क्लाइंट जोड़ने के लिए MCP चालू करें और वॉल्ट अनलॉक करें।",
+  "mcpApproveConnectTitle": "MCP पहुँच दें?",
+  "mcpApproveEnvironmentTitle": "इस एनवायरनमेंट की अनुमति दें?",
+  "mcpApproveEnvFileTitle": "स्थानीय .env फ़ाइल लिखें?",
+  "mcpApproveConnectBody": "एक AI क्लाइंट OpenKey MCP इस्तेमाल करना चाहता है। अनुमति देने पर वह वॉल्ट लॉक होने तक एनवायरनमेंट प्रबंधित कर सकता है।",
+  "mcpApproveEnvironmentBody": "MCP क्लाइंट को वॉल्ट लॉक होने तक एनवायरनमेंट “{name}” प्रबंधित करने दें?",
+  "@mcpApproveEnvironmentBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpApproveEnvFileBody": "“{name}” के सीक्रेट {path} में लिखें? फ़ाइल इसी डिवाइस पर रहती है। पहले सादे पाठ में रखे किसी भी सीक्रेट को बदलें।",
+  "@mcpApproveEnvFileBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpClient": "क्लाइंट",
+  "mcpSecretNames": "सीक्रेट नाम",
+  "mcpApprove": "अनुमति दें",
+  "mcpDeny": "अस्वीकार"
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:openkey/dependency_injection.dart';
 import 'package:openkey/src/src.dart';
@@ -7,10 +6,7 @@ import 'package:uuid/uuid.dart';
 
 /// Confirms saving a login captured by system Autofill (Android / iOS).
 class AutofillSavePage extends StatefulWidget {
-  const AutofillSavePage({
-    super.key,
-    required this.request,
-  });
+  const AutofillSavePage({super.key, required this.request});
 
   final AutofillSaveRequest request;
 
@@ -59,9 +55,7 @@ class _AutofillSavePageState extends State<AutofillSavePage> {
       title: _title.text,
       url: _url.text,
       username: _username.text,
-      extras: [
-        if (r.packageName.trim().isNotEmpty) r.packageName.trim(),
-      ],
+      extras: [if (r.packageName.trim().isNotEmpty) r.packageName.trim()],
     );
 
     if (!mounted) return;
@@ -96,19 +90,10 @@ class _AutofillSavePageState extends State<AutofillSavePage> {
 
   Future<void> _save() async {
     if (_saving) return;
-    final entryCount = context
-        .read<EntryBloc>()
-        .state
-        .entries
-        .where((e) => !ReservedCollections.isReserved(e.collectionUuid))
-        .length;
-    if (!OpenKeyProduct.current.allowQuota(
-      context,
-      OpenKeyQuota.entries,
-      entryCount,
-    )) {
+    if (!await allowVaultQuota(context, OpenKeyQuota.entries)) {
       return;
     }
+    if (!mounted) return;
 
     setState(() => _saving = true);
     final urls = _buildUrls();
@@ -116,7 +101,8 @@ class _AutofillSavePageState extends State<AutofillSavePage> {
     var icon = _resolvedIcon ?? '';
     if (icon.isEmpty || icon == EntryIcons.defaultKey) {
       if (widget.request.isNativeAppSave) {
-        icon = await AppIconFetcher.iconKeyFromBase64(widget.request.iconBase64) ??
+        icon =
+            await AppIconFetcher.iconKeyFromBase64(widget.request.iconBase64) ??
             await AppIconFetcher.iconKeyFor(widget.request.packageName) ??
             '';
       }
@@ -163,6 +149,7 @@ class _AutofillSavePageState extends State<AutofillSavePage> {
       },
       (_) async {
         await sl<AutofillBridge>().syncCredentials();
+        await OpenKeyProduct.current.onAutofillSaved();
         if (!mounted) return;
         showMEToast(
           context,
@@ -203,9 +190,9 @@ class _AutofillSavePageState extends State<AutofillSavePage> {
         children: [
           Text(
             s.autofillSaveSubtitle,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
           const SizedBox(height: 20),
           Center(

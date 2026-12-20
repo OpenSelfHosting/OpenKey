@@ -144,6 +144,47 @@ class SettingsPage extends StatelessWidget {
                         itemPosition: pos,
                         onTap: () => context.push(AppRoutes.dataSharing.path),
                       ),
+                      (pos) => ActionItem(
+                        title: s.trash,
+                        subtitle: Text(
+                          s.trashSubtitle,
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                        maxSubtitleLines: 2,
+                        icon: SettingsIcon(
+                          Icons.delete_outline_rounded,
+                          backgroundColor: scheme.errorContainer,
+                          foregroundColor: scheme.onErrorContainer,
+                        ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ?OpenKeyProduct.current.premiumBadge(
+                              context,
+                              feature: 'trash',
+                            ),
+                            if (OpenKeyProduct.current.premiumBadge(
+                                  context,
+                                  feature: 'trash',
+                                ) !=
+                                null)
+                              const SizedBox(width: 4),
+                            const Icon(Icons.chevron_right_rounded),
+                          ],
+                        ),
+                        itemPosition: pos,
+                        onTap: () {
+                          if (!OpenKeyProduct.current.allowPro(
+                            context,
+                            'trash',
+                          )) {
+                            return;
+                          }
+                          context.push(AppRoutes.trash.path);
+                        },
+                      ),
                     ]),
                   ],
                 ),

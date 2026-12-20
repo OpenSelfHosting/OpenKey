@@ -20,6 +20,7 @@ enum AppRoutes {
   security('/settings/security'),
   nearby('/settings/nearby'),
   dataSharing('/settings/data'),
+  trash('/settings/trash'),
   faq('/settings/faq'),
   aboutApp('/settings/about-app'),
   subscription('/settings/subscription'),

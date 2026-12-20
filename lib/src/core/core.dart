@@ -1,4 +1,5 @@
 export 'app_contact.dart';
+export 'assets/openkey_assets.dart';
 export 'crypto/crypto.dart';
 export 'database/database.dart';
 export 'enums/order_type.dart';

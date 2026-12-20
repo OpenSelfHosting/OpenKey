@@ -929,7 +929,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get deleteEntryConfirm =>
-      'এটি আপনার ভল্ট থেকে পাসওয়ার্ড স্থায়ীভাবে মুছে ফেলবে।';
+      'এই পাসওয়ার্ড ট্র্যাশে যাবে। ট্র্যাশের আইটেম ব্যবহারের সীমায় গণনা হতে থাকবে।';
 
   @override
   String get entryNotFound => 'এন্ট্রি পাওয়া যায়নি';
@@ -1032,7 +1032,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get deleteCardConfirm =>
-      'এটি আপনার ওয়ালেট থেকে কার্ড স্থায়ীভাবে মুছে ফেলবে।';
+      'এই কার্ড ট্র্যাশে যাবে। ট্র্যাশের আইটেম ব্যবহারের সীমায় গণনা হতে থাকবে।';
 
   @override
   String get cardNotFound => 'কার্ড পাওয়া যায়নি';
@@ -1137,7 +1137,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get deleteCryptoWalletConfirm =>
-      'এটি আপনার ভল্ট থেকে ওয়ালেট ও এর সিক্রেট স্থায়ীভাবে মুছে ফেলবে।';
+      'এই ওয়ালেট ট্র্যাশে যাবে। ট্র্যাশের আইটেম ব্যবহারের সীমায় গণনা হতে থাকবে।';
 
   @override
   String get cryptoWalletNotFound => 'ক্রিপ্টো ওয়ালেট পাওয়া যায়নি';
@@ -1264,7 +1264,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get deleteSecretConfirm =>
-      'এটি আপনার ভল্ট থেকে সিক্রেট স্থায়ীভাবে সরিয়ে দেয়।';
+      'এই সিক্রেট ট্র্যাশে যাবে। ট্র্যাশের আইটেম ব্যবহারের সীমায় গণনা হতে থাকবে।';
 
   @override
   String get secretNotFound => 'সিক্রেট পাওয়া যায়নি';
@@ -1875,7 +1875,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get proSubtitle =>
-      'প্রিমিয়াম ফিচার আনলক করুন এবং OpenKey উন্নয়নে সহায়তা করুন।';
+      'Nearby, শেয়ারিং ও অ্যাটাচমেন্ট খুলুন। ভল্ট, এক্সপোর্ট ও ব্যাকআপ ফ্রি থাকে।';
 
   @override
   String get premiumFeatureTitle => 'প্রিমিয়াম ফিচার';
@@ -2530,13 +2530,179 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get officialAppLimitBody =>
-      'The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. Unlimited items, export, encrypted backups, attachments, and Nearby are in the official OpenKey app.';
+      'কমিউনিটি সংস্করণে সর্বোচ্চ ৫০টি লগইন ও ৩টি ফোল্ডার, কার্ড, ওয়ালেট ও সিক্রেট। অফিসিয়াল OpenKey অ্যাপে ভল্ট, এক্সপোর্ট ও এনক্রিপ্টেড ব্যাকআপ ফ্রি। Nearby, শেয়ারিং ও অ্যাটাচমেন্ট OpenKey Pro।';
 
   @override
   String get officialAppProBody =>
-      'This feature ships in the official OpenKey app (export, encrypted backups, attachments, Nearby, and Pro).';
+      'এই ফিচার অফিসিয়াল OpenKey অ্যাপে আছে। Nearby, শেয়ারিং ও অ্যাটাচমেন্ট OpenKey Pro।';
 
   @override
   String get failureOfficialAppOnly =>
       'This feature is available in the official OpenKey app.';
+
+  @override
+  String get trash => 'ট্র্যাশ';
+
+  @override
+  String get trashSubtitle => 'আইটেম পুনরুদ্ধার বা স্থায়ীভাবে মুছুন।';
+
+  @override
+  String get trashEmpty => 'ট্র্যাশ খালি';
+
+  @override
+  String get trashEmptyMessage =>
+      'মুছে ফেলা পাসওয়ার্ড, কার্ড, ওয়ালেট ও সিক্রেট এখানে দেখা যায়।';
+
+  @override
+  String get restore => 'পুনরুদ্ধার';
+
+  @override
+  String get deleteForever => 'স্থায়ীভাবে মুছুন';
+
+  @override
+  String get deleteForeverConfirm =>
+      'আইটেমটি স্থায়ীভাবে মুছে যাবে এবং ব্যবহারের সীমায় আর গণনা হবে না।';
+
+  @override
+  String get emptyTrash => 'ট্র্যাশ খালি করুন';
+
+  @override
+  String get emptyTrashConfirm =>
+      'ট্র্যাশের সবকিছু স্থায়ীভাবে মুছবেন? এটি আর ফেরানো যাবে না।';
+
+  @override
+  String get trashRestored => 'ট্র্যাশ থেকে পুনরুদ্ধার হয়েছে';
+
+  @override
+  String get trashDeletedForever => 'স্থায়ীভাবে মুছে ফেলা হয়েছে';
+
+  @override
+  String get trashEmptied => 'ট্র্যাশ খালি করা হয়েছে';
+
+  @override
+  String get trashEntries => 'পাসওয়ার্ড';
+
+  @override
+  String get trashCollections => 'ফোল্ডার';
+
+  @override
+  String get trashCards => 'কার্ড';
+
+  @override
+  String get trashCrypto => 'ক্রিপ্টো ওয়ালেট';
+
+  @override
+  String get trashSecrets => 'সিক্রেট';
+
+  @override
+  String get trashCountsTowardLimit =>
+      'ট্র্যাশের আইটেম স্থায়ীভাবে মোছা না হওয়া পর্যন্ত ব্যবহারের সীমায় গণনা হয়।';
+
+  @override
+  String get unlockNearbyTitle => 'Nearby সিঙ্ক';
+
+  @override
+  String get unlockNearbySubtitle =>
+      'সার্ভার ছাড়া Wi-Fi-এ ভল্ট মেলান বা লগইন পাঠান।';
+
+  @override
+  String get unlockSharingTitle => 'শেয়ারিং ও সংস্থা';
+
+  @override
+  String get unlockSharingSubtitle =>
+      'নিজের সেলফ-হোস্টেড সার্ভারে পরিবার বা দলের সঙ্গে নির্বাচিত আইটেম শেয়ার করুন।';
+
+  @override
+  String get familyMonthly => 'পরিবার মাসিক';
+
+  @override
+  String get familyYearly => 'পরিবার বার্ষিক';
+
+  @override
+  String get familyMonthlySubtitle =>
+      'পুরো পরিবারের জন্য একটি সাবস্ক্রিপশন। অটো-রিনিউ, যেকোনো সময় বাতিল';
+
+  @override
+  String get familyYearlySubtitle =>
+      'পরিবারের সেরা মূল্য। অটো-রিনিউ, যেকোনো সময় বাতিল';
+
+  @override
+  String familyMonthlySubscribeLabel(String price) {
+    return 'পরিবারের জন্য $price / মাস সাবস্ক্রাইব';
+  }
+
+  @override
+  String familyYearlySubscribeLabel(String price) {
+    return 'পরিবারের জন্য $price / বছর সাবস্ক্রাইব';
+  }
+
+  @override
+  String get trashTabPasswords => 'পাসওয়ার্ড';
+
+  @override
+  String get mcpTitle => 'MCP';
+
+  @override
+  String get mcpSubtitle =>
+      'AI ক্লায়েন্টকে ভল্টের মান না পড়ে OpenKey-তে সিক্রেট রাখতে দিন';
+
+  @override
+  String get mcpSheetSubtitle =>
+      'Cursor, Claude Code, Codex বা অন্য MCP ক্লায়েন্ট যুক্ত করুন। OpenKey অনুমতি চায় এবং সংরক্ষিত সিক্রেট মান এজেন্টকে কখনো ফেরত দেয় না।';
+
+  @override
+  String get mcpEnable => 'MCP ক্লায়েন্ট যুক্ত করুন';
+
+  @override
+  String get mcpEnableSubtitle =>
+      'ভল্ট আনলক থাকাকালীন স্থানীয় MCP সার্ভারকে এনভায়রনমেন্ট পরিচালনা করতে দিন।';
+
+  @override
+  String get mcpNeverReturnsSecrets =>
+      'MCP টুল সিক্রেটের নাম দেখাতে ও নতুন মান রাখতে পারে। সংরক্ষিত মান AI-কে ফেরত দিতে পারে না।';
+
+  @override
+  String get mcpInstall => 'ইনস্টল';
+
+  @override
+  String get mcpConfigure => 'MCP ক্লায়েন্ট কনফিগ';
+
+  @override
+  String get mcpUnavailable =>
+      'ক্লায়েন্ট যুক্ত করতে MCP চালু করুন এবং ভল্ট আনলক করুন।';
+
+  @override
+  String get mcpApproveConnectTitle => 'MCP অ্যাক্সেস দেবেন?';
+
+  @override
+  String get mcpApproveEnvironmentTitle => 'এই এনভায়রনমেন্ট অনুমোদন করবেন?';
+
+  @override
+  String get mcpApproveEnvFileTitle => 'স্থানীয় .env ফাইল লিখবেন?';
+
+  @override
+  String get mcpApproveConnectBody =>
+      'একটি AI ক্লায়েন্ট OpenKey MCP ব্যবহার করতে চায়। অনুমতি দিলে ভল্ট লক না হওয়া পর্যন্ত এটি এনভায়রনমেন্ট পরিচালনা করতে পারবে।';
+
+  @override
+  String mcpApproveEnvironmentBody(String name) {
+    return 'ভল্ট লক না হওয়া পর্যন্ত MCP ক্লায়েন্টকে এনভায়রনমেন্ট “$name” পরিচালনা করতে দেবেন?';
+  }
+
+  @override
+  String mcpApproveEnvFileBody(String name, String path) {
+    return '“$name”-এর সিক্রেট $path-এ লিখবেন? ফাইল এই ডিভাইসেই থাকবে। আগে প্লেইনটেক্সটে রাখা যেকোনো সিক্রেট বদলান।';
+  }
+
+  @override
+  String get mcpClient => 'ক্লায়েন্ট';
+
+  @override
+  String get mcpSecretNames => 'সিক্রেটের নাম';
+
+  @override
+  String get mcpApprove => 'অনুমতি দিন';
+
+  @override
+  String get mcpDeny => 'প্রত্যাখ্যান';
 }

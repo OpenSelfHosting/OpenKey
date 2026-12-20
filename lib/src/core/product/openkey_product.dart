@@ -46,6 +46,12 @@ class OpenKeyProduct {
   /// Encrypted `.okbak` backup and restore. Official app only.
   bool get hasEncryptedBackup => false;
 
+  /// Store / trial / LAN Pro entitlement without a [BuildContext].
+  ///
+  /// Used by the desktop native-messaging bridge so the browser extension can
+  /// gate sharing. Community builds report false.
+  bool get hasProEntitlement => false;
+
   static const int freeEntryLimit = 50;
   static const int freeFolderLimit = 3;
 
@@ -54,9 +60,7 @@ class OpenKeyProduct {
     registry.registerLazySingleton(
       () => AttachmentService(registry(), registry(), registry(), registry()),
     );
-    registry.registerLazySingleton(
-      () => ExportService(registry(), registry()),
-    );
+    registry.registerLazySingleton(() => ExportService(registry(), registry()));
     registry.registerLazySingleton(
       () => BackupRestoreService(
         databaseManager: registry(),
@@ -127,6 +131,16 @@ class OpenKeyProduct {
 
   List<OpenKeySetupChoice> extraSetupChoices(BuildContext context) => const [];
 
+  /// First-run chooser subtitle. The official app mentions Nearby copy.
+  String setupChooserSubtitle(BuildContext context) =>
+      context.s.setupChooserSubtitle;
+
+  /// Extra brand SVG filenames bundled by the overlay app, not this package.
+  Set<String> get extraBrandIconFiles => const {};
+
+  /// Optional overlay catalog JSON with `{name, path}` brand entries.
+  String? get extraBrandCatalogAsset => null;
+
   List<RouteBase> extraSetupRoutes() => const [];
 
   List<RouteBase> extraSettingsRoutes() => const [];
@@ -163,13 +177,29 @@ class OpenKeyProduct {
     return false;
   }
 
+  /// Features that stay behind Pro / the official app.
+  ///
+  /// Trash is a core vault action. The community client still points export
+  /// and attachments at the official app when those implementations are missing.
+  bool requiresPro(String feature) {
+    return switch (feature) {
+      'trash' => false,
+      _ => true,
+    };
+  }
+
   /// Return false to cancel a premium-only action such as export or attachments.
   bool allowPro(BuildContext context, String feature) {
+    if (!requiresPro(feature)) return true;
     unawaited(OfficialAppPrompt.showProFeature(context));
     return false;
   }
 
-  Widget? premiumBadge(BuildContext context) => null;
+  Widget? premiumBadge(BuildContext context, {String? feature}) => null;
+
+  /// Called after a successful system autofill save. Official app may use this
+  /// to offer a Pro trial once the vault is useful.
+  Future<void> onAutofillSaved() async {}
 
   List<Widget> passwordDetailActions(BuildContext context, VaultEntry entry) =>
       const [];

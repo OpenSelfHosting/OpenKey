@@ -6,9 +6,14 @@ import 'package:openkey/dependency_injection.dart';
 import 'package:openkey/src/src.dart';
 
 class WalletDetailsPage extends StatefulWidget {
-  const WalletDetailsPage({super.key, required this.uuid});
+  const WalletDetailsPage({
+    super.key,
+    required this.uuid,
+    this.fromTrash = false,
+  });
 
   final String uuid;
+  final bool fromTrash;
 
   @override
   State<WalletDetailsPage> createState() => _WalletDetailsPageState();
@@ -18,6 +23,7 @@ class _WalletDetailsPageState extends State<WalletDetailsPage> {
   WalletCard? _card;
   bool _loading = true;
   bool _notFound = false;
+  bool _restoring = false;
 
   @override
   void initState() {
@@ -32,6 +38,24 @@ class _WalletDetailsPageState extends State<WalletDetailsPage> {
         _notFound = false;
       });
     }
+    if (widget.fromTrash) {
+      try {
+        final item = await sl<TrashService>().getItem(widget.uuid);
+        if (!mounted) return;
+        setState(() {
+          _card = item?.card;
+          _loading = false;
+          _notFound = item?.card == null;
+        });
+      } catch (_) {
+        if (!mounted) return;
+        setState(() {
+          _loading = false;
+          _notFound = true;
+        });
+      }
+      return;
+    }
     final result = await sl<WalletRepository>().getCard(widget.uuid);
     if (!mounted) return;
     result.fold(
@@ -45,6 +69,46 @@ class _WalletDetailsPageState extends State<WalletDetailsPage> {
         _notFound = card == null;
       }),
     );
+  }
+
+  Future<void> _restore() async {
+    final card = _card;
+    if (card == null || _restoring) return;
+    setState(() => _restoring = true);
+    try {
+      await restoreTrashItem(
+        context,
+        TrashItem(
+          kind: TrashItemKind.card,
+          uuid: card.uuid,
+          title: card.displayName,
+          deletedAt: DateTime.now(),
+          card: card,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
+  }
+
+  Future<void> _deleteForever() async {
+    final card = _card;
+    if (card == null || _restoring) return;
+    setState(() => _restoring = true);
+    try {
+      await purgeTrashItem(
+        context,
+        TrashItem(
+          kind: TrashItemKind.card,
+          uuid: card.uuid,
+          title: card.displayName,
+          deletedAt: DateTime.now(),
+          card: card,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
   }
 
   Future<void> _copy(String label, String value) async {
@@ -164,31 +228,37 @@ class _WalletDetailsPageState extends State<WalletDetailsPage> {
         icon: const Icon(Icons.arrow_back_rounded),
         onPressed: () => context.pop(),
       ),
-      appBarActions: [
-        MEIconButton(
-          tooltip: s.moveToBank,
-          variant: MEButtonVariant.tonal,
-          size: MEButtonSize.small,
-          onPressed: _moveToBank,
-          icon: const Icon(Icons.drive_file_move_outlined),
-        ),
-        SizedBox(width: 4),
-        MEIconButton(
-          tooltip: s.edit,
-          variant: MEButtonVariant.tonal,
-          size: MEButtonSize.small,
-          onPressed: _edit,
-          icon: const Icon(Icons.edit_outlined),
-        ),
-        SizedBox(width: 4),
-        MEIconButton(
-          tooltip: s.delete,
-          variant: MEButtonVariant.text,
-          size: MEButtonSize.small,
-          onPressed: _confirmDelete,
-          icon: Icon(Icons.delete_outline_rounded, color: scheme.error),
-        ),
-      ],
+      appBarActions: widget.fromTrash
+          ? trashRestoreAppBarActions(
+              context: context,
+              onRestore: _restoring ? null : _restore,
+              onDelete: _restoring ? null : _deleteForever,
+            )
+          : [
+              MEIconButton(
+                tooltip: s.moveToBank,
+                variant: MEButtonVariant.tonal,
+                size: MEButtonSize.small,
+                onPressed: _moveToBank,
+                icon: const Icon(Icons.drive_file_move_outlined),
+              ),
+              SizedBox(width: 4),
+              MEIconButton(
+                tooltip: s.edit,
+                variant: MEButtonVariant.tonal,
+                size: MEButtonSize.small,
+                onPressed: _edit,
+                icon: const Icon(Icons.edit_outlined),
+              ),
+              SizedBox(width: 4),
+              MEIconButton(
+                tooltip: s.delete,
+                variant: MEButtonVariant.text,
+                size: MEButtonSize.small,
+                onPressed: _confirmDelete,
+                icon: Icon(Icons.delete_outline_rounded, color: scheme.error),
+              ),
+            ],
       slivers: [
         SliverToBoxAdapter(
           child: Padding(

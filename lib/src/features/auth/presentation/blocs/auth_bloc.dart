@@ -87,6 +87,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   Future<void> _performLock({bool traced = false}) async {
     if (!traced) {
       await OpenKeyProduct.current.pauseForLock();
+      await sl<SyncLiveService>().stop();
       await sl<NativeMessagingHost>().stop();
       await sl<AutofillBridge>().lockCredentials();
       await _stopVaultWatchers();
@@ -97,6 +98,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       'product.pause',
       OpenKeyProduct.current.pauseForLock,
     );
+    await _awaitLockStep('syncLive.stop', () async {
+      await sl<SyncLiveService>().stop();
+    });
     await _awaitLockStep('nativeMessaging.stop', () async {
       await sl<NativeMessagingHost>().stop();
     });
@@ -161,6 +165,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         if (serverConnected) {
           unawaited(sl<SyncService>().syncIfConnected());
         }
+        sl<SyncLiveService>().start();
         await _rehydrateAccountScopedState();
         OpenKeyProduct.current.resumeAfterUnlock();
         await OpenKeyProduct.current.onVaultCreated();
@@ -208,6 +213,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         await sl<NativeMessagingHost>().start();
         await sl<AutofillBridge>().syncCredentials();
         _startVaultWatchers();
+        unawaited(sl<SyncService>().syncIfConnected());
+        sl<SyncLiveService>().start();
         OpenKeyProduct.current.resumeAfterUnlock();
 
         emit(
@@ -263,6 +270,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         await sl<NativeMessagingHost>().start();
         await sl<AutofillBridge>().syncCredentials();
         _startVaultWatchers();
+        unawaited(sl<SyncService>().syncIfConnected());
+        sl<SyncLiveService>().start();
         OpenKeyProduct.current.resumeAfterUnlock();
 
         emit(
@@ -315,6 +324,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         await sl<NativeMessagingHost>().start();
         await sl<AutofillBridge>().syncCredentials();
         _startVaultWatchers();
+        unawaited(sl<SyncService>().syncIfConnected());
+        sl<SyncLiveService>().start();
         OpenKeyProduct.current.resumeAfterUnlock();
 
         emit(
@@ -427,6 +438,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     emit(state.copyWith(status: AuthStatus.loading, clearError: true));
+    await sl<SyncLiveService>().stop();
     await sl<NativeMessagingHost>().stop();
     await sl<AutofillBridge>().clearCredentials();
     await _stopVaultWatchers();
@@ -480,6 +492,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         await sl<NativeMessagingHost>().start();
         await sl<AutofillBridge>().syncCredentials();
         unawaited(sl<SyncService>().syncIfConnected());
+        sl<SyncLiveService>().start();
         OpenKeyProduct.current.resumeAfterUnlock();
         await OpenKeyProduct.current.onVaultRestored(
           email: event.email,
@@ -538,9 +551,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final result = await _registerServer(event.serverUrl);
     result.fold(
       (f) => emit(state.copyWith(status: AuthStatus.failure, error: f)),
-      (_) => emit(
-        state.copyWith(status: AuthStatus.unlocked, serverConnected: true),
-      ),
+      (_) {
+        unawaited(sl<SyncService>().syncIfConnected());
+        sl<SyncLiveService>().start();
+        emit(
+          state.copyWith(status: AuthStatus.unlocked, serverConnected: true),
+        );
+      },
     );
   }
 
@@ -552,9 +569,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final result = await _loginServer(event.serverUrl);
     result.fold(
       (f) => emit(state.copyWith(status: AuthStatus.failure, error: f)),
-      (_) => emit(
-        state.copyWith(status: AuthStatus.unlocked, serverConnected: true),
-      ),
+      (_) {
+        unawaited(sl<SyncService>().syncIfConnected());
+        sl<SyncLiveService>().start();
+        emit(
+          state.copyWith(status: AuthStatus.unlocked, serverConnected: true),
+        );
+      },
     );
   }
 
@@ -569,6 +590,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
 
     emit(state.copyWith(status: AuthStatus.loading, clearError: true));
+    await sl<SyncLiveService>().stop();
     await sl<NativeMessagingHost>().stop();
     await sl<AutofillBridge>().clearCredentials();
     // Stop Drift watches before the restore service closes the DB, but do NOT
@@ -600,6 +622,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           await sl<NativeMessagingHost>().start();
           await sl<AutofillBridge>().syncCredentials();
           unawaited(sl<SyncService>().syncIfConnected());
+          sl<SyncLiveService>().start();
           _startVaultWatchers(resetNavigation: true);
           await _rehydrateAccountScopedState();
           OpenKeyProduct.current.resumeAfterUnlock();
@@ -631,6 +654,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         _startVaultWatchers();
         unawaited(sl<NativeMessagingHost>().start());
         unawaited(sl<AutofillBridge>().syncCredentials());
+        sl<SyncLiveService>().start();
         emit(
           state.copyWith(
             status: AuthStatus.unlocked,
@@ -661,8 +685,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     if (event.accountId == _authRepository.activeAccountId) return;
     final wasUnlocked = state.isUnlocked;
     emit(state.copyWith(status: AuthStatus.loading, clearError: true));
-    if (wasUnlocked) {
+      if (wasUnlocked) {
       await OpenKeyProduct.current.pauseForLock();
+      await sl<SyncLiveService>().stop();
       await sl<NativeMessagingHost>().stop();
       await sl<AutofillBridge>().clearCredentials();
       await _stopVaultWatchers();
@@ -697,6 +722,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final removingActive = event.accountId == _authRepository.activeAccountId;
     if (removingActive) {
       emit(state.copyWith(status: AuthStatus.loading, clearError: true));
+      await sl<SyncLiveService>().stop();
       await sl<NativeMessagingHost>().stop();
       await sl<AutofillBridge>().clearCredentials();
       await _stopVaultWatchers();

@@ -86,7 +86,10 @@ class AppRouter {
                   path: 'entry/:uuid',
                   builder: (context, state) {
                     final uuid = state.pathParameters['uuid']!;
-                    return PasswordDetailsPage(uuid: uuid);
+                    return PasswordDetailsPage(
+                      uuid: uuid,
+                      fromTrash: state.uri.queryParameters['trash'] == '1',
+                    );
                   },
                   routes: [
                     GoRoute(
@@ -137,6 +140,10 @@ class AppRouter {
                   builder: (context, state) => const DataSharingPage(),
                 ),
                 GoRoute(
+                  path: 'trash',
+                  builder: (context, state) => const TrashPage(),
+                ),
+                GoRoute(
                   path: 'faq',
                   builder: (context, state) => const FaqPage(),
                 ),
@@ -161,8 +168,10 @@ class AppRouter {
                 ),
                 GoRoute(
                   path: ':uuid',
-                  builder: (context, state) =>
-                      WalletDetailsPage(uuid: state.pathParameters['uuid']!),
+                  builder: (context, state) => WalletDetailsPage(
+                    uuid: state.pathParameters['uuid']!,
+                    fromTrash: state.uri.queryParameters['trash'] == '1',
+                  ),
                   routes: [
                     GoRoute(
                       path: 'edit',
@@ -185,6 +194,7 @@ class AppRouter {
                   path: ':uuid',
                   builder: (context, state) => CryptoWalletDetailsPage(
                     uuid: state.pathParameters['uuid']!,
+                    fromTrash: state.uri.queryParameters['trash'] == '1',
                   ),
                   routes: [
                     GoRoute(
@@ -207,8 +217,10 @@ class AppRouter {
                 ),
                 GoRoute(
                   path: ':uuid',
-                  builder: (context, state) =>
-                      SecretDetailsPage(uuid: state.pathParameters['uuid']!),
+                  builder: (context, state) => SecretDetailsPage(
+                    uuid: state.pathParameters['uuid']!,
+                    fromTrash: state.uri.queryParameters['trash'] == '1',
+                  ),
                   routes: [
                     GoRoute(
                       path: 'edit',

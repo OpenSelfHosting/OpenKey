@@ -26,6 +26,7 @@ class SyncService {
   final AttachmentService _attachments;
 
   bool _syncRunning = false;
+  bool _syncAgain = false;
 
   bool get isConfigured {
     final url = _metadata.serverUrl;
@@ -44,12 +45,19 @@ class SyncService {
   /// Syncs all unsynced collections and entries — including payment cards and
   /// crypto wallets (reserved collection namespaces).
   FutureFailureOr<void> syncNow() async {
-    if (_syncRunning) return const Right(null);
+    if (_syncRunning) {
+      _syncAgain = true;
+      return const Right(null);
+    }
     _syncRunning = true;
     try {
       return await _syncNowImpl();
     } finally {
       _syncRunning = false;
+      if (_syncAgain) {
+        _syncAgain = false;
+        unawaited(syncNow());
+      }
     }
   }
 
@@ -90,6 +98,7 @@ class SyncService {
                 'sort_order': c.sortOrder,
                 'revision': c.revision,
                 'is_deleted': c.isDeleted,
+                'is_purged': c.isPurged,
               },
             )
             .toList(),
@@ -101,6 +110,7 @@ class SyncService {
                 'encrypted_payload': e.encryptedPayload,
                 'revision': e.revision,
                 'is_deleted': e.isDeleted,
+                'is_purged': e.isPurged,
               },
             )
             .toList(),
@@ -128,6 +138,9 @@ class SyncService {
             revision: Value(c['revision'] as int? ?? 1),
             isSynced: const Value(true),
             isDeleted: Value(c['is_deleted'] as bool? ?? false),
+            isPurged: c.containsKey('is_purged')
+                ? Value(c['is_purged'] as bool? ?? false)
+                : const Value.absent(),
             updatedAt: Value(
               DateTime.tryParse(c['updated_at']?.toString() ?? '') ??
                   DateTime.now(),
@@ -145,6 +158,9 @@ class SyncService {
             revision: Value(e['revision'] as int? ?? 1),
             isSynced: const Value(true),
             isDeleted: Value(e['is_deleted'] as bool? ?? false),
+            isPurged: e.containsKey('is_purged')
+                ? Value(e['is_purged'] as bool? ?? false)
+                : const Value.absent(),
             updatedAt: Value(
               DateTime.tryParse(e['updated_at']?.toString() ?? '') ??
                   DateTime.now(),

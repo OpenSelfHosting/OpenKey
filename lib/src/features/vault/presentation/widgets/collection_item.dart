@@ -14,6 +14,7 @@ class CollectionItem extends StatelessWidget {
     this.isMoving = false,
     this.onTap,
     this.onLongPress,
+    this.showTrailing = true,
   });
 
   final VaultCollection collection;
@@ -24,6 +25,7 @@ class CollectionItem extends StatelessWidget {
   final bool isMoving;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
+  final bool showTrailing;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +71,7 @@ class CollectionItem extends StatelessWidget {
               HapticFeedback.selectionClick();
               onLongPress!();
             },
-      trailing: isSelecting || isMoving
+      trailing: isSelecting || isMoving || !showTrailing
           ? null
           : Icon(Icons.chevron_right, size: 28, color: scheme.onSurfaceVariant),
     );

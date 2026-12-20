@@ -29,6 +29,7 @@ OpenKey_app.
 ## Rules
 
 - Free features and bugfixes: land in OpenKey, then rebuild OpenKey_app.
+- Shared translations, fonts, brand icons, and vault tests live here.
 - Pro features: implement only under OpenKey_app (`ProOpenKeyProduct` and
   `lib/src/`).
 - Never copy Pro implementations back into this public tree.

@@ -46,6 +46,9 @@ class _AutoLockLifecycleState extends State<AutoLockLifecycle>
         _onLeftApp();
       case AppLifecycleState.resumed:
         _onReturnedToApp();
+        if (sl<VaultSession>().isUnlocked) {
+          sl<SyncLiveService>().onAppResumed();
+        }
       case AppLifecycleState.detached:
         _timer?.cancel();
         _leftAppAt = null;

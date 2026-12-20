@@ -64,14 +64,10 @@ class _SecretsPageBodyState extends State<_SecretsPageBody> {
   }
 
   Future<void> _addSecret() async {
-    final count = context.read<SecretsBloc>().state.secrets.length;
-    if (!OpenKeyProduct.current.allowQuota(
-      context,
-      OpenKeyQuota.secrets,
-      count,
-    )) {
+    if (!await allowVaultQuota(context, OpenKeyQuota.secrets)) {
       return;
     }
+    if (!mounted) return;
     context.push(AppRoutes.secretNew.path);
   }
 

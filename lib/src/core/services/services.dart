@@ -1,5 +1,7 @@
 export 'shared_preferences_adapter.dart';
 export 'sync_service.dart';
+export 'sync_live_service.dart';
+export 'sync_live_uri.dart';
 export 'vault_metadata_store.dart';
 export 'vault_paths.dart';
 export 'totp_service.dart';
@@ -9,3 +11,4 @@ export 'screenshot_protection_service.dart';
 export 'auto_lock_lifecycle.dart';
 export 'app_review_service.dart';
 export 'attachment_service.dart';
+export 'vault_quota_usage.dart';
