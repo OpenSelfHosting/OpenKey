@@ -2,23 +2,30 @@ import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:openkey_app/src/features/vault/domain/entities/entry_icons.dart';
+import 'package:openkey/src/core/assets/openkey_assets.dart';
+import 'package:openkey/src/core/product/openkey_product.dart';
+import 'package:openkey/src/features/vault/domain/entities/entry_icons.dart';
 
 /// A brand SVG listed in `assets/brands_icons_list.json`.
 class BrandIconInfo extends Equatable {
-  const BrandIconInfo({required this.name, required this.path});
+  const BrandIconInfo({
+    required this.name,
+    required this.path,
+    this.fromApp = false,
+  });
 
   final String name;
   final String path;
+  final bool fromApp;
 
   String get key => EntryIcons.brandKey(path);
 
-  String get assetPath => 'assets/brands/$path';
+  String get assetPath => OpenKeyAssets.brandSvg(path, fromApp: fromApp);
 
   String get searchText => '$name ${path.replaceAll('.svg', '')}'.toLowerCase();
 
   @override
-  List<Object?> get props => [name, path];
+  List<Object?> get props => [name, path, fromApp];
 }
 
 /// Loads and matches Flowsi-style brand icons against entry fields.
@@ -29,15 +36,39 @@ class BrandIconCatalog {
 
   static Future<List<BrandIconInfo>> load() async {
     if (_cache != null) return _cache!;
-    final raw = await rootBundle.loadString('assets/brands_icons_list.json');
+    final raw = await rootBundle.loadString(OpenKeyAssets.brandCatalog);
     final list = List<Map<String, dynamic>>.from(json.decode(raw) as List);
-    _cache = [
+    final brands = [
       for (final item in list)
         BrandIconInfo(
           name: item['name']?.toString() ?? '',
           path: item['path']?.toString() ?? '',
         ),
     ]..removeWhere((e) => e.name.isEmpty || e.path.isEmpty);
+
+    final extraAsset = OpenKeyProduct.current.extraBrandCatalogAsset;
+    if (extraAsset != null) {
+      try {
+        final extraRaw = await rootBundle.loadString(extraAsset);
+        final extraList = List<Map<String, dynamic>>.from(
+          json.decode(extraRaw) as List,
+        );
+        brands.addAll(
+          [
+            for (final item in extraList)
+              BrandIconInfo(
+                name: item['name']?.toString() ?? '',
+                path: item['path']?.toString() ?? '',
+                fromApp: true,
+              ),
+          ]..removeWhere((e) => e.name.isEmpty || e.path.isEmpty),
+        );
+      } catch (_) {
+        // Overlay catalogs are optional.
+      }
+    }
+
+    _cache = brands;
     return _cache!;
   }
 
@@ -50,13 +81,12 @@ class BrandIconCatalog {
     String url = '',
     String username = '',
     Iterable<String> extras = const [],
-  }) =>
-      EntryIcons.suggest(
-        title: title,
-        url: url,
-        username: username,
-        extras: extras,
-      );
+  }) => EntryIcons.suggest(
+    title: title,
+    url: url,
+    username: username,
+    extras: extras,
+  );
 
   /// Match a brand icon only. Returns `null` when nothing is strong enough.
   ///
@@ -88,12 +118,11 @@ class BrandIconCatalog {
     String url = '',
     String username = '',
     Iterable<String> extras = const [],
-  }) =>
-      [
-        [..._hostTokens(url), ..._titleTokens(title)],
-        [..._emailDomainTokens(username)],
-        [...extraTokens(extras)],
-      ];
+  }) => [
+    [..._hostTokens(url), ..._titleTokens(title)],
+    [..._emailDomainTokens(username)],
+    [...extraTokens(extras)],
+  ];
 
   /// Tokens extracted from entry fields for icon matching (flat, priority order).
   static List<String> tokensFor({
@@ -101,16 +130,15 @@ class BrandIconCatalog {
     String url = '',
     String username = '',
     Iterable<String> extras = const [],
-  }) =>
-      [
-        for (final tier in tokenTiers(
-          title: title,
-          url: url,
-          username: username,
-          extras: extras,
-        ))
-          ...tier,
-      ];
+  }) => [
+    for (final tier in tokenTiers(
+      title: title,
+      url: url,
+      username: username,
+      extras: extras,
+    ))
+      ...tier,
+  ];
 
   /// Tokens from secondary fields (android app, notes, email, tags, …).
   static List<String> extraTokens(Iterable<String> extras) {

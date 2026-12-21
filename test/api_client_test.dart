@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/core/network/api_client.dart';
+import 'package:openkey/src/core/network/api_client.dart';
 
 void main() {
   test('ApiClient times out slow responses', () async {

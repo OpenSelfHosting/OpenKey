@@ -4,10 +4,15 @@ import 'package:flutter/material.dart';
 abstract final class AppTheme {
   static ThemeData build({
     required ColorScheme colorScheme,
-    String? fontFamily,
+    List<String>? fontFamilies,
   }) {
     final base = ThemeData(
-      fontFamily: fontFamily,
+      fontFamily: fontFamilies != null && fontFamilies.isNotEmpty
+          ? fontFamilies.first
+          : null,
+      fontFamilyFallback: fontFamilies != null && fontFamilies.length > 1
+          ? fontFamilies.sublist(1)
+          : null,
       colorScheme: colorScheme,
       useMaterial3: true,
     );

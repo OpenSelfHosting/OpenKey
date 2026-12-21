@@ -3,8 +3,8 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 /// Full-screen camera scanner that returns an `otpauth://` URI for TOTP setup.
 class TotpQrScannerPage extends StatefulWidget {

@@ -40,6 +40,12 @@ class AuthBiometricUnlockRequested extends AuthEvent {
   const AuthBiometricUnlockRequested();
 }
 
+/// Unlocks with the stored biometric vault key after native autofill already
+/// confirmed the user. Does not show a second prompt or the app UI.
+class AuthAutofillUnlockRequested extends AuthEvent {
+  const AuthAutofillUnlockRequested();
+}
+
 class AuthLockRequested extends AuthEvent {
   const AuthLockRequested();
 }
@@ -124,4 +130,9 @@ class AuthAddAccountRequested extends AuthEvent {
 
 class AuthAddAccountCancelled extends AuthEvent {
   const AuthAddAccountCancelled();
+}
+
+/// A store build installed a vault from outside this bloc (Nearby clone).
+class AuthVaultCloneCompleted extends AuthEvent {
+  const AuthVaultCloneCompleted();
 }

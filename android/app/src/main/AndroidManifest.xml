@@ -45,6 +45,8 @@
             android:name=".autofill.AutofillAuthActivity"
             android:exported="false"
             android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:taskAffinity="com.openselfhosting.openkey.autofill.unlock"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <activity

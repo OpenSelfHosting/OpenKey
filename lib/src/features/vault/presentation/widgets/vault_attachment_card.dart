@@ -3,8 +3,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 import 'package:video_player/video_player.dart';
 
 /// Rich attachment row with lazy content preview (thumbnail or text snippet).

@@ -18,6 +18,7 @@ object AutofillCredentialCache {
     private const val KEY_CREDENTIALS = "credentials"
     private const val KEY_UNLOCKED = "unlocked"
     private const val KEY_REQUIRE_BIOMETRIC = "require_biometric"
+    private const val KEY_VAULT_BIOMETRIC = "vault_biometric_unlock"
     private const val KEY_SHOW_INLINE = "show_inline"
     private const val KEY_SHOW_POPUP = "show_popup"
     private const val KEY_PENDING_PASSKEY_SAVES = "pending_passkey_saves"
@@ -60,6 +61,24 @@ object AutofillCredentialCache {
     fun setRequireBiometric(context: Context, value: Boolean) {
         try {
             prefs(context).edit().putBoolean(KEY_REQUIRE_BIOMETRIC, value).apply()
+        } catch (_: Exception) {
+        }
+    }
+
+    /** False only after Flutter has reported that vault biometric unlock is off. */
+    fun vaultBiometricUnlockEnabled(context: Context): Boolean {
+        return try {
+            val prefs = prefs(context)
+            if (!prefs.contains(KEY_VAULT_BIOMETRIC)) return true
+            prefs.getBoolean(KEY_VAULT_BIOMETRIC, false)
+        } catch (_: Exception) {
+            true
+        }
+    }
+
+    fun setVaultBiometricUnlockEnabled(context: Context, value: Boolean) {
+        try {
+            prefs(context).edit().putBoolean(KEY_VAULT_BIOMETRIC, value).apply()
         } catch (_: Exception) {
         }
     }
@@ -137,6 +156,8 @@ object AutofillCredentialCache {
                 .put("username", c.username)
                 .put("password", c.password)
                 .put("urls", JSONArray(c.urls))
+                .put("notes", c.notes)
+                .put("tags", JSONArray(c.tags))
             c.passkey?.let { obj.put("passkey", it.toJson()) }
             if (includeIcons) {
                 c.iconPng?.takeIf { it.isNotBlank() }?.let { obj.put("iconPng", it) }
@@ -154,12 +175,14 @@ object AutofillCredentialCache {
         sessionUnlocked = false
         try {
             val requireBiometric = requireBiometric(context)
+            val vaultBiometric = vaultBiometricUnlockEnabled(context)
             val showInline = showInline(context)
             val showPopup = showPopup(context)
             prefs(context).edit().clear().apply()
             if (requireBiometric) {
                 setRequireBiometric(context, true)
             }
+            setVaultBiometricUnlockEnabled(context, vaultBiometric)
             setPresentation(context, showInline, showPopup)
         } catch (_: Exception) {
         }
@@ -283,6 +306,12 @@ object AutofillCredentialCache {
                             add(urlsJson.getString(j))
                         }
                     }
+                    val tagsJson = obj.optJSONArray("tags") ?: JSONArray()
+                    val tags = buildList {
+                        for (j in 0 until tagsJson.length()) {
+                            add(tagsJson.getString(j))
+                        }
+                    }
                     add(
                         AutofillCredential(
                             uuid = obj.optString("uuid"),
@@ -290,6 +319,8 @@ object AutofillCredentialCache {
                             username = obj.optString("username"),
                             password = obj.optString("password"),
                             urls = urls,
+                            notes = obj.optString("notes"),
+                            tags = tags,
                             passkey = PasskeyAuthenticator.PasskeyPayload.fromJson(
                                 obj.optJSONObject("passkey"),
                             ),

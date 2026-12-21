@@ -5,7 +5,7 @@
 /// user-picked `custom:png:` photos are dropped.
 library;
 
-import 'package:openkey_app/src/features/vault/domain/entities/vault_entry.dart';
+import 'package:openkey/src/features/vault/domain/entities/vault_entry.dart';
 
 String nativeListIcon(String icon) {
   if (icon.isEmpty) return icon;

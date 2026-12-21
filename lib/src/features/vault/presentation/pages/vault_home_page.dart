@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 class VaultHomePage extends StatefulWidget {
   const VaultHomePage({super.key});
@@ -72,7 +72,11 @@ class _VaultHomePageState extends State<VaultHomePage> {
     context.read<EntryBloc>().add(const EntrySearchModeChanged(false));
   }
 
-  void _createCollection() {
+  Future<void> _createCollection() async {
+    if (!await allowVaultQuota(context, OpenKeyQuota.collections)) {
+      return;
+    }
+    if (!mounted) return;
     UpsertCollectionSheet.show(context);
   }
 
@@ -292,7 +296,14 @@ class _VaultHomePageState extends State<VaultHomePage> {
                           ? null
                           : MEFab(
                               icon: const Icon(Icons.add),
-                              onPressed: () {
+                              onPressed: () async {
+                                if (!await allowVaultQuota(
+                                  context,
+                                  OpenKeyQuota.entries,
+                                )) {
+                                  return;
+                                }
+                                if (!context.mounted) return;
                                 final folder =
                                     collectionState.currentFolderUuid;
                                 final path = folder == null

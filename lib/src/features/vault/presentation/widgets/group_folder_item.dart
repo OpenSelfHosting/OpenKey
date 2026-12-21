@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Selectable folder row for flat named groups (banks / crypto folders / devices).
 class GroupFolderItem extends StatelessWidget {

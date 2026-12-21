@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/core/usecases/either.dart';
+import 'package:openkey/src/core/usecases/either.dart';
 
 void main() {
   test('Left exposes value and folds to left branch', () {

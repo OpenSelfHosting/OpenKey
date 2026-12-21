@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// SpatialFlow-style setup chrome: progress, step label, morphing FAB.
 class OnboardingBottomBar extends StatelessWidget {

@@ -1803,7 +1803,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteEntryConfirm.
   ///
   /// In en, this message translates to:
-  /// **'This permanently removes the password from your vault.'**
+  /// **'This moves the password to Trash. Items in Trash still count toward usage limits.'**
   String get deleteEntryConfirm;
 
   /// No description provided for @entryNotFound.
@@ -1995,7 +1995,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteCardConfirm.
   ///
   /// In en, this message translates to:
-  /// **'This permanently removes the card from your wallet.'**
+  /// **'This moves the card to Trash. Items in Trash still count toward usage limits.'**
   String get deleteCardConfirm;
 
   /// No description provided for @cardNotFound.
@@ -2199,7 +2199,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteCryptoWalletConfirm.
   ///
   /// In en, this message translates to:
-  /// **'This permanently removes the wallet and its secrets from your vault.'**
+  /// **'This moves the wallet to Trash. Items in Trash still count toward usage limits.'**
   String get deleteCryptoWalletConfirm;
 
   /// No description provided for @cryptoWalletNotFound.
@@ -2445,7 +2445,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteSecretConfirm.
   ///
   /// In en, this message translates to:
-  /// **'This permanently removes the secret from your vault.'**
+  /// **'This moves the secret to Trash. Items in Trash still count toward usage limits.'**
   String get deleteSecretConfirm;
 
   /// No description provided for @secretNotFound.
@@ -3597,7 +3597,7 @@ abstract class AppLocalizations {
   /// No description provided for @proSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Unlock premium features and support OpenKey development.'**
+  /// **'Unlock Nearby, sharing, and attachments. Your vault, export, and backup stay free.'**
   String get proSubtitle;
 
   /// No description provided for @premiumFeatureTitle.
@@ -4763,6 +4763,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your vault was restored from the encrypted backup.'**
   String get restoreCompletedBody;
+
+  /// No description provided for @getOfficialApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the official app'**
+  String get getOfficialApp;
+
+  /// No description provided for @communityEdition.
+  ///
+  /// In en, this message translates to:
+  /// **'Community edition'**
+  String get communityEdition;
+
+  /// No description provided for @officialAppLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The community edition includes up to 50 logins and 3 folders, cards, wallets, and secrets. The official OpenKey app keeps the vault, export, and encrypted backups free. Nearby, sharing, and attachments are OpenKey Pro.'**
+  String get officialAppLimitBody;
+
+  /// No description provided for @officialAppProBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature ships in the official OpenKey app. Nearby, sharing, and attachments are OpenKey Pro.'**
+  String get officialAppProBody;
+
+  /// No description provided for @failureOfficialAppOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is available in the official OpenKey app.'**
+  String get failureOfficialAppOnly;
+
+  /// No description provided for @trash.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get trash;
+
+  /// No description provided for @trashSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore or permanently delete items.'**
+  String get trashSubtitle;
+
+  /// No description provided for @trashEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash is empty'**
+  String get trashEmpty;
+
+  /// No description provided for @trashEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted passwords, cards, wallets, and secrets appear here.'**
+  String get trashEmptyMessage;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @deleteForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete forever'**
+  String get deleteForever;
+
+  /// No description provided for @deleteForeverConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes the item. It will no longer count toward usage limits.'**
+  String get deleteForeverConfirm;
+
+  /// No description provided for @emptyTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty trash'**
+  String get emptyTrash;
+
+  /// No description provided for @emptyTrashConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete everything in Trash? This cannot be undone.'**
+  String get emptyTrashConfirm;
+
+  /// No description provided for @trashRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored from Trash'**
+  String get trashRestored;
+
+  /// No description provided for @trashDeletedForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted forever'**
+  String get trashDeletedForever;
+
+  /// No description provided for @trashEmptied.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash emptied'**
+  String get trashEmptied;
+
+  /// No description provided for @trashEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get trashEntries;
+
+  /// No description provided for @trashCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder'**
+  String get trashCollections;
+
+  /// No description provided for @trashCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get trashCards;
+
+  /// No description provided for @trashCrypto.
+  ///
+  /// In en, this message translates to:
+  /// **'Crypto wallet'**
+  String get trashCrypto;
+
+  /// No description provided for @trashSecrets.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret'**
+  String get trashSecrets;
+
+  /// No description provided for @trashCountsTowardLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Items in Trash still count toward usage limits until they are permanently deleted.'**
+  String get trashCountsTowardLimit;
+
+  /// No description provided for @unlockNearbyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby sync'**
+  String get unlockNearbyTitle;
+
+  /// No description provided for @unlockNearbySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge vaults or send a login over Wi-Fi with no server.'**
+  String get unlockNearbySubtitle;
+
+  /// No description provided for @unlockSharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing and organizations'**
+  String get unlockSharingTitle;
+
+  /// No description provided for @unlockSharingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share selected items with family or a team on your self-hosted server.'**
+  String get unlockSharingSubtitle;
+
+  /// No description provided for @familyMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Family monthly'**
+  String get familyMonthly;
+
+  /// No description provided for @familyYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Family yearly'**
+  String get familyYearly;
+
+  /// No description provided for @familyMonthlySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One subscription for the household. Auto-renew, cancel anytime'**
+  String get familyMonthlySubtitle;
+
+  /// No description provided for @familyYearlySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best household value. Auto-renew, cancel anytime'**
+  String get familyYearlySubtitle;
+
+  /// No description provided for @familyMonthlySubscribeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe to Family for {price} / month'**
+  String familyMonthlySubscribeLabel(String price);
+
+  /// No description provided for @familyYearlySubscribeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe to Family for {price} / year'**
+  String familyYearlySubscribeLabel(String price);
+
+  /// No description provided for @trashTabPasswords.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords'**
+  String get trashTabPasswords;
+
+  /// No description provided for @mcpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP'**
+  String get mcpTitle;
+
+  /// No description provided for @mcpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let AI clients store secrets in OpenKey without reading vault values'**
+  String get mcpSubtitle;
+
+  /// No description provided for @mcpSheetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Cursor, Claude Code, Codex, or another MCP client. OpenKey asks for approval and never returns stored secret values to the agent.'**
+  String get mcpSheetSubtitle;
+
+  /// No description provided for @mcpEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Integrate with MCP clients'**
+  String get mcpEnable;
+
+  /// No description provided for @mcpEnableSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow a local MCP server to manage Environments while the vault is unlocked.'**
+  String get mcpEnableSubtitle;
+
+  /// No description provided for @mcpNeverReturnsSecrets.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP tools can list secret names and store new values. They cannot read stored secret values back to the AI.'**
+  String get mcpNeverReturnsSecrets;
+
+  /// No description provided for @mcpInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get mcpInstall;
+
+  /// No description provided for @mcpConfigure.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP client config'**
+  String get mcpConfigure;
+
+  /// No description provided for @mcpUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable MCP and unlock the vault to let clients connect.'**
+  String get mcpUnavailable;
+
+  /// No description provided for @mcpApproveConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow MCP access?'**
+  String get mcpApproveConnectTitle;
+
+  /// No description provided for @mcpApproveEnvironmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow this Environment?'**
+  String get mcpApproveEnvironmentTitle;
+
+  /// No description provided for @mcpApproveEnvFileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a local .env file?'**
+  String get mcpApproveEnvFileTitle;
+
+  /// No description provided for @mcpApproveConnectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An AI client wants to use OpenKey MCP. Approving lets it manage Environments until the vault locks.'**
+  String get mcpApproveConnectBody;
+
+  /// No description provided for @mcpApproveEnvironmentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the MCP client to manage the Environment “{name}” until the vault locks?'**
+  String mcpApproveEnvironmentBody(String name);
+
+  /// No description provided for @mcpApproveEnvFileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Write secrets from “{name}” to {path}? The file stays on this device. Rotate any secret that was previously stored in plaintext.'**
+  String mcpApproveEnvFileBody(String name, String path);
+
+  /// No description provided for @mcpClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get mcpClient;
+
+  /// No description provided for @mcpSecretNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret names'**
+  String get mcpSecretNames;
+
+  /// No description provided for @mcpApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get mcpApprove;
+
+  /// No description provided for @mcpDeny.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny'**
+  String get mcpDeny;
 }
 
 class _AppLocalizationsDelegate

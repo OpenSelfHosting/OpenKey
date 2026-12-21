@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 import 'package:pro_image_editor/pro_image_editor.dart';
 
 /// Full-screen image editor (crop / rotate / filters) for custom icons.

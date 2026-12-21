@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 class FontsPage extends StatelessWidget {
   const FontsPage({super.key});
@@ -30,20 +30,32 @@ class FontsPage extends StatelessWidget {
                     Builder(
                       builder: (context) {
                         final font = fonts[i];
-                        final previewFamily = font == AppFonts.defaultFont
-                            ? null
-                            : font.assetName;
+                        final previewFamilies = font.previewFamilies;
+                        final previewFamily =
+                            previewFamilies != null &&
+                                previewFamilies.isNotEmpty
+                            ? previewFamilies.first
+                            : null;
+                        final previewFamilyFallback =
+                            previewFamilies != null &&
+                                previewFamilies.length > 1
+                            ? previewFamilies.sublist(1)
+                            : null;
                         return ActionItem(
                           title: Text(
                             font.title(s),
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(fontFamily: previewFamily),
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
+                                  fontFamily: previewFamily,
+                                  fontFamilyFallback: previewFamilyFallback,
+                                ),
                           ),
                           subtitle: Text(
                             font.subtitle(s),
-                            style: TextStyle(fontFamily: previewFamily),
+                            style: TextStyle(
+                              fontFamily: previewFamily,
+                              fontFamilyFallback: previewFamilyFallback,
+                            ),
                           ),
                           maxSubtitleLines: 2,
                           selected: state.font == font,

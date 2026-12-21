@@ -1,6 +1,6 @@
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/core/crypto/crypto_service.dart';
+import 'package:openkey/src/core/crypto/crypto_service.dart';
 
 /// Biometric unlock wraps the vault key with a random device key
 /// (see [BiometricUnlockService.enable] / unlockWithBiometrics).

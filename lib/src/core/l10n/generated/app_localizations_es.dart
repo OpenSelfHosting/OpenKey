@@ -943,7 +943,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteEntryConfirm =>
-      'Esto elimina permanentemente la contraseña de tu bóveda.';
+      'La contraseña se moverá a la papelera. Los elementos de la papelera siguen contando para los límites de uso.';
 
   @override
   String get entryNotFound => 'Entrada no encontrada';
@@ -1048,7 +1048,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteCardConfirm =>
-      'Esto elimina permanentemente la tarjeta de tu cartera.';
+      'La tarjeta se moverá a la papelera. Los elementos de la papelera siguen contando para los límites de uso.';
 
   @override
   String get cardNotFound => 'Tarjeta no encontrada';
@@ -1154,7 +1154,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteCryptoWalletConfirm =>
-      'Esto elimina permanentemente el monedero y sus secretos de tu bóveda.';
+      'El monedero se moverá a la papelera. Los elementos de la papelera siguen contando para los límites de uso.';
 
   @override
   String get cryptoWalletNotFound => 'Monedero cripto no encontrado';
@@ -1282,7 +1282,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteSecretConfirm =>
-      'Esto elimina permanentemente el secreto de tu bóveda.';
+      'El secreto se moverá a la papelera. Los elementos de la papelera siguen contando para los límites de uso.';
 
   @override
   String get secretNotFound => 'Secreto no encontrado';
@@ -1901,7 +1901,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get proSubtitle =>
-      'Desbloquea funciones premium y apoya el desarrollo de OpenKey.';
+      'Desbloquea Nearby, el uso compartido y los adjuntos. La bóveda, la exportación y la copia siguen gratis.';
 
   @override
   String get premiumFeatureTitle => 'Función premium';
@@ -2567,4 +2567,189 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get restoreCompletedBody =>
       'Tu bóveda se restauró desde la copia cifrada.';
+
+  @override
+  String get getOfficialApp => 'Get the official app';
+
+  @override
+  String get communityEdition => 'Community edition';
+
+  @override
+  String get officialAppLimitBody =>
+      'La edición comunitaria incluye hasta 50 accesos y 3 carpetas, tarjetas, monederos y secretos. La app oficial OpenKey deja gratis la bóveda, la exportación y las copias cifradas. Nearby, compartir y adjuntos son OpenKey Pro.';
+
+  @override
+  String get officialAppProBody =>
+      'Esta función está en la app oficial OpenKey. Nearby, compartir y adjuntos son OpenKey Pro.';
+
+  @override
+  String get failureOfficialAppOnly =>
+      'This feature is available in the official OpenKey app.';
+
+  @override
+  String get trash => 'Papelera';
+
+  @override
+  String get trashSubtitle =>
+      'Restaura o elimina elementos de forma permanente.';
+
+  @override
+  String get trashEmpty => 'La papelera está vacía';
+
+  @override
+  String get trashEmptyMessage =>
+      'Aquí aparecen las contraseñas, tarjetas, monederos y secretos eliminados.';
+
+  @override
+  String get restore => 'Restaurar';
+
+  @override
+  String get deleteForever => 'Eliminar para siempre';
+
+  @override
+  String get deleteForeverConfirm =>
+      'El elemento se eliminará de forma permanente y dejará de contar para los límites de uso.';
+
+  @override
+  String get emptyTrash => 'Vaciar papelera';
+
+  @override
+  String get emptyTrashConfirm =>
+      '¿Eliminar permanentemente todo lo que hay en la papelera? Esta acción no se puede deshacer.';
+
+  @override
+  String get trashRestored => 'Restaurado desde la papelera';
+
+  @override
+  String get trashDeletedForever => 'Eliminado para siempre';
+
+  @override
+  String get trashEmptied => 'Papelera vaciada';
+
+  @override
+  String get trashEntries => 'Contraseña';
+
+  @override
+  String get trashCollections => 'Carpeta';
+
+  @override
+  String get trashCards => 'Tarjeta';
+
+  @override
+  String get trashCrypto => 'Monedero cripto';
+
+  @override
+  String get trashSecrets => 'Secreto';
+
+  @override
+  String get trashCountsTowardLimit =>
+      'Los elementos de la papelera siguen contando para los límites de uso hasta que se eliminan de forma permanente.';
+
+  @override
+  String get unlockNearbyTitle => 'Sync Nearby';
+
+  @override
+  String get unlockNearbySubtitle =>
+      'Fusiona bóvedas o envía un acceso por Wi-Fi sin servidor.';
+
+  @override
+  String get unlockSharingTitle => 'Compartir y organizaciones';
+
+  @override
+  String get unlockSharingSubtitle =>
+      'Comparte elementos concretos con la familia o un equipo en tu servidor autoalojado.';
+
+  @override
+  String get familyMonthly => 'Familiar mensual';
+
+  @override
+  String get familyYearly => 'Familiar anual';
+
+  @override
+  String get familyMonthlySubtitle =>
+      'Una suscripción para el hogar. Autorenueva, cancela cuando quieras';
+
+  @override
+  String get familyYearlySubtitle =>
+      'Mejor precio familiar. Autorenueva, cancela cuando quieras';
+
+  @override
+  String familyMonthlySubscribeLabel(String price) {
+    return 'Suscribirse a Familiar por $price / mes';
+  }
+
+  @override
+  String familyYearlySubscribeLabel(String price) {
+    return 'Suscribirse a Familiar por $price / año';
+  }
+
+  @override
+  String get trashTabPasswords => 'Contraseñas';
+
+  @override
+  String get mcpTitle => 'MCP';
+
+  @override
+  String get mcpSubtitle =>
+      'Permite que clientes de IA guarden secretos en OpenKey sin leer los valores de la bóveda';
+
+  @override
+  String get mcpSheetSubtitle =>
+      'Conecta Cursor, Claude Code, Codex u otro cliente MCP. OpenKey pide tu aprobación y nunca devuelve los valores secretos al agente.';
+
+  @override
+  String get mcpEnable => 'Integrar clientes MCP';
+
+  @override
+  String get mcpEnableSubtitle =>
+      'Permitir que un servidor MCP local gestione entornos mientras la bóveda está desbloqueada.';
+
+  @override
+  String get mcpNeverReturnsSecrets =>
+      'Las herramientas MCP pueden listar nombres de secretos y guardar valores nuevos. No pueden devolver los valores almacenados a la IA.';
+
+  @override
+  String get mcpInstall => 'Instalar';
+
+  @override
+  String get mcpConfigure => 'Configuración del cliente MCP';
+
+  @override
+  String get mcpUnavailable =>
+      'Activa MCP y desbloquea la bóveda para que los clientes se conecten.';
+
+  @override
+  String get mcpApproveConnectTitle => '¿Permitir acceso MCP?';
+
+  @override
+  String get mcpApproveEnvironmentTitle => '¿Permitir este entorno?';
+
+  @override
+  String get mcpApproveEnvFileTitle => '¿Escribir un archivo .env local?';
+
+  @override
+  String get mcpApproveConnectBody =>
+      'Un cliente de IA quiere usar OpenKey MCP. Si lo apruebas, podrá gestionar entornos hasta que se bloquee la bóveda.';
+
+  @override
+  String mcpApproveEnvironmentBody(String name) {
+    return '¿Permitir que el cliente MCP gestione el entorno «$name» hasta que se bloquee la bóveda?';
+  }
+
+  @override
+  String mcpApproveEnvFileBody(String name, String path) {
+    return '¿Escribir los secretos de «$name» en $path? El archivo permanece en este dispositivo. Rota cualquier secreto que antes estuviera en texto plano.';
+  }
+
+  @override
+  String get mcpClient => 'Cliente';
+
+  @override
+  String get mcpSecretNames => 'Nombres de secretos';
+
+  @override
+  String get mcpApprove => 'Permitir';
+
+  @override
+  String get mcpDeny => 'Denegar';
 }

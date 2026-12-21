@@ -2,13 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 class SecretDetailsPage extends StatefulWidget {
-  const SecretDetailsPage({super.key, required this.uuid});
+  const SecretDetailsPage({
+    super.key,
+    required this.uuid,
+    this.fromTrash = false,
+  });
 
   final String uuid;
+  final bool fromTrash;
 
   @override
   State<SecretDetailsPage> createState() => _SecretDetailsPageState();
@@ -20,6 +25,7 @@ class _SecretDetailsPageState extends State<SecretDetailsPage> {
   bool _notFound = false;
   bool _showSecret = false;
   bool _showPassphrase = false;
+  bool _restoring = false;
 
   @override
   void initState() {
@@ -33,6 +39,26 @@ class _SecretDetailsPageState extends State<SecretDetailsPage> {
         _loading = true;
         _notFound = false;
       });
+    }
+    if (widget.fromTrash) {
+      try {
+        final item = await sl<TrashService>().getItem(widget.uuid);
+        if (!mounted) return;
+        setState(() {
+          _secret = item?.secret;
+          _loading = false;
+          _notFound = item?.secret == null;
+          _showSecret = false;
+          _showPassphrase = false;
+        });
+      } catch (_) {
+        if (!mounted) return;
+        setState(() {
+          _loading = false;
+          _notFound = true;
+        });
+      }
+      return;
     }
     final result = await sl<SecretsRepository>().getSecret(widget.uuid);
     if (!mounted) return;
@@ -49,6 +75,46 @@ class _SecretDetailsPageState extends State<SecretDetailsPage> {
         _showPassphrase = false;
       }),
     );
+  }
+
+  Future<void> _restore() async {
+    final secret = _secret;
+    if (secret == null || _restoring) return;
+    setState(() => _restoring = true);
+    try {
+      await restoreTrashItem(
+        context,
+        TrashItem(
+          kind: TrashItemKind.secret,
+          uuid: secret.uuid,
+          title: secret.displayName,
+          deletedAt: DateTime.now(),
+          secret: secret,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
+  }
+
+  Future<void> _deleteForever() async {
+    final secret = _secret;
+    if (secret == null || _restoring) return;
+    setState(() => _restoring = true);
+    try {
+      await purgeTrashItem(
+        context,
+        TrashItem(
+          kind: TrashItemKind.secret,
+          uuid: secret.uuid,
+          title: secret.displayName,
+          deletedAt: DateTime.now(),
+          secret: secret,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
   }
 
   Future<void> _copy(String label, String value) async {
@@ -362,31 +428,37 @@ class _SecretDetailsPageState extends State<SecretDetailsPage> {
         icon: const Icon(Icons.arrow_back_rounded),
         onPressed: () => context.pop(),
       ),
-      appBarActions: [
-        MEIconButton(
-          tooltip: s.moveToDevice,
-          variant: MEButtonVariant.tonal,
-          size: MEButtonSize.small,
-          onPressed: _moveToDevice,
-          icon: const Icon(Icons.drive_file_move_outlined),
-        ),
-        SizedBox(width: 4),
-        MEIconButton(
-          tooltip: s.edit,
-          variant: MEButtonVariant.tonal,
-          size: MEButtonSize.small,
-          onPressed: _edit,
-          icon: const Icon(Icons.edit_outlined),
-        ),
-        SizedBox(width: 4),
-        MEIconButton(
-          tooltip: s.delete,
-          variant: MEButtonVariant.text,
-          size: MEButtonSize.small,
-          onPressed: _confirmDelete,
-          icon: Icon(Icons.delete_outline_rounded, color: scheme.error),
-        ),
-      ],
+      appBarActions: widget.fromTrash
+          ? trashRestoreAppBarActions(
+              context: context,
+              onRestore: _restoring ? null : _restore,
+              onDelete: _restoring ? null : _deleteForever,
+            )
+          : [
+              MEIconButton(
+                tooltip: s.moveToDevice,
+                variant: MEButtonVariant.tonal,
+                size: MEButtonSize.small,
+                onPressed: _moveToDevice,
+                icon: const Icon(Icons.drive_file_move_outlined),
+              ),
+              SizedBox(width: 4),
+              MEIconButton(
+                tooltip: s.edit,
+                variant: MEButtonVariant.tonal,
+                size: MEButtonSize.small,
+                onPressed: _edit,
+                icon: const Icon(Icons.edit_outlined),
+              ),
+              SizedBox(width: 4),
+              MEIconButton(
+                tooltip: s.delete,
+                variant: MEButtonVariant.text,
+                size: MEButtonSize.small,
+                onPressed: _confirmDelete,
+                icon: Icon(Icons.delete_outline_rounded, color: scheme.error),
+              ),
+            ],
       slivers: [
         SliverToBoxAdapter(
           child: Padding(

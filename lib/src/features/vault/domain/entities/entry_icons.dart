@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/app_icon_fetcher.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/brand_icon_catalog.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/custom_icons.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/favicon_fetcher.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/material_icon_catalog.dart';
+import 'package:openkey/src/core/assets/openkey_assets.dart';
+import 'package:openkey/src/core/product/openkey_product.dart';
+import 'package:openkey/src/features/vault/domain/entities/app_icon_fetcher.dart';
+import 'package:openkey/src/features/vault/domain/entities/brand_icon_catalog.dart';
+import 'package:openkey/src/features/vault/domain/entities/custom_icons.dart';
+import 'package:openkey/src/features/vault/domain/entities/favicon_fetcher.dart';
+import 'package:openkey/src/features/vault/domain/entities/material_icon_catalog.dart';
 
 /// Catalog / key helpers for vault entry icons.
 ///
@@ -186,10 +188,17 @@ class EntryIcons {
 
   static String? brandAssetPath(String key) {
     if (key.startsWith('brands/')) {
-      return 'assets/$key';
+      return OpenKeyAssets.brandSvg(
+        key.substring('brands/'.length),
+        fromApp: OpenKeyProduct.current.extraBrandIconFiles.contains(
+          key.substring('brands/'.length),
+        ),
+      );
     }
     final legacy = legacyBrandSvg[key];
-    if (legacy != null) return 'assets/$legacy';
+    if (legacy != null) {
+      return OpenKeyAssets.brandSvg(legacy.substring('brands/'.length));
+    }
     return null;
   }
 
@@ -200,7 +209,10 @@ class EntryIcons {
 
   static IconData resolveMaterial(String key) {
     if (key.isEmpty) {
-      return MaterialIconCatalog.resolve(defaultKey, fallback: Icons.key_rounded);
+      return MaterialIconCatalog.resolve(
+        defaultKey,
+        fallback: Icons.key_rounded,
+      );
     }
     var name = MaterialIconCatalog.nameOf(key);
     name = aliases[name] ?? name;

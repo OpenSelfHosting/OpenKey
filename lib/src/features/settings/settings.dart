@@ -19,6 +19,7 @@ export 'presentation/widgets/settings_icon.dart';
 export 'presentation/widgets/sheets/auto_lock_sheet.dart';
 export 'presentation/widgets/sheets/browser_extension_sheet.dart';
 export 'presentation/widgets/sheets/termux_cli_sheet.dart';
+export 'presentation/widgets/sheets/mcp_sheet.dart';
 export 'presentation/widgets/sheets/change_email_sheet.dart';
 export 'presentation/widgets/sheets/change_master_password_sheet.dart';
 export 'presentation/widgets/sheets/contact_sheet.dart';

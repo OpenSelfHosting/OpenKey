@@ -1,5 +1,5 @@
 import 'package:otp/otp.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 class TotpService {
   String generate(TotpConfig config, {DateTime? now}) {

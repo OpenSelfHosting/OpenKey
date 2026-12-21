@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 import 'screenshots/screenshot_pump.dart';
 

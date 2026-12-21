@@ -20,6 +20,7 @@ class MainActivity : FlutterFragmentActivity() {
     private var pendingUnlockForAutofill: Boolean = false
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        com.openselfhosting.openkey.autofill.FlutterAutofillHost.engine = flutterEngine
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).apply {
             setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -29,6 +30,8 @@ class MainActivity : FlutterFragmentActivity() {
                         val credentials = raw.map { map ->
                             @Suppress("UNCHECKED_CAST")
                             val urls = (map["urls"] as? List<*>)?.map { it.toString() } ?: emptyList()
+                            @Suppress("UNCHECKED_CAST")
+                            val tags = (map["tags"] as? List<*>)?.map { it.toString() } ?: emptyList()
                             @Suppress("UNCHECKED_CAST")
                             val passkeyMap = map["passkey"] as? Map<String, Any?>
                             val passkey = passkeyMap?.let { pk ->
@@ -50,11 +53,17 @@ class MainActivity : FlutterFragmentActivity() {
                                 username = map["username"]?.toString().orEmpty(),
                                 password = map["password"]?.toString().orEmpty(),
                                 urls = urls,
+                                notes = map["notes"]?.toString().orEmpty(),
+                                tags = tags,
                                 passkey = passkey,
                                 iconPng = map["iconPng"]?.toString()?.takeIf { it.isNotBlank() },
                             )
                         }
                         AutofillCredentialCache.sync(this@MainActivity, credentials)
+                        if (pendingUnlockForAutofill) {
+                            pendingUnlockForAutofill = false
+                            moveTaskToBack(true)
+                        }
                         result.success(true)
                     }
                     "clearCredentials" -> {
@@ -98,6 +107,14 @@ class MainActivity : FlutterFragmentActivity() {
                         AutofillCredentialCache.setRequireBiometric(this@MainActivity, enabled)
                         result.success(true)
                     }
+                    "setVaultBiometricUnlockEnabled" -> {
+                        val enabled = call.arguments as? Boolean ?: false
+                        AutofillCredentialCache.setVaultBiometricUnlockEnabled(
+                            this@MainActivity,
+                            enabled,
+                        )
+                        result.success(true)
+                    }
                     "setAutofillPresentation" -> {
                         val args = call.arguments as? Map<*, *>
                         val inline = args?.get("inline") as? Boolean ?: true
@@ -114,6 +131,13 @@ class MainActivity : FlutterFragmentActivity() {
             }
         }
         handleLaunchIntent(intent)
+    }
+
+    override fun onDestroy() {
+        if (com.openselfhosting.openkey.autofill.FlutterAutofillHost.engine === flutterEngine) {
+            com.openselfhosting.openkey.autofill.FlutterAutofillHost.engine = null
+        }
+        super.onDestroy()
     }
 
     override fun onNewIntent(intent: Intent) {

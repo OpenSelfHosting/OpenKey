@@ -135,6 +135,8 @@ struct AutofillCredentialRecord: Codable, Equatable {
   var username: String
   var password: String
   var urls: [String]
+  var notes: String? = nil
+  var tags: [String]? = nil
   var passkey: AutofillPasskeyPayload?
 
   var hasPasswordLogin: Bool {
@@ -335,9 +337,63 @@ enum AutofillCredentialStore {
         exact.append(credential)
       } else if matchedFuzzy {
         fuzzy.append(credential)
+      } else if vaultFieldsMatch(credential, hosts: hosts) {
+        fuzzy.append(credential)
       }
     }
     return exact + fuzzy
+  }
+
+  /// Recover logins whose URL list is empty but title / notes / tags name the site.
+  private static func vaultFieldsMatch(
+    _ credential: AutofillCredentialRecord,
+    hosts: [String]
+  ) -> Bool {
+    let title = credential.title
+    let notes = credential.notes ?? ""
+    let tags = (credential.tags ?? []).joined(separator: " ")
+    for host in hosts {
+      if textMentionsHost(title, host: host) || titleHasSiteToken(title, host: host) {
+        return true
+      }
+      if textMentionsHost(tags, host: host) || titleHasSiteToken(tags, host: host) {
+        return true
+      }
+      if textMentionsHost(notes, host: host) {
+        return true
+      }
+    }
+    return false
+  }
+
+  private static let genericSiteTokens: Set<String> = [
+    "www", "app", "mail", "login", "account", "accounts", "home", "user",
+    "auth", "secure", "portal", "admin", "web", "online", "signin", "signup",
+    "live", "cloud",
+  ]
+
+  private static func siteLabel(_ host: String) -> String {
+    let parts = host.split(separator: ".").map(String.init)
+    if parts.count >= 2 { return parts[parts.count - 2] }
+    return parts.first ?? ""
+  }
+
+  private static func titleHasSiteToken(_ title: String, host: String) -> Bool {
+    let label = siteLabel(host)
+    if label.count < 4 || genericSiteTokens.contains(label) { return false }
+    let pattern = "(^|[^a-z0-9])\(NSRegularExpression.escapedPattern(for: label))([^a-z0-9]|$)"
+    return title.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil
+  }
+
+  private static func textMentionsHost(_ text: String, host: String) -> Bool {
+    if text.isEmpty || host.isEmpty { return false }
+    let hay = text.lowercased()
+    let needle = host.lowercased()
+    if hay.contains(needle) {
+      let pattern = "(^|[^a-z0-9.-])\(NSRegularExpression.escapedPattern(for: needle))([^a-z0-9.-]|$)"
+      return hay.range(of: pattern, options: .regularExpression) != nil
+    }
+    return false
   }
 
   /// Match passkeys by relying party ID against service hosts / rpId.

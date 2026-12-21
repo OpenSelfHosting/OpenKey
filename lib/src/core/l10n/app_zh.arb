@@ -255,7 +255,7 @@
   "delete": "删除",
   "cancel": "取消",
   "deleteEntry": "删除条目？",
-  "deleteEntryConfirm": "这将从保险库中永久删除该密码。",
+  "deleteEntryConfirm": "该密码将移至回收站。回收站中的项目仍计入使用限额。",
   "entryNotFound": "未找到条目",
   "entryNotFoundMessage": "此密码可能已被删除。",
   "goBack": "返回",
@@ -281,7 +281,7 @@
   "copyCvc": "复制 CVC",
   "tapCardToFlip": "点按卡片翻转",
   "deleteCard": "删除卡片？",
-  "deleteCardConfirm": "这将从钱包中永久删除该卡片。",
+  "deleteCardConfirm": "该卡片将移至回收站。回收站中的项目仍计入使用限额。",
   "cardNotFound": "未找到卡片",
   "cardNotFoundMessage": "此卡片可能已被删除。",
   "bank": "银行",
@@ -315,7 +315,7 @@
   "cryptoDetails": "钱包详情",
   "copyAddress": "复制地址",
   "deleteCryptoWallet": "删除加密钱包？",
-  "deleteCryptoWalletConfirm": "这将从保险库中永久删除该钱包及其密钥。",
+  "deleteCryptoWalletConfirm": "该钱包将移至回收站。回收站中的项目仍计入使用限额。",
   "cryptoWalletNotFound": "未找到加密钱包",
   "cryptoWalletNotFoundMessage": "此钱包可能已被删除。",
   "folders": "文件夹",
@@ -622,7 +622,7 @@
   "secretDetails": "密钥详情",
   "copySecret": "复制密钥",
   "deleteSecret": "删除密钥？",
-  "deleteSecretConfirm": "这将从保险库中永久删除该密钥。",
+  "deleteSecretConfirm": "该密钥将移至回收站。回收站中的项目仍计入使用限额。",
   "secretNotFound": "未找到密钥",
   "secretNotFoundMessage": "此密钥可能已被删除。",
   "reverseOrderSecretsSubtitle": "按倒序显示密钥。",
@@ -643,7 +643,7 @@
   "secretMoved": "密钥已移动",
   "emptyDevice": "此设备上没有密钥",
   "openKeyPro": "OpenKey Pro",
-  "proSubtitle": "解锁高级功能并支持 OpenKey 开发。",
+  "proSubtitle": "解锁 Nearby、共享和附件。保险库、导出和备份保持免费。",
   "premiumFeatureTitle": "高级功能",
   "premiumFeatureSubtitle": "订阅以解锁此高级功能。",
   "premiumFeatureContent": "这是高级功能。订阅后即可使用。",
@@ -867,5 +867,89 @@
   "invalidWebPurchaseTokenMsg": "网页购买令牌无效。",
   "purchaseBelongsToOtherUserMsg": "此购买属于其他用户。",
   "expiredWebPurchaseTokenMsg": "网页购买令牌已过期。",
-  "testStoreSimulatedPurchaseErrorMsg": "测试商店模拟购买错误。"
+  "testStoreSimulatedPurchaseErrorMsg": "测试商店模拟购买错误。",
+  "getOfficialApp": "Get the official app",
+  "communityEdition": "Community edition",
+  "officialAppLimitBody": "社区版最多 50 条登录和 3 个文件夹、卡片、钱包与密钥。官方 OpenKey 应用中保险库、导出和加密备份免费。Nearby、共享和附件属于 OpenKey Pro。",
+  "officialAppProBody": "此功能在官方 OpenKey 应用中提供。Nearby、共享和附件属于 OpenKey Pro。",
+  "failureOfficialAppOnly": "This feature is available in the official OpenKey app.",
+  "trash": "回收站",
+  "trashSubtitle": "恢复或永久删除项目。",
+  "trashEmpty": "回收站为空",
+  "trashEmptyMessage": "已删除的密码、卡片、钱包和密钥会显示在这里。",
+  "restore": "恢复",
+  "deleteForever": "永久删除",
+  "deleteForeverConfirm": "该项目将被永久删除，并且不再计入使用限额。",
+  "emptyTrash": "清空回收站",
+  "emptyTrashConfirm": "要永久删除回收站中的全部内容吗？此操作无法撤销。",
+  "trashRestored": "已从回收站恢复",
+  "trashDeletedForever": "已永久删除",
+  "trashEmptied": "回收站已清空",
+  "trashEntries": "密码",
+  "trashCollections": "文件夹",
+  "trashCards": "卡片",
+  "trashCrypto": "加密钱包",
+  "trashSecrets": "密钥",
+  "trashCountsTowardLimit": "回收站中的项目在永久删除之前仍计入使用限额。",
+  "unlockNearbyTitle": "Nearby 同步",
+  "unlockNearbySubtitle": "无需服务器，通过 Wi-Fi 合并保险库或发送登录项。",
+  "unlockSharingTitle": "共享与组织",
+  "unlockSharingSubtitle": "在自托管服务器上与家人或团队共享选定项目。",
+  "familyMonthly": "家庭包月",
+  "familyYearly": "家庭包年",
+  "familyMonthlySubtitle": "一份订阅覆盖家庭。自动续订，可随时取消",
+  "familyYearlySubtitle": "家庭最优价格。自动续订，可随时取消",
+  "familyMonthlySubscribeLabel": "订阅家庭版 {price} / 月",
+  "@familyMonthlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYearlySubscribeLabel": "订阅家庭版 {price} / 年",
+  "@familyYearlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "trashTabPasswords": "密码",
+  "mcpTitle": "MCP",
+  "mcpSubtitle": "让 AI 客户端把密钥存入 OpenKey，且无法读取保险库中的值",
+  "mcpSheetSubtitle": "连接 Cursor、Claude Code、Codex 或其他 MCP 客户端。OpenKey 会请求你的批准，并且绝不会把已存储的密钥值返回给代理。",
+  "mcpEnable": "集成 MCP 客户端",
+  "mcpEnableSubtitle": "在保险库解锁期间，允许本地 MCP 服务器管理环境。",
+  "mcpNeverReturnsSecrets": "MCP 工具可以列出密钥名称并保存新值，但不能把已存储的密钥值读回给 AI。",
+  "mcpInstall": "安装",
+  "mcpConfigure": "MCP 客户端配置",
+  "mcpUnavailable": "请启用 MCP 并解锁保险库，以便客户端连接。",
+  "mcpApproveConnectTitle": "允许 MCP 访问？",
+  "mcpApproveEnvironmentTitle": "允许此环境？",
+  "mcpApproveEnvFileTitle": "写入本地 .env 文件？",
+  "mcpApproveConnectBody": "有 AI 客户端想使用 OpenKey MCP。批准后，它可在保险库锁定前管理环境。",
+  "mcpApproveEnvironmentBody": "允许 MCP 客户端在保险库锁定前管理环境“{name}”吗？",
+  "@mcpApproveEnvironmentBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpApproveEnvFileBody": "将“{name}”中的密钥写入 {path}？文件会留在此设备上。请轮换此前以明文保存的密钥。",
+  "@mcpApproveEnvFileBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpClient": "客户端",
+  "mcpSecretNames": "密钥名称",
+  "mcpApprove": "允许",
+  "mcpDeny": "拒绝"
 }

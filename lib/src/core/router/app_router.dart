@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/core/router/go_router_refresh_stream.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/core/router/go_router_refresh_stream.dart';
+import 'package:openkey/src/src.dart';
 
 part 'app_routes.dart';
 
@@ -42,10 +42,7 @@ class AppRouter {
               path: 'signin',
               builder: (context, state) => const SetupSignInPage(),
             ),
-            GoRoute(
-              path: 'restore',
-              builder: (context, state) => const SetupRestorePage(),
-            ),
+            ...OpenKeyProduct.current.extraSetupRoutes(),
           ],
         ),
         GoRoute(
@@ -89,7 +86,10 @@ class AppRouter {
                   path: 'entry/:uuid',
                   builder: (context, state) {
                     final uuid = state.pathParameters['uuid']!;
-                    return PasswordDetailsPage(uuid: uuid);
+                    return PasswordDetailsPage(
+                      uuid: uuid,
+                      fromTrash: state.uri.queryParameters['trash'] == '1',
+                    );
                   },
                   routes: [
                     GoRoute(
@@ -140,6 +140,10 @@ class AppRouter {
                   builder: (context, state) => const DataSharingPage(),
                 ),
                 GoRoute(
+                  path: 'trash',
+                  builder: (context, state) => const TrashPage(),
+                ),
+                GoRoute(
                   path: 'faq',
                   builder: (context, state) => const FaqPage(),
                 ),
@@ -147,6 +151,7 @@ class AppRouter {
                   path: 'about-app',
                   builder: (context, state) => const AboutAppPage(),
                 ),
+                ...OpenKeyProduct.current.extraSettingsRoutes(),
               ],
             ),
             GoRoute(
@@ -163,8 +168,10 @@ class AppRouter {
                 ),
                 GoRoute(
                   path: ':uuid',
-                  builder: (context, state) =>
-                      WalletDetailsPage(uuid: state.pathParameters['uuid']!),
+                  builder: (context, state) => WalletDetailsPage(
+                    uuid: state.pathParameters['uuid']!,
+                    fromTrash: state.uri.queryParameters['trash'] == '1',
+                  ),
                   routes: [
                     GoRoute(
                       path: 'edit',
@@ -187,6 +194,7 @@ class AppRouter {
                   path: ':uuid',
                   builder: (context, state) => CryptoWalletDetailsPage(
                     uuid: state.pathParameters['uuid']!,
+                    fromTrash: state.uri.queryParameters['trash'] == '1',
                   ),
                   routes: [
                     GoRoute(
@@ -209,8 +217,10 @@ class AppRouter {
                 ),
                 GoRoute(
                   path: ':uuid',
-                  builder: (context, state) =>
-                      SecretDetailsPage(uuid: state.pathParameters['uuid']!),
+                  builder: (context, state) => SecretDetailsPage(
+                    uuid: state.pathParameters['uuid']!,
+                    fromTrash: state.uri.queryParameters['trash'] == '1',
+                  ),
                   routes: [
                     GoRoute(
                       path: 'edit',
@@ -268,7 +278,8 @@ class AppRouter {
     if (auth.isUnlocked && onAuth) {
       // After unlock from autofill auth, stay out of vault if a save is pending;
       // AutofillLifecycle will navigate to save.
-      return AppRoutes.vault.path;
+      return OpenKeyProduct.current.redirectInsteadOfVault() ??
+          AppRoutes.vault.path;
     }
     if (auth.isUnlocked && onAutofillSave) {
       return null;

@@ -2,13 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 class CryptoWalletDetailsPage extends StatefulWidget {
-  const CryptoWalletDetailsPage({super.key, required this.uuid});
+  const CryptoWalletDetailsPage({
+    super.key,
+    required this.uuid,
+    this.fromTrash = false,
+  });
 
   final String uuid;
+  final bool fromTrash;
 
   @override
   State<CryptoWalletDetailsPage> createState() =>
@@ -21,6 +26,7 @@ class _CryptoWalletDetailsPageState extends State<CryptoWalletDetailsPage> {
   bool _notFound = false;
   bool _showPrivateKey = false;
   bool _showSeed = false;
+  bool _restoring = false;
 
   @override
   void initState() {
@@ -34,6 +40,26 @@ class _CryptoWalletDetailsPageState extends State<CryptoWalletDetailsPage> {
         _loading = true;
         _notFound = false;
       });
+    }
+    if (widget.fromTrash) {
+      try {
+        final item = await sl<TrashService>().getItem(widget.uuid);
+        if (!mounted) return;
+        setState(() {
+          _wallet = item?.cryptoWallet;
+          _loading = false;
+          _notFound = item?.cryptoWallet == null;
+          _showPrivateKey = false;
+          _showSeed = false;
+        });
+      } catch (_) {
+        if (!mounted) return;
+        setState(() {
+          _loading = false;
+          _notFound = true;
+        });
+      }
+      return;
     }
     final result = await sl<CryptoRepository>().getWallet(widget.uuid);
     if (!mounted) return;
@@ -50,6 +76,46 @@ class _CryptoWalletDetailsPageState extends State<CryptoWalletDetailsPage> {
         _showSeed = false;
       }),
     );
+  }
+
+  Future<void> _restore() async {
+    final wallet = _wallet;
+    if (wallet == null || _restoring) return;
+    setState(() => _restoring = true);
+    try {
+      await restoreTrashItem(
+        context,
+        TrashItem(
+          kind: TrashItemKind.cryptoWallet,
+          uuid: wallet.uuid,
+          title: wallet.displayName,
+          deletedAt: DateTime.now(),
+          cryptoWallet: wallet,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
+  }
+
+  Future<void> _deleteForever() async {
+    final wallet = _wallet;
+    if (wallet == null || _restoring) return;
+    setState(() => _restoring = true);
+    try {
+      await purgeTrashItem(
+        context,
+        TrashItem(
+          kind: TrashItemKind.cryptoWallet,
+          uuid: wallet.uuid,
+          title: wallet.displayName,
+          deletedAt: DateTime.now(),
+          cryptoWallet: wallet,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
   }
 
   Future<void> _copy(String label, String value) async {
@@ -174,31 +240,37 @@ class _CryptoWalletDetailsPageState extends State<CryptoWalletDetailsPage> {
         icon: const Icon(Icons.arrow_back_rounded),
         onPressed: () => context.pop(),
       ),
-      appBarActions: [
-        MEIconButton(
-          tooltip: s.moveToFolder,
-          variant: MEButtonVariant.tonal,
-          size: MEButtonSize.small,
-          onPressed: _moveToFolder,
-          icon: const Icon(Icons.drive_file_move_outlined),
-        ),
-        SizedBox(width: 4),
-        MEIconButton(
-          tooltip: s.edit,
-          variant: MEButtonVariant.tonal,
-          size: MEButtonSize.small,
-          onPressed: _edit,
-          icon: const Icon(Icons.edit_outlined),
-        ),
-        SizedBox(width: 4),
-        MEIconButton(
-          tooltip: s.delete,
-          variant: MEButtonVariant.text,
-          size: MEButtonSize.small,
-          onPressed: _confirmDelete,
-          icon: Icon(Icons.delete_outline_rounded, color: scheme.error),
-        ),
-      ],
+      appBarActions: widget.fromTrash
+          ? trashRestoreAppBarActions(
+              context: context,
+              onRestore: _restoring ? null : _restore,
+              onDelete: _restoring ? null : _deleteForever,
+            )
+          : [
+              MEIconButton(
+                tooltip: s.moveToFolder,
+                variant: MEButtonVariant.tonal,
+                size: MEButtonSize.small,
+                onPressed: _moveToFolder,
+                icon: const Icon(Icons.drive_file_move_outlined),
+              ),
+              SizedBox(width: 4),
+              MEIconButton(
+                tooltip: s.edit,
+                variant: MEButtonVariant.tonal,
+                size: MEButtonSize.small,
+                onPressed: _edit,
+                icon: const Icon(Icons.edit_outlined),
+              ),
+              SizedBox(width: 4),
+              MEIconButton(
+                tooltip: s.delete,
+                variant: MEButtonVariant.text,
+                size: MEButtonSize.small,
+                onPressed: _confirmDelete,
+                icon: Icon(Icons.delete_outline_rounded, color: scheme.error),
+              ),
+            ],
       slivers: [
         SliverToBoxAdapter(
           child: Padding(

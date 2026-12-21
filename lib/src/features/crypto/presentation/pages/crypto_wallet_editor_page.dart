@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 import 'package:uuid/uuid.dart';
 
 class CryptoWalletEditorPage extends StatefulWidget {
@@ -75,6 +75,12 @@ class _CryptoWalletEditorPageState extends State<CryptoWalletEditorPage> {
 
   Future<void> _save() async {
     if (_saving) return;
+    if (widget.isNew) {
+      if (!await allowVaultQuota(context, OpenKeyQuota.cryptoWallets)) {
+        return;
+      }
+      if (!mounted) return;
+    }
     final folder = _folder.trim();
     final wallet = CryptoWallet(
       uuid: widget.isNew ? const Uuid().v4() : widget.uuid!,
@@ -134,10 +140,12 @@ class _CryptoWalletEditorPageState extends State<CryptoWalletEditorPage> {
                   subtitle: Text(CryptoNetwork.values[i].symbol),
                   icon: SettingsIcon(
                     Icons.token_outlined,
-                    backgroundColor:
-                        Theme.of(context).colorScheme.tertiaryContainer,
-                    foregroundColor:
-                        Theme.of(context).colorScheme.onTertiaryContainer,
+                    backgroundColor: Theme.of(
+                      context,
+                    ).colorScheme.tertiaryContainer,
+                    foregroundColor: Theme.of(
+                      context,
+                    ).colorScheme.onTertiaryContainer,
                   ),
                   trailing: _network == CryptoNetwork.values[i]
                       ? Icon(
@@ -149,8 +157,7 @@ class _CryptoWalletEditorPageState extends State<CryptoWalletEditorPage> {
                     i,
                     CryptoNetwork.values.length,
                   ),
-                  onTap: () =>
-                      Navigator.pop(context, CryptoNetwork.values[i]),
+                  onTap: () => Navigator.pop(context, CryptoNetwork.values[i]),
                 ),
             ],
           ),
@@ -166,9 +173,7 @@ class _CryptoWalletEditorPageState extends State<CryptoWalletEditorPage> {
     final scheme = Theme.of(context).colorScheme;
 
     if (_loading) {
-      return const Scaffold(
-        body: Center(child: MELoadingIndicator()),
-      );
+      return const Scaffold(body: Center(child: MELoadingIndicator()));
     }
 
     return MESliverScaffold(
@@ -220,10 +225,7 @@ class _CryptoWalletEditorPageState extends State<CryptoWalletEditorPage> {
                 maxLines: 2,
               ),
               const SizedBox(height: 12),
-              MEPasswordField(
-                controller: _privateKey,
-                label: s.privateKey,
-              ),
+              MEPasswordField(controller: _privateKey, label: s.privateKey),
               const SizedBox(height: 12),
               METextField(
                 controller: _seedPhrase,
@@ -231,11 +233,7 @@ class _CryptoWalletEditorPageState extends State<CryptoWalletEditorPage> {
                 maxLines: 3,
               ),
               const SizedBox(height: 12),
-              METextField(
-                controller: _notes,
-                label: s.notes,
-                maxLines: 3,
-              ),
+              METextField(controller: _notes, label: s.notes, maxLines: 3),
               const SizedBox(height: 24),
               MEButton(
                 size: MEButtonSize.large,

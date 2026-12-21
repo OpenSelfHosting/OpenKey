@@ -1,5 +1,5 @@
 import 'package:get_it/get_it.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
@@ -76,21 +76,13 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton(() => MoveEntriesUsecase(sl()));
   sl.registerLazySingleton(() => DeleteEntryUsecase(sl()));
 
-  sl.registerLazySingleton(() => AttachmentService(sl(), sl(), sl(), sl()));
   sl.registerLazySingleton(
     () => SyncService(sl(), sl(), sl(), sl(), sl(), sl(), sl()),
   );
+  sl.registerLazySingleton(() => SyncLiveService(sl(), sl(), sl(), sl(), sl()));
   sl.registerLazySingleton(() => ImportService(sl(), sl(), sl()));
-  sl.registerLazySingleton(() => ExportService(sl(), sl()));
-  sl.registerLazySingleton(
-    () => BackupRestoreService(
-      databaseManager: sl(),
-      session: sl(),
-      metadata: sl(),
-      crypto: sl(),
-      preferences: sl(),
-    ),
-  );
+  sl.registerLazySingleton(() => VaultQuotaUsage(sl()));
+  sl.registerLazySingleton(() => TrashService(sl(), sl(), sl()));
   sl.registerLazySingleton(
     () => NativeMessagingHost(
       session: sl(),
@@ -99,10 +91,17 @@ Future<void> configureDependencies() async {
       crypto: sl(),
       secrets: sl(),
       collections: sl(),
+      dbManager: sl(),
+      metadata: sl(),
     ),
   );
   sl.registerLazySingleton(
-    () => AutofillBridge(session: sl(), entries: sl(), metadata: sl()),
+    () => AutofillBridge(
+      session: sl(),
+      entries: sl(),
+      metadata: sl(),
+      biometricUnlock: sl(),
+    ),
   );
 
   sl.registerLazySingleton(

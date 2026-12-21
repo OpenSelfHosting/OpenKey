@@ -255,7 +255,7 @@
   "delete": "حذف",
   "cancel": "منسوخ",
   "deleteEntry": "اندراج حذف کریں؟",
-  "deleteEntryConfirm": "یہ پاس ورڈ کو آپ کے والٹ سے مستقل طور پر ہٹا دے گا۔",
+  "deleteEntryConfirm": "یہ پاس ورڈ ٹریش میں چلا جائے گا۔ ٹریش کی اشیاء استعمال کی حد میں شمار ہوتی رہیں گی۔",
   "entryNotFound": "اندراج نہیں ملا",
   "entryNotFoundMessage": "شاید یہ پاس ورڈ حذف ہو چکا ہے۔",
   "goBack": "واپس جائیں",
@@ -281,7 +281,7 @@
   "copyCvc": "CVC کاپی",
   "tapCardToFlip": "پلٹنے کے لیے کارڈ پر تھپتھپائیں",
   "deleteCard": "کارڈ حذف کریں؟",
-  "deleteCardConfirm": "یہ کارڈ کو آپ کے والٹ سے مستقل طور پر ہٹا دے گا۔",
+  "deleteCardConfirm": "یہ کارڈ ٹریش میں چلا جائے گا۔ ٹریش کی اشیاء استعمال کی حد میں شمار ہوتی رہیں گی۔",
   "cardNotFound": "کارڈ نہیں ملا",
   "cardNotFoundMessage": "شاید یہ کارڈ حذف ہو چکا ہے۔",
   "bank": "بینک",
@@ -315,7 +315,7 @@
   "cryptoDetails": "والٹ کی تفصیلات",
   "copyAddress": "ایڈریس کاپی",
   "deleteCryptoWallet": "کرپٹو والٹ حذف کریں؟",
-  "deleteCryptoWalletConfirm": "یہ والٹ اور اس کے اسرار کو آپ کے والٹ سے مستقل طور پر ہٹا دے گا۔",
+  "deleteCryptoWalletConfirm": "یہ والیٹ ٹریش میں چلا جائے گا۔ ٹریش کی اشیاء استعمال کی حد میں شمار ہوتی رہیں گی۔",
   "cryptoWalletNotFound": "کرپٹو والٹ نہیں ملا",
   "cryptoWalletNotFoundMessage": "شاید یہ والٹ حذف ہو چکا ہے۔",
   "folders": "فولڈرز",
@@ -622,7 +622,7 @@
   "secretDetails": "راز کی تفصیلات",
   "copySecret": "راز کاپی کریں",
   "deleteSecret": "راز حذف کریں؟",
-  "deleteSecretConfirm": "یہ آپ کے والٹ سے راز مستقل طور پر ہٹا دیتا ہے۔",
+  "deleteSecretConfirm": "یہ راز ٹریش میں چلا جائے گا۔ ٹریش کی اشیاء استعمال کی حد میں شمار ہوتی رہیں گی۔",
   "secretNotFound": "راز نہیں ملا",
   "secretNotFoundMessage": "یہ راز حذف ہو چکا ہو سکتا ہے۔",
   "reverseOrderSecretsSubtitle": "راز الٹے ترتیب میں دکھائیں۔",
@@ -643,7 +643,7 @@
   "secretMoved": "راز منتقل ہو گیا",
   "emptyDevice": "اس آلے پر کوئی راز نہیں",
   "openKeyPro": "OpenKey Pro",
-  "proSubtitle": "پریمیم خصوصیات کھولیں اور OpenKey کی ترقی کی حمایت کریں۔",
+  "proSubtitle": "Nearby، شیئرنگ اور اٹیچمنٹ کھولیں۔ والٹ، ایکسپورٹ اور بیک اپ مفت رہتے ہیں۔",
   "premiumFeatureTitle": "پریمیم خصوصیت",
   "premiumFeatureSubtitle": "یہ پریمیم خصوصیت کھولنے کے لیے سبسکرائب کریں۔",
   "premiumFeatureContent": "یہ پریمیم خصوصیت ہے۔ رسائی کے لیے سبسکرائب کریں۔",
@@ -867,5 +867,89 @@
   "invalidWebPurchaseTokenMsg": "ویب خریداری ٹوکن غلط ہے۔",
   "purchaseBelongsToOtherUserMsg": "یہ خریداری دوسرے صارف کی ہے۔",
   "expiredWebPurchaseTokenMsg": "ویب خریداری ٹوکن کی میعاد ختم۔",
-  "testStoreSimulatedPurchaseErrorMsg": "ٹیسٹ اسٹور کی نقل خریداری کی خرابی۔"
+  "testStoreSimulatedPurchaseErrorMsg": "ٹیسٹ اسٹور کی نقل خریداری کی خرابی۔",
+  "getOfficialApp": "Get the official app",
+  "communityEdition": "Community edition",
+  "officialAppLimitBody": "کمیونٹی ایڈیشن میں زیادہ سے زیادہ 50 لاگ اِن اور 3 فولڈرز، کارڈز، والیٹس اور راز ہیں۔ سرکاری OpenKey ایپ میں والٹ، ایکسپورٹ اور مرموز بیک اپ مفت ہیں۔ Nearby، شیئرنگ اور اٹیچمنٹ OpenKey Pro ہیں۔",
+  "officialAppProBody": "یہ خصوصیت سرکاری OpenKey ایپ میں ہے۔ Nearby، شیئرنگ اور اٹیچمنٹ OpenKey Pro ہیں۔",
+  "failureOfficialAppOnly": "This feature is available in the official OpenKey app.",
+  "trash": "ٹریش",
+  "trashSubtitle": "آئٹمز بحال کریں یا مستقل حذف کریں۔",
+  "trashEmpty": "ٹریش خالی ہے",
+  "trashEmptyMessage": "حذف شدہ پاس ورڈز، کارڈز، والیٹس اور راز یہاں نظر آتے ہیں۔",
+  "restore": "بحال کریں",
+  "deleteForever": "مستقل حذف کریں",
+  "deleteForeverConfirm": "آئٹم مستقل طور پر حذف ہو جائے گا اور استعمال کی حد میں شمار نہیں ہوگا۔",
+  "emptyTrash": "ٹریش خالی کریں",
+  "emptyTrashConfirm": "ٹریش کی تمام چیزیں مستقل حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔",
+  "trashRestored": "ٹریش سے بحال ہو گیا",
+  "trashDeletedForever": "مستقل حذف ہو گیا",
+  "trashEmptied": "ٹریش خالی کر دی گئی",
+  "trashEntries": "پاس ورڈ",
+  "trashCollections": "فولڈر",
+  "trashCards": "کارڈ",
+  "trashCrypto": "کرپٹو والیٹ",
+  "trashSecrets": "راز",
+  "trashCountsTowardLimit": "ٹریش کی اشیاء مستقل حذف ہونے تک استعمال کی حد میں شمار ہوتی ہیں۔",
+  "unlockNearbyTitle": "Nearby سنک",
+  "unlockNearbySubtitle": "بغیر سرور Wi-Fi پر والٹس ملائیں یا لاگ اِن بھیجیں۔",
+  "unlockSharingTitle": "شیئرنگ اور تنظیمیں",
+  "unlockSharingSubtitle": "اپنے سیلف ہوسٹڈ سرور پر خاندان یا ٹیم کے ساتھ منتخب آئٹمز شیئر کریں۔",
+  "familyMonthly": "خاندانی ماہانہ",
+  "familyYearly": "خاندانی سالانہ",
+  "familyMonthlySubtitle": "پورے گھر کے لیے ایک سبسکرپشن۔ خودکار تجدید، کبھی بھی منسوخ",
+  "familyYearlySubtitle": "خاندان کے لیے بہتر قیمت۔ خودکار تجدید، کبھی بھی منسوخ",
+  "familyMonthlySubscribeLabel": "خاندان کے لیے {price} / ماہ سبسکرائب کریں",
+  "@familyMonthlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYearlySubscribeLabel": "خاندان کے لیے {price} / سال سبسکرائب کریں",
+  "@familyYearlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "trashTabPasswords": "پاس ورڈز",
+  "mcpTitle": "MCP",
+  "mcpSubtitle": "AI کلائنٹس کو والٹ کی قدریں پڑھے بغیر OpenKey میں راز محفوظ کرنے دیں",
+  "mcpSheetSubtitle": "Cursor، Claude Code، Codex یا کوئی اور MCP کلائنٹ جوڑیں۔ OpenKey آپ کی منظوری مانگتا ہے اور محفوظ راز کی قدریں ایجنٹ کو کبھی واپس نہیں دیتا۔",
+  "mcpEnable": "MCP کلائنٹس سے مربوط کریں",
+  "mcpEnableSubtitle": "والٹ ان لاک رہتے ہوئے مقامی MCP سرور کو ماحول منظم کرنے دیں۔",
+  "mcpNeverReturnsSecrets": "MCP ٹولز رازوں کے نام دکھا سکتے اور نئی قدریں محفوظ کر سکتے ہیں۔ وہ محفوظ قدریں AI کو واپس نہیں دے سکتے۔",
+  "mcpInstall": "انسٹال",
+  "mcpConfigure": "MCP کلائنٹ کنفگ",
+  "mcpUnavailable": "کلائنٹس جوڑنے کے لیے MCP آن کریں اور والٹ ان لاک کریں۔",
+  "mcpApproveConnectTitle": "MCP رسائی دیں؟",
+  "mcpApproveEnvironmentTitle": "اس ماحول کی اجازت دیں؟",
+  "mcpApproveEnvFileTitle": "مقامی .env فائل لکھیں؟",
+  "mcpApproveConnectBody": "ایک AI کلائنٹ OpenKey MCP استعمال کرنا چاہتا ہے۔ منظوری کے بعد وہ والٹ لاک ہونے تک ماحول منظم کر سکتا ہے۔",
+  "mcpApproveEnvironmentBody": "MCP کلائنٹ کو والٹ لاک ہونے تک ماحول “{name}” منظم کرنے دیں؟",
+  "@mcpApproveEnvironmentBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpApproveEnvFileBody": "“{name}” کے راز {path} میں لکھیں؟ فائل اسی آلے پر رہتی ہے۔ پہلے سادہ متن میں رکھے گئے کسی بھی راز کو تبدیل کریں۔",
+  "@mcpApproveEnvFileBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpClient": "کلائنٹ",
+  "mcpSecretNames": "رازوں کے نام",
+  "mcpApprove": "اجازت دیں",
+  "mcpDeny": "انکار"
 }

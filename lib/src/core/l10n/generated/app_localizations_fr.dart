@@ -950,7 +950,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteEntryConfirm =>
-      'Cela supprime définitivement le mot de passe de votre coffre.';
+      'Le mot de passe sera déplacé vers la corbeille. Les éléments de la corbeille comptent toujours dans les limites d\'utilisation.';
 
   @override
   String get entryNotFound => 'Entrée introuvable';
@@ -1056,7 +1056,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteCardConfirm =>
-      'Cela supprime définitivement la carte de votre portefeuille.';
+      'La carte sera déplacée vers la corbeille. Les éléments de la corbeille comptent toujours dans les limites d\'utilisation.';
 
   @override
   String get cardNotFound => 'Carte introuvable';
@@ -1161,7 +1161,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteCryptoWalletConfirm =>
-      'Cela supprime définitivement le portefeuille et ses secrets de votre coffre.';
+      'Le portefeuille sera déplacé vers la corbeille. Les éléments de la corbeille comptent toujours dans les limites d\'utilisation.';
 
   @override
   String get cryptoWalletNotFound => 'Portefeuille crypto introuvable';
@@ -1289,7 +1289,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteSecretConfirm =>
-      'Cela supprime définitivement le secret de votre coffre.';
+      'Le secret sera déplacé vers la corbeille. Les éléments de la corbeille comptent toujours dans les limites d\'utilisation.';
 
   @override
   String get secretNotFound => 'Secret introuvable';
@@ -1917,7 +1917,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get proSubtitle =>
-      'Débloquez les fonctions premium et soutenez le développement d’OpenKey.';
+      'Débloquez Nearby, le partage et les pièces jointes. Le coffre, l’export et la sauvegarde restent gratuits.';
 
   @override
   String get premiumFeatureTitle => 'Fonctionnalité premium';
@@ -2589,4 +2589,189 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get restoreCompletedBody =>
       'Votre coffre a été restauré depuis la sauvegarde chiffrée.';
+
+  @override
+  String get getOfficialApp => 'Get the official app';
+
+  @override
+  String get communityEdition => 'Community edition';
+
+  @override
+  String get officialAppLimitBody =>
+      'L’édition communautaire comprend jusqu’à 50 identifiants et 3 dossiers, cartes, portefeuilles et secrets. L’app officielle OpenKey garde le coffre, l’export et les sauvegardes chiffrées gratuits. Nearby, le partage et les pièces jointes sont OpenKey Pro.';
+
+  @override
+  String get officialAppProBody =>
+      'Cette fonction est dans l’app officielle OpenKey. Nearby, le partage et les pièces jointes sont OpenKey Pro.';
+
+  @override
+  String get failureOfficialAppOnly =>
+      'This feature is available in the official OpenKey app.';
+
+  @override
+  String get trash => 'Corbeille';
+
+  @override
+  String get trashSubtitle =>
+      'Restaurer ou supprimer définitivement des éléments.';
+
+  @override
+  String get trashEmpty => 'La corbeille est vide';
+
+  @override
+  String get trashEmptyMessage =>
+      'Les mots de passe, cartes, portefeuilles et secrets supprimés apparaissent ici.';
+
+  @override
+  String get restore => 'Restaurer';
+
+  @override
+  String get deleteForever => 'Supprimer définitivement';
+
+  @override
+  String get deleteForeverConfirm =>
+      'L\'élément sera définitivement supprimé et ne comptera plus dans les limites d\'utilisation.';
+
+  @override
+  String get emptyTrash => 'Vider la corbeille';
+
+  @override
+  String get emptyTrashConfirm =>
+      'Supprimer définitivement tout le contenu de la corbeille ? Cette action est irréversible.';
+
+  @override
+  String get trashRestored => 'Restauré depuis la corbeille';
+
+  @override
+  String get trashDeletedForever => 'Supprimé définitivement';
+
+  @override
+  String get trashEmptied => 'Corbeille vidée';
+
+  @override
+  String get trashEntries => 'Mot de passe';
+
+  @override
+  String get trashCollections => 'Dossier';
+
+  @override
+  String get trashCards => 'Carte';
+
+  @override
+  String get trashCrypto => 'Portefeuille crypto';
+
+  @override
+  String get trashSecrets => 'Secret';
+
+  @override
+  String get trashCountsTowardLimit =>
+      'Les éléments de la corbeille comptent dans les limites d\'utilisation jusqu\'à leur suppression définitive.';
+
+  @override
+  String get unlockNearbyTitle => 'Sync Nearby';
+
+  @override
+  String get unlockNearbySubtitle =>
+      'Fusionnez des coffres ou envoyez un identifiant en Wi-Fi sans serveur.';
+
+  @override
+  String get unlockSharingTitle => 'Partage et organisations';
+
+  @override
+  String get unlockSharingSubtitle =>
+      'Partagez des éléments choisis avec la famille ou une équipe sur votre serveur auto-hébergé.';
+
+  @override
+  String get familyMonthly => 'Famille mensuel';
+
+  @override
+  String get familyYearly => 'Famille annuel';
+
+  @override
+  String get familyMonthlySubtitle =>
+      'Un abonnement pour le foyer. Renouvellement auto, annulable';
+
+  @override
+  String get familyYearlySubtitle =>
+      'Meilleure offre foyer. Renouvellement auto, annulable';
+
+  @override
+  String familyMonthlySubscribeLabel(String price) {
+    return 'S’abonner Famille pour $price / mois';
+  }
+
+  @override
+  String familyYearlySubscribeLabel(String price) {
+    return 'S’abonner Famille pour $price / an';
+  }
+
+  @override
+  String get trashTabPasswords => 'Mots de passe';
+
+  @override
+  String get mcpTitle => 'MCP';
+
+  @override
+  String get mcpSubtitle =>
+      'Permettre aux clients IA d’enregistrer des secrets dans OpenKey sans lire les valeurs du coffre';
+
+  @override
+  String get mcpSheetSubtitle =>
+      'Connectez Cursor, Claude Code, Codex ou un autre client MCP. OpenKey demande votre accord et ne renvoie jamais les valeurs secrètes à l’agent.';
+
+  @override
+  String get mcpEnable => 'Intégrer les clients MCP';
+
+  @override
+  String get mcpEnableSubtitle =>
+      'Autoriser un serveur MCP local à gérer les environnements tant que le coffre est déverrouillé.';
+
+  @override
+  String get mcpNeverReturnsSecrets =>
+      'Les outils MCP peuvent lister les noms des secrets et enregistrer de nouvelles valeurs. Ils ne peuvent pas renvoyer les valeurs stockées à l’IA.';
+
+  @override
+  String get mcpInstall => 'Installer';
+
+  @override
+  String get mcpConfigure => 'Config client MCP';
+
+  @override
+  String get mcpUnavailable =>
+      'Activez MCP et déverrouillez le coffre pour permettre la connexion.';
+
+  @override
+  String get mcpApproveConnectTitle => 'Autoriser l’accès MCP ?';
+
+  @override
+  String get mcpApproveEnvironmentTitle => 'Autoriser cet environnement ?';
+
+  @override
+  String get mcpApproveEnvFileTitle => 'Écrire un fichier .env local ?';
+
+  @override
+  String get mcpApproveConnectBody =>
+      'Un client IA veut utiliser OpenKey MCP. L’autorisation lui permet de gérer les environnements jusqu’au verrouillage du coffre.';
+
+  @override
+  String mcpApproveEnvironmentBody(String name) {
+    return 'Autoriser le client MCP à gérer l’environnement « $name » jusqu’au verrouillage du coffre ?';
+  }
+
+  @override
+  String mcpApproveEnvFileBody(String name, String path) {
+    return 'Écrire les secrets de « $name » vers $path ? Le fichier reste sur cet appareil. Faites tourner tout secret auparavant stocké en clair.';
+  }
+
+  @override
+  String get mcpClient => 'Client';
+
+  @override
+  String get mcpSecretNames => 'Noms des secrets';
+
+  @override
+  String get mcpApprove => 'Autoriser';
+
+  @override
+  String get mcpDeny => 'Refuser';
 }

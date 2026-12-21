@@ -944,7 +944,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteEntryConfirm =>
-      'Isto remove permanentemente a palavra-passe do seu cofre.';
+      'A palavra-passe será movida para o lixo. Os itens no lixo continuam a contar para os limites de utilização.';
 
   @override
   String get entryNotFound => 'Entrada não encontrada';
@@ -1049,7 +1049,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteCardConfirm =>
-      'Isto remove permanentemente o cartão da sua carteira.';
+      'O cartão será movido para o lixo. Os itens no lixo continuam a contar para os limites de utilização.';
 
   @override
   String get cardNotFound => 'Cartão não encontrado';
@@ -1154,7 +1154,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteCryptoWalletConfirm =>
-      'Isto remove permanentemente a carteira e os seus segredos do cofre.';
+      'A carteira será movida para o lixo. Os itens no lixo continuam a contar para os limites de utilização.';
 
   @override
   String get cryptoWalletNotFound => 'Carteira cripto não encontrada';
@@ -1282,7 +1282,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteSecretConfirm =>
-      'Isto remove permanentemente o segredo do seu cofre.';
+      'O segredo será movido para o lixo. Os itens no lixo continuam a contar para os limites de utilização.';
 
   @override
   String get secretNotFound => 'Segredo não encontrado';
@@ -1901,7 +1901,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get proSubtitle =>
-      'Desbloqueie funcionalidades premium e apoie o desenvolvimento do OpenKey.';
+      'Desbloqueie Nearby, partilha e anexos. O cofre, a exportação e a cópia continuam grátis.';
 
   @override
   String get premiumFeatureTitle => 'Funcionalidade premium';
@@ -2562,4 +2562,188 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get restoreCompletedBody =>
       'O seu cofre foi restaurado a partir da cópia cifrada.';
+
+  @override
+  String get getOfficialApp => 'Get the official app';
+
+  @override
+  String get communityEdition => 'Community edition';
+
+  @override
+  String get officialAppLimitBody =>
+      'A edição comunitária inclui até 50 sessões e 3 pastas, cartões, carteiras e segredos. A app oficial OpenKey mantém o cofre, a exportação e as cópias encriptadas grátis. Nearby, partilha e anexos são OpenKey Pro.';
+
+  @override
+  String get officialAppProBody =>
+      'Esta função está na app oficial OpenKey. Nearby, partilha e anexos são OpenKey Pro.';
+
+  @override
+  String get failureOfficialAppOnly =>
+      'This feature is available in the official OpenKey app.';
+
+  @override
+  String get trash => 'Lixo';
+
+  @override
+  String get trashSubtitle => 'Restaurar ou eliminar itens permanentemente.';
+
+  @override
+  String get trashEmpty => 'O lixo está vazio';
+
+  @override
+  String get trashEmptyMessage =>
+      'Palavras-passe, cartões, carteiras e segredos eliminados aparecem aqui.';
+
+  @override
+  String get restore => 'Restaurar';
+
+  @override
+  String get deleteForever => 'Eliminar permanentemente';
+
+  @override
+  String get deleteForeverConfirm =>
+      'O item será eliminado permanentemente e deixará de contar para os limites de utilização.';
+
+  @override
+  String get emptyTrash => 'Esvaziar lixo';
+
+  @override
+  String get emptyTrashConfirm =>
+      'Eliminar permanentemente tudo o que está no lixo? Esta ação não pode ser anulada.';
+
+  @override
+  String get trashRestored => 'Restaurado do lixo';
+
+  @override
+  String get trashDeletedForever => 'Eliminado permanentemente';
+
+  @override
+  String get trashEmptied => 'Lixo esvaziado';
+
+  @override
+  String get trashEntries => 'Palavra-passe';
+
+  @override
+  String get trashCollections => 'Pasta';
+
+  @override
+  String get trashCards => 'Cartão';
+
+  @override
+  String get trashCrypto => 'Carteira cripto';
+
+  @override
+  String get trashSecrets => 'Segredo';
+
+  @override
+  String get trashCountsTowardLimit =>
+      'Os itens no lixo continuam a contar para os limites de utilização até serem eliminados permanentemente.';
+
+  @override
+  String get unlockNearbyTitle => 'Sync Nearby';
+
+  @override
+  String get unlockNearbySubtitle =>
+      'Una cofres ou envie um acesso por Wi-Fi sem servidor.';
+
+  @override
+  String get unlockSharingTitle => 'Partilha e organizações';
+
+  @override
+  String get unlockSharingSubtitle =>
+      'Partilhe itens escolhidos com a família ou uma equipa no seu servidor auto-hospedado.';
+
+  @override
+  String get familyMonthly => 'Família mensal';
+
+  @override
+  String get familyYearly => 'Família anual';
+
+  @override
+  String get familyMonthlySubtitle =>
+      'Uma subscrição para a casa. Renovação auto, cancele quando quiser';
+
+  @override
+  String get familyYearlySubtitle =>
+      'Melhor valor familiar. Renovação auto, cancele quando quiser';
+
+  @override
+  String familyMonthlySubscribeLabel(String price) {
+    return 'Subscrever Família por $price / mês';
+  }
+
+  @override
+  String familyYearlySubscribeLabel(String price) {
+    return 'Subscrever Família por $price / ano';
+  }
+
+  @override
+  String get trashTabPasswords => 'Palavras-passe';
+
+  @override
+  String get mcpTitle => 'MCP';
+
+  @override
+  String get mcpSubtitle =>
+      'Permitir que clientes de IA guardem segredos no OpenKey sem ler os valores do cofre';
+
+  @override
+  String get mcpSheetSubtitle =>
+      'Ligue o Cursor, Claude Code, Codex ou outro cliente MCP. O OpenKey pede aprovação e nunca devolve os valores secretos ao agente.';
+
+  @override
+  String get mcpEnable => 'Integrar clientes MCP';
+
+  @override
+  String get mcpEnableSubtitle =>
+      'Permitir que um servidor MCP local gira ambientes enquanto o cofre estiver desbloqueado.';
+
+  @override
+  String get mcpNeverReturnsSecrets =>
+      'As ferramentas MCP podem listar nomes de segredos e guardar valores novos. Não podem devolver os valores armazenados à IA.';
+
+  @override
+  String get mcpInstall => 'Instalar';
+
+  @override
+  String get mcpConfigure => 'Configuração do cliente MCP';
+
+  @override
+  String get mcpUnavailable =>
+      'Ative o MCP e desbloqueie o cofre para os clientes se ligarem.';
+
+  @override
+  String get mcpApproveConnectTitle => 'Permitir acesso MCP?';
+
+  @override
+  String get mcpApproveEnvironmentTitle => 'Permitir este ambiente?';
+
+  @override
+  String get mcpApproveEnvFileTitle => 'Escrever um ficheiro .env local?';
+
+  @override
+  String get mcpApproveConnectBody =>
+      'Um cliente de IA quer usar o OpenKey MCP. A aprovação permite gerir ambientes até o cofre bloquear.';
+
+  @override
+  String mcpApproveEnvironmentBody(String name) {
+    return 'Permitir que o cliente MCP gira o ambiente “$name” até o cofre bloquear?';
+  }
+
+  @override
+  String mcpApproveEnvFileBody(String name, String path) {
+    return 'Escrever os segredos de “$name” em $path? O ficheiro fica neste dispositivo. Rode qualquer segredo que estava em texto simples.';
+  }
+
+  @override
+  String get mcpClient => 'Cliente';
+
+  @override
+  String get mcpSecretNames => 'Nomes dos segredos';
+
+  @override
+  String get mcpApprove => 'Permitir';
+
+  @override
+  String get mcpDeny => 'Recusar';
 }

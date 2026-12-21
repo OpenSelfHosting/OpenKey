@@ -687,6 +687,21 @@ class $CollectionTableTable extends CollectionTable
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _isPurgedMeta = const VerificationMeta(
+    'isPurged',
+  );
+  @override
+  late final GeneratedColumn<bool> isPurged = GeneratedColumn<bool>(
+    'is_purged',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_purged" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -723,6 +738,7 @@ class $CollectionTableTable extends CollectionTable
     revision,
     isSynced,
     isDeleted,
+    isPurged,
     createdAt,
     updatedAt,
   ];
@@ -802,6 +818,12 @@ class $CollectionTableTable extends CollectionTable
         isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
       );
     }
+    if (data.containsKey('is_purged')) {
+      context.handle(
+        _isPurgedMeta,
+        isPurged.isAcceptableOrUnknown(data['is_purged']!, _isPurgedMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -863,6 +885,10 @@ class $CollectionTableTable extends CollectionTable
         DriftSqlType.bool,
         data['${effectivePrefix}is_deleted'],
       )!,
+      isPurged: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_purged'],
+      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -894,6 +920,9 @@ class CollectionTableData extends DataClass
   final int revision;
   final bool isSynced;
   final bool isDeleted;
+
+  /// Permanently removed from Trash. Tombstone stays for sync.
+  final bool isPurged;
   final DateTime createdAt;
   final DateTime updatedAt;
   const CollectionTableData({
@@ -907,6 +936,7 @@ class CollectionTableData extends DataClass
     required this.revision,
     required this.isSynced,
     required this.isDeleted,
+    required this.isPurged,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -927,6 +957,7 @@ class CollectionTableData extends DataClass
     map['revision'] = Variable<int>(revision);
     map['is_synced'] = Variable<bool>(isSynced);
     map['is_deleted'] = Variable<bool>(isDeleted);
+    map['is_purged'] = Variable<bool>(isPurged);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -948,6 +979,7 @@ class CollectionTableData extends DataClass
       revision: Value(revision),
       isSynced: Value(isSynced),
       isDeleted: Value(isDeleted),
+      isPurged: Value(isPurged),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -969,6 +1001,7 @@ class CollectionTableData extends DataClass
       revision: serializer.fromJson<int>(json['revision']),
       isSynced: serializer.fromJson<bool>(json['isSynced']),
       isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      isPurged: serializer.fromJson<bool>(json['isPurged']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -987,6 +1020,7 @@ class CollectionTableData extends DataClass
       'revision': serializer.toJson<int>(revision),
       'isSynced': serializer.toJson<bool>(isSynced),
       'isDeleted': serializer.toJson<bool>(isDeleted),
+      'isPurged': serializer.toJson<bool>(isPurged),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -1003,6 +1037,7 @@ class CollectionTableData extends DataClass
     int? revision,
     bool? isSynced,
     bool? isDeleted,
+    bool? isPurged,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) => CollectionTableData(
@@ -1016,6 +1051,7 @@ class CollectionTableData extends DataClass
     revision: revision ?? this.revision,
     isSynced: isSynced ?? this.isSynced,
     isDeleted: isDeleted ?? this.isDeleted,
+    isPurged: isPurged ?? this.isPurged,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -1035,6 +1071,7 @@ class CollectionTableData extends DataClass
       revision: data.revision.present ? data.revision.value : this.revision,
       isSynced: data.isSynced.present ? data.isSynced.value : this.isSynced,
       isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      isPurged: data.isPurged.present ? data.isPurged.value : this.isPurged,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -1053,6 +1090,7 @@ class CollectionTableData extends DataClass
           ..write('revision: $revision, ')
           ..write('isSynced: $isSynced, ')
           ..write('isDeleted: $isDeleted, ')
+          ..write('isPurged: $isPurged, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -1071,6 +1109,7 @@ class CollectionTableData extends DataClass
     revision,
     isSynced,
     isDeleted,
+    isPurged,
     createdAt,
     updatedAt,
   );
@@ -1088,6 +1127,7 @@ class CollectionTableData extends DataClass
           other.revision == this.revision &&
           other.isSynced == this.isSynced &&
           other.isDeleted == this.isDeleted &&
+          other.isPurged == this.isPurged &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -1103,6 +1143,7 @@ class CollectionTableCompanion extends UpdateCompanion<CollectionTableData> {
   final Value<int> revision;
   final Value<bool> isSynced;
   final Value<bool> isDeleted;
+  final Value<bool> isPurged;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   const CollectionTableCompanion({
@@ -1116,6 +1157,7 @@ class CollectionTableCompanion extends UpdateCompanion<CollectionTableData> {
     this.revision = const Value.absent(),
     this.isSynced = const Value.absent(),
     this.isDeleted = const Value.absent(),
+    this.isPurged = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
   });
@@ -1130,6 +1172,7 @@ class CollectionTableCompanion extends UpdateCompanion<CollectionTableData> {
     this.revision = const Value.absent(),
     this.isSynced = const Value.absent(),
     this.isDeleted = const Value.absent(),
+    this.isPurged = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
   }) : uuid = Value(uuid),
@@ -1145,6 +1188,7 @@ class CollectionTableCompanion extends UpdateCompanion<CollectionTableData> {
     Expression<int>? revision,
     Expression<bool>? isSynced,
     Expression<bool>? isDeleted,
+    Expression<bool>? isPurged,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
   }) {
@@ -1159,6 +1203,7 @@ class CollectionTableCompanion extends UpdateCompanion<CollectionTableData> {
       if (revision != null) 'revision': revision,
       if (isSynced != null) 'is_synced': isSynced,
       if (isDeleted != null) 'is_deleted': isDeleted,
+      if (isPurged != null) 'is_purged': isPurged,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
     });
@@ -1175,6 +1220,7 @@ class CollectionTableCompanion extends UpdateCompanion<CollectionTableData> {
     Value<int>? revision,
     Value<bool>? isSynced,
     Value<bool>? isDeleted,
+    Value<bool>? isPurged,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
   }) {
@@ -1189,6 +1235,7 @@ class CollectionTableCompanion extends UpdateCompanion<CollectionTableData> {
       revision: revision ?? this.revision,
       isSynced: isSynced ?? this.isSynced,
       isDeleted: isDeleted ?? this.isDeleted,
+      isPurged: isPurged ?? this.isPurged,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -1227,6 +1274,9 @@ class CollectionTableCompanion extends UpdateCompanion<CollectionTableData> {
     if (isDeleted.present) {
       map['is_deleted'] = Variable<bool>(isDeleted.value);
     }
+    if (isPurged.present) {
+      map['is_purged'] = Variable<bool>(isPurged.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -1249,6 +1299,7 @@ class CollectionTableCompanion extends UpdateCompanion<CollectionTableData> {
           ..write('revision: $revision, ')
           ..write('isSynced: $isSynced, ')
           ..write('isDeleted: $isDeleted, ')
+          ..write('isPurged: $isPurged, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -1349,6 +1400,21 @@ class $EntryTableTable extends EntryTable
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _isPurgedMeta = const VerificationMeta(
+    'isPurged',
+  );
+  @override
+  late final GeneratedColumn<bool> isPurged = GeneratedColumn<bool>(
+    'is_purged',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_purged" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -1382,6 +1448,7 @@ class $EntryTableTable extends EntryTable
     revision,
     isSynced,
     isDeleted,
+    isPurged,
     createdAt,
     updatedAt,
   ];
@@ -1446,6 +1513,12 @@ class $EntryTableTable extends EntryTable
         isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
       );
     }
+    if (data.containsKey('is_purged')) {
+      context.handle(
+        _isPurgedMeta,
+        isPurged.isAcceptableOrUnknown(data['is_purged']!, _isPurgedMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -1495,6 +1568,10 @@ class $EntryTableTable extends EntryTable
         DriftSqlType.bool,
         data['${effectivePrefix}is_deleted'],
       )!,
+      isPurged: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_purged'],
+      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -1522,6 +1599,9 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
   final int revision;
   final bool isSynced;
   final bool isDeleted;
+
+  /// Permanently removed from Trash. Tombstone stays for sync.
+  final bool isPurged;
   final DateTime createdAt;
   final DateTime updatedAt;
   const EntryTableData({
@@ -1532,6 +1612,7 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
     required this.revision,
     required this.isSynced,
     required this.isDeleted,
+    required this.isPurged,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -1547,6 +1628,7 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
     map['revision'] = Variable<int>(revision);
     map['is_synced'] = Variable<bool>(isSynced);
     map['is_deleted'] = Variable<bool>(isDeleted);
+    map['is_purged'] = Variable<bool>(isPurged);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -1563,6 +1645,7 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
       revision: Value(revision),
       isSynced: Value(isSynced),
       isDeleted: Value(isDeleted),
+      isPurged: Value(isPurged),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -1581,6 +1664,7 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
       revision: serializer.fromJson<int>(json['revision']),
       isSynced: serializer.fromJson<bool>(json['isSynced']),
       isDeleted: serializer.fromJson<bool>(json['isDeleted']),
+      isPurged: serializer.fromJson<bool>(json['isPurged']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -1596,6 +1680,7 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
       'revision': serializer.toJson<int>(revision),
       'isSynced': serializer.toJson<bool>(isSynced),
       'isDeleted': serializer.toJson<bool>(isDeleted),
+      'isPurged': serializer.toJson<bool>(isPurged),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -1609,6 +1694,7 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
     int? revision,
     bool? isSynced,
     bool? isDeleted,
+    bool? isPurged,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) => EntryTableData(
@@ -1621,6 +1707,7 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
     revision: revision ?? this.revision,
     isSynced: isSynced ?? this.isSynced,
     isDeleted: isDeleted ?? this.isDeleted,
+    isPurged: isPurged ?? this.isPurged,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -1637,6 +1724,7 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
       revision: data.revision.present ? data.revision.value : this.revision,
       isSynced: data.isSynced.present ? data.isSynced.value : this.isSynced,
       isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
+      isPurged: data.isPurged.present ? data.isPurged.value : this.isPurged,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -1652,6 +1740,7 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
           ..write('revision: $revision, ')
           ..write('isSynced: $isSynced, ')
           ..write('isDeleted: $isDeleted, ')
+          ..write('isPurged: $isPurged, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -1667,6 +1756,7 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
     revision,
     isSynced,
     isDeleted,
+    isPurged,
     createdAt,
     updatedAt,
   );
@@ -1681,6 +1771,7 @@ class EntryTableData extends DataClass implements Insertable<EntryTableData> {
           other.revision == this.revision &&
           other.isSynced == this.isSynced &&
           other.isDeleted == this.isDeleted &&
+          other.isPurged == this.isPurged &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -1693,6 +1784,7 @@ class EntryTableCompanion extends UpdateCompanion<EntryTableData> {
   final Value<int> revision;
   final Value<bool> isSynced;
   final Value<bool> isDeleted;
+  final Value<bool> isPurged;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   const EntryTableCompanion({
@@ -1703,6 +1795,7 @@ class EntryTableCompanion extends UpdateCompanion<EntryTableData> {
     this.revision = const Value.absent(),
     this.isSynced = const Value.absent(),
     this.isDeleted = const Value.absent(),
+    this.isPurged = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
   });
@@ -1714,6 +1807,7 @@ class EntryTableCompanion extends UpdateCompanion<EntryTableData> {
     this.revision = const Value.absent(),
     this.isSynced = const Value.absent(),
     this.isDeleted = const Value.absent(),
+    this.isPurged = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
   }) : uuid = Value(uuid),
@@ -1726,6 +1820,7 @@ class EntryTableCompanion extends UpdateCompanion<EntryTableData> {
     Expression<int>? revision,
     Expression<bool>? isSynced,
     Expression<bool>? isDeleted,
+    Expression<bool>? isPurged,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
   }) {
@@ -1737,6 +1832,7 @@ class EntryTableCompanion extends UpdateCompanion<EntryTableData> {
       if (revision != null) 'revision': revision,
       if (isSynced != null) 'is_synced': isSynced,
       if (isDeleted != null) 'is_deleted': isDeleted,
+      if (isPurged != null) 'is_purged': isPurged,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
     });
@@ -1750,6 +1846,7 @@ class EntryTableCompanion extends UpdateCompanion<EntryTableData> {
     Value<int>? revision,
     Value<bool>? isSynced,
     Value<bool>? isDeleted,
+    Value<bool>? isPurged,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
   }) {
@@ -1761,6 +1858,7 @@ class EntryTableCompanion extends UpdateCompanion<EntryTableData> {
       revision: revision ?? this.revision,
       isSynced: isSynced ?? this.isSynced,
       isDeleted: isDeleted ?? this.isDeleted,
+      isPurged: isPurged ?? this.isPurged,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -1790,6 +1888,9 @@ class EntryTableCompanion extends UpdateCompanion<EntryTableData> {
     if (isDeleted.present) {
       map['is_deleted'] = Variable<bool>(isDeleted.value);
     }
+    if (isPurged.present) {
+      map['is_purged'] = Variable<bool>(isPurged.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -1809,6 +1910,7 @@ class EntryTableCompanion extends UpdateCompanion<EntryTableData> {
           ..write('revision: $revision, ')
           ..write('isSynced: $isSynced, ')
           ..write('isDeleted: $isDeleted, ')
+          ..write('isPurged: $isPurged, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -2547,6 +2649,7 @@ typedef $$CollectionTableTableCreateCompanionBuilder =
       Value<int> revision,
       Value<bool> isSynced,
       Value<bool> isDeleted,
+      Value<bool> isPurged,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
     });
@@ -2562,6 +2665,7 @@ typedef $$CollectionTableTableUpdateCompanionBuilder =
       Value<int> revision,
       Value<bool> isSynced,
       Value<bool> isDeleted,
+      Value<bool> isPurged,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
     });
@@ -2622,6 +2726,11 @@ class $$CollectionTableTableFilterComposer
 
   ColumnFilters<bool> get isDeleted => $composableBuilder(
     column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isPurged => $composableBuilder(
+    column: $table.isPurged,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2695,6 +2804,11 @@ class $$CollectionTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get isPurged => $composableBuilder(
+    column: $table.isPurged,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -2748,6 +2862,9 @@ class $$CollectionTableTableAnnotationComposer
 
   GeneratedColumn<bool> get isDeleted =>
       $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<bool> get isPurged =>
+      $composableBuilder(column: $table.isPurged, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -2803,6 +2920,7 @@ class $$CollectionTableTableTableManager
                 Value<int> revision = const Value.absent(),
                 Value<bool> isSynced = const Value.absent(),
                 Value<bool> isDeleted = const Value.absent(),
+                Value<bool> isPurged = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
               }) => CollectionTableCompanion(
@@ -2816,6 +2934,7 @@ class $$CollectionTableTableTableManager
                 revision: revision,
                 isSynced: isSynced,
                 isDeleted: isDeleted,
+                isPurged: isPurged,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
               ),
@@ -2831,6 +2950,7 @@ class $$CollectionTableTableTableManager
                 Value<int> revision = const Value.absent(),
                 Value<bool> isSynced = const Value.absent(),
                 Value<bool> isDeleted = const Value.absent(),
+                Value<bool> isPurged = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
               }) => CollectionTableCompanion.insert(
@@ -2844,6 +2964,7 @@ class $$CollectionTableTableTableManager
                 revision: revision,
                 isSynced: isSynced,
                 isDeleted: isDeleted,
+                isPurged: isPurged,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
               ),
@@ -2885,6 +3006,7 @@ typedef $$EntryTableTableCreateCompanionBuilder =
       Value<int> revision,
       Value<bool> isSynced,
       Value<bool> isDeleted,
+      Value<bool> isPurged,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
     });
@@ -2897,6 +3019,7 @@ typedef $$EntryTableTableUpdateCompanionBuilder =
       Value<int> revision,
       Value<bool> isSynced,
       Value<bool> isDeleted,
+      Value<bool> isPurged,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
     });
@@ -2942,6 +3065,11 @@ class $$EntryTableTableFilterComposer
 
   ColumnFilters<bool> get isDeleted => $composableBuilder(
     column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isPurged => $composableBuilder(
+    column: $table.isPurged,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3000,6 +3128,11 @@ class $$EntryTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get isPurged => $composableBuilder(
+    column: $table.isPurged,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -3044,6 +3177,9 @@ class $$EntryTableTableAnnotationComposer
 
   GeneratedColumn<bool> get isDeleted =>
       $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+
+  GeneratedColumn<bool> get isPurged =>
+      $composableBuilder(column: $table.isPurged, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -3090,6 +3226,7 @@ class $$EntryTableTableTableManager
                 Value<int> revision = const Value.absent(),
                 Value<bool> isSynced = const Value.absent(),
                 Value<bool> isDeleted = const Value.absent(),
+                Value<bool> isPurged = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
               }) => EntryTableCompanion(
@@ -3100,6 +3237,7 @@ class $$EntryTableTableTableManager
                 revision: revision,
                 isSynced: isSynced,
                 isDeleted: isDeleted,
+                isPurged: isPurged,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
               ),
@@ -3112,6 +3250,7 @@ class $$EntryTableTableTableManager
                 Value<int> revision = const Value.absent(),
                 Value<bool> isSynced = const Value.absent(),
                 Value<bool> isDeleted = const Value.absent(),
+                Value<bool> isPurged = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
               }) => EntryTableCompanion.insert(
@@ -3122,6 +3261,7 @@ class $$EntryTableTableTableManager
                 revision: revision,
                 isSynced: isSynced,
                 isDeleted: isDeleted,
+                isPurged: isPurged,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
               ),

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 /// Developer secrets — device folders + multi-select like the vault home.
 class SecretsPage extends StatelessWidget {
@@ -64,6 +64,10 @@ class _SecretsPageBodyState extends State<_SecretsPageBody> {
   }
 
   Future<void> _addSecret() async {
+    if (!await allowVaultQuota(context, OpenKeyQuota.secrets)) {
+      return;
+    }
+    if (!mounted) return;
     context.push(AppRoutes.secretNew.path);
   }
 

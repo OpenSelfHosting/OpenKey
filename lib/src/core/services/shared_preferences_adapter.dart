@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 class SharedPreferencesAdapter implements SharedPreferencesLike {
   SharedPreferencesAdapter(this._prefs);

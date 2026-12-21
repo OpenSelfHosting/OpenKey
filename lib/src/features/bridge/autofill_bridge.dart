@@ -1,7 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 import 'package:uuid/uuid.dart';
 
 /// Bridges the unlocked vault to native Autofill (Android) /
@@ -12,15 +13,22 @@ class AutofillBridge {
     required VaultSession session,
     required EntryRepository entries,
     required VaultMetadataStore metadata,
-  })  : _session = session,
-        _entries = entries,
-        _metadata = metadata;
+    required BiometricUnlockService biometricUnlock,
+  }) : this._(session, entries, metadata, biometricUnlock);
+
+  AutofillBridge._(
+    this._session,
+    this._entries,
+    this._metadata,
+    this._biometricUnlock,
+  );
 
   static const _channel = MethodChannel('openkey/autofill');
 
   final VaultSession _session;
   final EntryRepository _entries;
   final VaultMetadataStore _metadata;
+  final BiometricUnlockService _biometricUnlock;
 
   VoidCallback? _onAutofillIntent;
   bool _listening = false;
@@ -43,8 +51,7 @@ class AutofillBridge {
   bool get isBrowserAutofill => isWindows || isLinux;
 
   /// Platforms with a native system / browser password autofill integration.
-  bool get isSupported =>
-      isAndroid || isIOS || isMacOS || isWindows || isLinux;
+  bool get isSupported => isAndroid || isIOS || isMacOS || isWindows || isLinux;
 
   /// Called when the native side receives an autofill unlock/save intent.
   void setIntentHandler(VoidCallback? handler) {
@@ -68,6 +75,8 @@ class AutofillBridge {
         return _handleUpdatePasskeySignCount(call.arguments);
       case 'savePasskeyFromAutofill':
         return _handleSavePasskeyFromAutofill(call.arguments);
+      case 'unlockVaultForAutofill':
+        return unlockVaultForAutofill();
       default:
         return null;
     }
@@ -84,37 +93,37 @@ class AutofillBridge {
   Future<void> syncCredentials() async {
     if (!isSupported) return;
     if (!_session.isUnlocked) {
-      await clearCredentials();
+      await lockCredentials();
       return;
     }
     // Include every vault login (root + all collections), not only the root folder.
     final result = await _entries.getEntries(collectionUuid: '__all__');
-    await result.fold(
-      (_) async {},
-      (entries) async {
-        final payload = await Future.wait(
-          entries.where((e) => e.isAutofillFillable).map((e) async {
-            final iconPng = await AutofillEntryIcon.pngBase64(e.icon);
-            return {
-              'uuid': e.uuid,
-              'title': e.title,
-              'username': e.username,
-              'password': e.password,
-              'urls': e.urls,
-              if (e.passkey != null) 'passkey': e.passkey!.toJson(),
-              if (iconPng != null) 'iconPng': iconPng,
-            };
-          }),
-        );
-        try {
-          await _channel.invokeMethod<void>('syncCredentials', payload);
-          await setRequireBiometric(_metadata.autofillRequireBiometric);
-          await syncPresentation();
-        } catch (e, st) {
-          okDebugLog('AutofillBridge.syncCredentials failed: $e\n$st');
-        }
-      },
-    );
+    await result.fold((_) async {}, (entries) async {
+      final payload = await Future.wait(
+        entries.where((e) => e.isAutofillFillable).map((e) async {
+          final iconPng = await AutofillEntryIcon.pngBase64(e.icon);
+          return {
+            'uuid': e.uuid,
+            'title': e.title,
+            'username': e.username,
+            'password': e.password,
+            'urls': e.urls,
+            if (e.notes.trim().isNotEmpty) 'notes': e.notes,
+            if (e.tags.isNotEmpty) 'tags': e.tags,
+            if (e.passkey != null) 'passkey': e.passkey!.toJson(),
+            ...?(iconPng == null ? null : {'iconPng': iconPng}),
+          };
+        }),
+      );
+      try {
+        await setVaultBiometricUnlockEnabled(await _biometricUnlock.isEnabled);
+        await setRequireBiometric(_metadata.autofillRequireBiometric);
+        await _channel.invokeMethod<void>('syncCredentials', payload);
+        await syncPresentation();
+      } catch (e, st) {
+        okDebugLog('AutofillBridge.syncCredentials failed: $e\n$st');
+      }
+    });
   }
 
   Future<void> clearCredentials() async {
@@ -123,6 +132,34 @@ class AutofillBridge {
       await _channel.invokeMethod<void>('clearCredentials');
     } catch (e, st) {
       okDebugLog('AutofillBridge.clearCredentials failed: $e\n$st');
+    }
+  }
+
+  Future<void> lockCredentials() async {
+    if (!isAndroid) {
+      await clearCredentials();
+      return;
+    }
+    try {
+      await _channel.invokeMethod<void>('lockCredentials');
+    } on MissingPluginException {
+      await clearCredentials();
+    } catch (e, st) {
+      okDebugLog('AutofillBridge.lockCredentials failed: $e\n$st');
+    }
+  }
+
+  Future<void> setVaultBiometricUnlockEnabled(bool enabled) async {
+    if (!isAndroid) return;
+    try {
+      await _channel.invokeMethod<void>(
+        'setVaultBiometricUnlockEnabled',
+        enabled,
+      );
+    } catch (e, st) {
+      okDebugLog(
+        'AutofillBridge.setVaultBiometricUnlockEnabled failed: $e\n$st',
+      );
     }
   }
 
@@ -200,15 +237,45 @@ class AutofillBridge {
         uri: map['uri']?.toString() ?? '',
         packageName: map['package']?.toString() ?? '',
         title: map['title']?.toString(),
-        iconBase64: (iconBase64 == null ||
-                iconBase64.isEmpty ||
-                iconBase64 == 'null')
+        iconBase64:
+            (iconBase64 == null || iconBase64.isEmpty || iconBase64 == 'null')
             ? null
             : iconBase64,
       );
     } catch (e, st) {
       okDebugLog('AutofillBridge.takePendingSave failed: $e\n$st');
       return null;
+    }
+  }
+
+  /// Unlocks the vault for Android Autofill after the native biometric prompt.
+  ///
+  /// Returns `true` when credentials were synced and suggestions can be shown.
+  Future<bool> unlockVaultForAutofill() async {
+    if (!isAndroid) return false;
+    try {
+      if (_session.isUnlocked) {
+        await syncCredentials();
+        return true;
+      }
+      if (!sl.isRegistered<AuthBloc>()) return false;
+      final bloc = sl<AuthBloc>();
+      if (bloc.state.isUnlocked) {
+        await syncCredentials();
+        return true;
+      }
+      final next = bloc.stream.firstWhere(
+        (state) =>
+            state.isUnlocked ||
+            state.status == AuthStatus.failure ||
+            state.status == AuthStatus.locked,
+      );
+      bloc.add(const AuthAutofillUnlockRequested());
+      final state = await next.timeout(const Duration(seconds: 25));
+      return state.isUnlocked;
+    } catch (e, st) {
+      okDebugLog('AutofillBridge.unlockVaultForAutofill failed: $e\n$st');
+      return false;
     }
   }
 
@@ -233,7 +300,9 @@ class AutofillBridge {
       if (saves != null) {
         for (final raw in saves) {
           if (raw is Map) {
-            await _handleSavePasskeyFromAutofill(Map<dynamic, dynamic>.from(raw));
+            await _handleSavePasskeyFromAutofill(
+              Map<dynamic, dynamic>.from(raw),
+            );
           }
         }
       }
@@ -248,7 +317,9 @@ class AutofillBridge {
       if (bumps != null) {
         for (final raw in bumps) {
           if (raw is Map) {
-            await _handleUpdatePasskeySignCount(Map<dynamic, dynamic>.from(raw));
+            await _handleUpdatePasskeySignCount(
+              Map<dynamic, dynamic>.from(raw),
+            );
           }
         }
       }
@@ -327,9 +398,7 @@ class AutofillBridge {
     final urlsRaw = map['urls'];
     final urls = urlsRaw is List
         ? urlsRaw.map((e) => e.toString()).where((u) => u.isNotEmpty).toList()
-        : <String>[
-            if (passkey.rpId.isNotEmpty) 'https://${passkey.rpId}',
-          ];
+        : <String>[if (passkey.rpId.isNotEmpty) 'https://${passkey.rpId}'];
     final entry = VaultEntry(
       uuid: uuid.isEmpty ? const Uuid().v4() : uuid,
       title: title.isEmpty ? passkey.rpId : title,
@@ -382,8 +451,7 @@ class AutofillSaveRequest {
     'com.kiwibrowser.browser',
   };
 
-  bool get isBrowserPackage =>
-      browserPackages.contains(packageName.trim());
+  bool get isBrowserPackage => browserPackages.contains(packageName.trim());
 
   /// Native installed app (not a browser). May still include a webDomain URI.
   bool get isNativeAppSave {

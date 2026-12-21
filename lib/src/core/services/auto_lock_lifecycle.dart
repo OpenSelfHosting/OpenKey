@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 /// Locks the vault after the configured time away from the app
 /// ([VaultMetadataStore.lockMinutes]).
@@ -46,6 +46,9 @@ class _AutoLockLifecycleState extends State<AutoLockLifecycle>
         _onLeftApp();
       case AppLifecycleState.resumed:
         _onReturnedToApp();
+        if (sl<VaultSession>().isUnlocked) {
+          sl<SyncLiveService>().onAppResumed();
+        }
       case AppLifecycleState.detached:
         _timer?.cancel();
         _leftAppAt = null;

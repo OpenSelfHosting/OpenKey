@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/core/crypto/identity_generator.dart';
+import 'package:openkey/src/core/crypto/identity_generator.dart';
 
 void main() {
   late IdentityGenerator generator;

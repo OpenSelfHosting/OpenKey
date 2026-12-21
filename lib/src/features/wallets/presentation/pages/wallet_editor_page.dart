@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 import 'package:uuid/uuid.dart';
 
 class WalletEditorPage extends StatefulWidget {
@@ -83,6 +83,12 @@ class _WalletEditorPageState extends State<WalletEditorPage> {
 
   Future<void> _save() async {
     if (_saving) return;
+    if (widget.isNew) {
+      if (!await allowVaultQuota(context, OpenKeyQuota.wallets)) {
+        return;
+      }
+      if (!mounted) return;
+    }
     final bank = _bank.trim();
     final card = WalletCard(
       uuid: widget.isNew ? const Uuid().v4() : widget.uuid!,

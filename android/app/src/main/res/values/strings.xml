@@ -9,4 +9,6 @@
     <string name="autofill_biometric_title">Confirm with OpenKey</string>
     <string name="autofill_biometric_subtitle">Verify it\'s you to autofill this login</string>
     <string name="autofill_biometric_cancel">Cancel</string>
+    <string name="autofill_unlock_biometric_title">Unlock OpenKey</string>
+    <string name="autofill_unlock_biometric_subtitle">Confirm it\'s you to show saved logins</string>
 </resources>

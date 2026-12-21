@@ -871,7 +871,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteEntry => '删除条目？';
 
   @override
-  String get deleteEntryConfirm => '这将从保险库中永久删除该密码。';
+  String get deleteEntryConfirm => '该密码将移至回收站。回收站中的项目仍计入使用限额。';
 
   @override
   String get entryNotFound => '未找到条目';
@@ -973,7 +973,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteCard => '删除卡片？';
 
   @override
-  String get deleteCardConfirm => '这将从钱包中永久删除该卡片。';
+  String get deleteCardConfirm => '该卡片将移至回收站。回收站中的项目仍计入使用限额。';
 
   @override
   String get cardNotFound => '未找到卡片';
@@ -1075,7 +1075,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteCryptoWallet => '删除加密钱包？';
 
   @override
-  String get deleteCryptoWalletConfirm => '这将从保险库中永久删除该钱包及其密钥。';
+  String get deleteCryptoWalletConfirm => '该钱包将移至回收站。回收站中的项目仍计入使用限额。';
 
   @override
   String get cryptoWalletNotFound => '未找到加密钱包';
@@ -1198,7 +1198,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteSecret => '删除密钥？';
 
   @override
-  String get deleteSecretConfirm => '这将从保险库中永久删除该密钥。';
+  String get deleteSecretConfirm => '该密钥将移至回收站。回收站中的项目仍计入使用限额。';
 
   @override
   String get secretNotFound => '未找到密钥';
@@ -1794,7 +1794,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get openKeyPro => 'OpenKey Pro';
 
   @override
-  String get proSubtitle => '解锁高级功能并支持 OpenKey 开发。';
+  String get proSubtitle => '解锁 Nearby、共享和附件。保险库、导出和备份保持免费。';
 
   @override
   String get premiumFeatureTitle => '高级功能';
@@ -2408,4 +2408,176 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get restoreCompletedBody => '已从加密备份恢复你的保险库。';
+
+  @override
+  String get getOfficialApp => 'Get the official app';
+
+  @override
+  String get communityEdition => 'Community edition';
+
+  @override
+  String get officialAppLimitBody =>
+      '社区版最多 50 条登录和 3 个文件夹、卡片、钱包与密钥。官方 OpenKey 应用中保险库、导出和加密备份免费。Nearby、共享和附件属于 OpenKey Pro。';
+
+  @override
+  String get officialAppProBody =>
+      '此功能在官方 OpenKey 应用中提供。Nearby、共享和附件属于 OpenKey Pro。';
+
+  @override
+  String get failureOfficialAppOnly =>
+      'This feature is available in the official OpenKey app.';
+
+  @override
+  String get trash => '回收站';
+
+  @override
+  String get trashSubtitle => '恢复或永久删除项目。';
+
+  @override
+  String get trashEmpty => '回收站为空';
+
+  @override
+  String get trashEmptyMessage => '已删除的密码、卡片、钱包和密钥会显示在这里。';
+
+  @override
+  String get restore => '恢复';
+
+  @override
+  String get deleteForever => '永久删除';
+
+  @override
+  String get deleteForeverConfirm => '该项目将被永久删除，并且不再计入使用限额。';
+
+  @override
+  String get emptyTrash => '清空回收站';
+
+  @override
+  String get emptyTrashConfirm => '要永久删除回收站中的全部内容吗？此操作无法撤销。';
+
+  @override
+  String get trashRestored => '已从回收站恢复';
+
+  @override
+  String get trashDeletedForever => '已永久删除';
+
+  @override
+  String get trashEmptied => '回收站已清空';
+
+  @override
+  String get trashEntries => '密码';
+
+  @override
+  String get trashCollections => '文件夹';
+
+  @override
+  String get trashCards => '卡片';
+
+  @override
+  String get trashCrypto => '加密钱包';
+
+  @override
+  String get trashSecrets => '密钥';
+
+  @override
+  String get trashCountsTowardLimit => '回收站中的项目在永久删除之前仍计入使用限额。';
+
+  @override
+  String get unlockNearbyTitle => 'Nearby 同步';
+
+  @override
+  String get unlockNearbySubtitle => '无需服务器，通过 Wi-Fi 合并保险库或发送登录项。';
+
+  @override
+  String get unlockSharingTitle => '共享与组织';
+
+  @override
+  String get unlockSharingSubtitle => '在自托管服务器上与家人或团队共享选定项目。';
+
+  @override
+  String get familyMonthly => '家庭包月';
+
+  @override
+  String get familyYearly => '家庭包年';
+
+  @override
+  String get familyMonthlySubtitle => '一份订阅覆盖家庭。自动续订，可随时取消';
+
+  @override
+  String get familyYearlySubtitle => '家庭最优价格。自动续订，可随时取消';
+
+  @override
+  String familyMonthlySubscribeLabel(String price) {
+    return '订阅家庭版 $price / 月';
+  }
+
+  @override
+  String familyYearlySubscribeLabel(String price) {
+    return '订阅家庭版 $price / 年';
+  }
+
+  @override
+  String get trashTabPasswords => '密码';
+
+  @override
+  String get mcpTitle => 'MCP';
+
+  @override
+  String get mcpSubtitle => '让 AI 客户端把密钥存入 OpenKey，且无法读取保险库中的值';
+
+  @override
+  String get mcpSheetSubtitle =>
+      '连接 Cursor、Claude Code、Codex 或其他 MCP 客户端。OpenKey 会请求你的批准，并且绝不会把已存储的密钥值返回给代理。';
+
+  @override
+  String get mcpEnable => '集成 MCP 客户端';
+
+  @override
+  String get mcpEnableSubtitle => '在保险库解锁期间，允许本地 MCP 服务器管理环境。';
+
+  @override
+  String get mcpNeverReturnsSecrets => 'MCP 工具可以列出密钥名称并保存新值，但不能把已存储的密钥值读回给 AI。';
+
+  @override
+  String get mcpInstall => '安装';
+
+  @override
+  String get mcpConfigure => 'MCP 客户端配置';
+
+  @override
+  String get mcpUnavailable => '请启用 MCP 并解锁保险库，以便客户端连接。';
+
+  @override
+  String get mcpApproveConnectTitle => '允许 MCP 访问？';
+
+  @override
+  String get mcpApproveEnvironmentTitle => '允许此环境？';
+
+  @override
+  String get mcpApproveEnvFileTitle => '写入本地 .env 文件？';
+
+  @override
+  String get mcpApproveConnectBody =>
+      '有 AI 客户端想使用 OpenKey MCP。批准后，它可在保险库锁定前管理环境。';
+
+  @override
+  String mcpApproveEnvironmentBody(String name) {
+    return '允许 MCP 客户端在保险库锁定前管理环境“$name”吗？';
+  }
+
+  @override
+  String mcpApproveEnvFileBody(String name, String path) {
+    return '将“$name”中的密钥写入 $path？文件会留在此设备上。请轮换此前以明文保存的密钥。';
+  }
+
+  @override
+  String get mcpClient => '客户端';
+
+  @override
+  String get mcpSecretNames => '密钥名称';
+
+  @override
+  String get mcpApprove => '允许';
+
+  @override
+  String get mcpDeny => '拒绝';
 }

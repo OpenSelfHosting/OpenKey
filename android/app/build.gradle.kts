@@ -15,7 +15,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.openselfhosting.openkey"
-    // API 36 is the latest SDK supported by AGP 9.0.1.
+    // API 36 matches this Flutter SDK.
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 

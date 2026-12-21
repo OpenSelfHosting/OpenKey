@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/core/crypto/crypto_service.dart';
+import 'package:openkey/src/core/crypto/crypto_service.dart';
 
 void main() {
   late CryptoService crypto;

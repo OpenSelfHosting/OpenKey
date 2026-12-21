@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/core/l10n/generated/app_localizations.dart';
+import 'package:openkey/src/core/l10n/generated/app_localizations.dart';
 
 export 'app_locale.dart';
 export 'generated/app_localizations.dart';

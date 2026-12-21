@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 class AppearancePage extends StatelessWidget {
   const AppearancePage({super.key});
@@ -25,7 +25,9 @@ class AppearancePage extends StatelessWidget {
             buildWhen: (p, c) =>
                 p.themeMode != c.themeMode ||
                 p.useDynamicColors != c.useDynamicColors ||
-                p.useHighContrast != c.useHighContrast,
+                p.useHighContrast != c.useHighContrast ||
+                p.appIconStyle != c.appIconStyle ||
+                p.appIconPalette != c.appIconPalette,
             builder: (context, state) {
               final showScheme = state.useDynamicColors;
               return Column(
@@ -42,6 +44,7 @@ class AppearancePage extends StatelessWidget {
                     itemPosition: ItemPosition.top,
                     onTap: () => context.push(AppRoutes.themeMode.path),
                   ),
+                  ...OpenKeyProduct.current.extraAppearanceItems(context),
                   ActionItem(
                     title: s.highContrast,
                     subtitle: Text(s.highContrastSubtitle),

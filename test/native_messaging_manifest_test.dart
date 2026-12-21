@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/features/bridge/native_messaging_manifest.dart';
+import 'package:openkey/src/features/bridge/native_messaging_manifest.dart';
 
 void main() {
   group('normalizeChromeExtensionId', () {

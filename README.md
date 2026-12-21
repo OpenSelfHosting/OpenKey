@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://github.com/OpenSelfHosting"><img src="https://img.shields.io/badge/by-OpenSelfHosting-0F766E?style=flat-square" alt="OpenSelfHosting"></a>
   <a href="https://openkey.openselfhosting.com"><img src="https://img.shields.io/badge/product-website-0F766E?style=flat-square" alt="OpenKey product website"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/app%20license-MIT-14B8A6?style=flat-square" alt="MIT license"></a>
+  <a href="./LICENSE-AGPL"><img src="https://img.shields.io/badge/app%20license-AGPL--3.0-14B8A6?style=flat-square" alt="AGPL-3.0 license"></a>
   <a href="./SECURITY.md"><img src="https://img.shields.io/badge/security-policy-042F2E?style=flat-square" alt="Security policy"></a>
 </p>
 
@@ -62,7 +62,7 @@
 
 OpenKey is a password manager built so the optional sync server **cannot read your vault**. Clients encrypt collection names, logins, cards, crypto wallets, secrets, and attachments on the device. The server stores opaque ciphertext, KDF parameters, and a wrapped vault key — never the master password.
 
-The OpenKey app and protocol are open source under the MIT License. This repository contains the official Flutter app source, so you can inspect, build, and adapt the app yourself. Official releases are available from [GitHub Releases](https://github.com/OpenSelfHosting/OpenKey/releases) and the [download page](https://openkey.openselfhosting.com/guide/download).
+This repository is the **community client** (AGPL-3.0): inspect, build, and adapt it yourself, with free-tier limits. Nearby, store billing, encrypted `.okbak` backups, plaintext export, and attachment add/remove ship in the official app. Store binaries and GitHub Releases are built from that private overlay, which depends on this package. See [docs/UPSTREAM.md](./docs/UPSTREAM.md), [TRADEMARKS.md](./TRADEMARKS.md), and [CLA.md](./CLA.md). Official downloads: [GitHub Releases](https://github.com/OpenSelfHosting/OpenKey/releases) and the [download page](https://openkey.openselfhosting.com/guide/download).
 
 
 <details>
@@ -662,6 +662,7 @@ Report vulnerabilities **privately** to **security@openselfhosting.com** — do 
 <summary><strong>Contributing</strong><br></summary>
 
 Issues and pull requests for bugs, documentation, and improvements are welcome.
+Opening a pull request means you agree to [CLA.md](./CLA.md). See [CONTRIBUTING.md](./CONTRIBUTING.md).
 Include focused tests with code changes. For security vulnerabilities, use the private reporting
 instructions in [SECURITY.md](./SECURITY.md) instead of opening a public issue.
 
@@ -672,7 +673,7 @@ instructions in [SECURITY.md](./SECURITY.md) instead of opening a public issue.
 <details>
 <summary><strong>License</strong><br></summary>
 
-The OpenKey app and documentation in this repository are licensed under the [MIT License](./LICENSE). Vendored and third-party dependencies retain their respective licenses.
+The Flutter app source is [AGPL-3.0](./LICENSE-AGPL). Documentation under `docs/` is [MIT](./LICENSE-MIT). The OpenKey name and logos are trademarks — see [TRADEMARKS.md](./TRADEMARKS.md). Vendored third-party dependencies retain their own licenses. Pull requests agree to [CLA.md](./CLA.md).
 
 </details>
 

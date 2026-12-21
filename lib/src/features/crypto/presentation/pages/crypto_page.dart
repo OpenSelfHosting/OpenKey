@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 /// Crypto wallets — folder navigation + multi-select like the vault home.
 class CryptoPage extends StatelessWidget {
@@ -532,7 +532,14 @@ class _CryptoPageBodyState extends State<_CryptoPageBody> {
                     ? null
                     : MEFab(
                         icon: const Icon(Icons.add),
-                        onPressed: () {
+                        onPressed: () async {
+                          if (!await allowVaultQuota(
+                            context,
+                            OpenKeyQuota.cryptoWallets,
+                          )) {
+                            return;
+                          }
+                          if (!context.mounted) return;
                           context.push(AppRoutes.cryptoWalletNew.path);
                         },
                       ),

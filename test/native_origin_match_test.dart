@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/features/bridge/native_origin_match.dart';
+import 'package:openkey/src/features/bridge/native_origin_match.dart';
 
 void main() {
   group('hostnamesRelated', () {
@@ -117,6 +117,67 @@ void main() {
         ),
         0,
       );
+    });
+  });
+
+  group('vault field matching', () {
+    test('recovers a login with no URL when the title names the site', () {
+      final matched = matchByOrigin(
+        candidates: [
+          (id: 'gh', urls: <String>[], title: 'GitHub personal', notes: ''),
+        ],
+        origin: 'https://github.com/login',
+        urlsOf: (e) => e.urls,
+        idOf: (e) => e.id,
+        titleOf: (e) => e.title,
+        notesOf: (e) => e.notes,
+      );
+      expect(matched.map((e) => e.id).toList(), ['gh']);
+    });
+
+    test('does not dump unrelated vault items', () {
+      final matched = matchByOrigin(
+        candidates: [
+          (
+            id: 'bank',
+            urls: ['https://bank.example/'],
+            title: 'Bank',
+            notes: 'savings',
+          ),
+        ],
+        origin: 'https://github.com/login',
+        urlsOf: (e) => e.urls,
+        idOf: (e) => e.id,
+        titleOf: (e) => e.title,
+        notesOf: (e) => e.notes,
+      );
+      expect(matched, isEmpty);
+    });
+
+    test('ranks the typed username first', () {
+      final matched = matchByOrigin(
+        candidates: [
+          (
+            id: 'bob',
+            urls: ['https://github.com/'],
+            title: 'GitHub',
+            username: 'bob',
+          ),
+          (
+            id: 'alice',
+            urls: ['https://github.com/'],
+            title: 'GitHub',
+            username: 'alice',
+          ),
+        ],
+        origin: 'https://github.com/login',
+        urlsOf: (e) => e.urls,
+        idOf: (e) => e.id,
+        titleOf: (e) => e.title,
+        usernameOf: (e) => e.username,
+        usernameHint: 'alice',
+      );
+      expect(matched.map((e) => e.id).toList(), ['alice', 'bob']);
     });
   });
 }

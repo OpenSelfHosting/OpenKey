@@ -3,14 +3,21 @@ import 'dart:io' show Platform;
 import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/openkey_app.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:nested/nested.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/openkey_app.dart';
+import 'package:openkey/src/src.dart';
 
-Future<void> main() async {
+Future<void> bootstrapOpenKey() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await configureDependencies();
+  await OpenKeyProduct.current.registerServices(sl);
+  await OpenKeyProduct.current.afterStartup();
+
+  // Keep the autofill channel ready while the app is backgrounded so a
+  // biometric unlock can fill credentials without bringing the UI forward.
+  sl<AutofillBridge>().setIntentHandler(() {});
 
   final authBloc = sl<AuthBloc>()..add(const AuthStarted());
 
@@ -24,6 +31,7 @@ Future<void> main() async {
         BlocProvider<WalletBloc>.value(value: sl<WalletBloc>()),
         BlocProvider<CryptoBloc>.value(value: sl<CryptoBloc>()),
         BlocProvider<SecretsBloc>.value(value: sl<SecretsBloc>()),
+        ...OpenKeyProduct.current.extraBlocProviders().cast<SingleChildWidget>(),
         BlocProvider<VaultSelectionCubit>(create: (_) => VaultSelectionCubit()),
       ],
       child: const OpenKeyApp(),
@@ -40,4 +48,23 @@ Future<void> main() async {
       win.show();
     });
   }
+}
+
+Future<void> main() => bootstrapOpenKey();
+
+/// Headless entry used by Android Autofill after a biometric prompt.
+/// Unlocks the vault and syncs credentials without showing the app UI.
+@pragma('vm:entry-point')
+Future<void> autofillUnlockMain() => openkeyAutofillUnlockMain();
+
+/// Shared headless bootstrap. The official app sets [OpenKeyProduct] first.
+Future<void> openkeyAutofillUnlockMain() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (!sl.isRegistered<VaultSession>()) {
+    await configureDependencies();
+    await OpenKeyProduct.current.registerServices(sl);
+    await OpenKeyProduct.current.afterStartup();
+  }
+  sl<AutofillBridge>().setIntentHandler(() {});
+  sl<AuthBloc>();
 }

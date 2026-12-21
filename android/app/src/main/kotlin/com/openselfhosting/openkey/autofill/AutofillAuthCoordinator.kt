@@ -29,7 +29,10 @@ object AutofillAuthCoordinator {
         val activity = pending?.get()
         pending = null
         activity?.let {
-            if (!it.isFinishing) {
+            if (it.isFinishing) return
+            if (it is AutofillAuthActivity) {
+                it.completeUnlock()
+            } else {
                 it.setResult(Activity.RESULT_OK)
                 it.finish()
             }

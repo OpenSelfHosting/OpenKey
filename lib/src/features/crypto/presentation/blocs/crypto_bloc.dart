@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
   CryptoBloc(this._repository, this._metadata, this._sync)

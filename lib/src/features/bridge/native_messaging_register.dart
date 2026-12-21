@@ -15,8 +15,7 @@ mixin _NativeMessagingRegister on _NativeMessagingHostBase {
         ...parseChromeExtensionIds(chromeExtensionId),
         ...parseChromeExtensionIds(storedId),
         ...await _discoverInstalledOpenKeyChromeIds(),
-      }.toList()
-        ..sort();
+      }.toList()..sort();
       if (ids.isNotEmpty) {
         try {
           await saveChromeExtensionId(ids.join('\n'));
@@ -30,8 +29,9 @@ mixin _NativeMessagingRegister on _NativeMessagingHostBase {
       );
       final dataDir = await openKeyDataDir();
       try {
-        await File(p.join(dataDir.path, '${NativeMessagingHost.hostName}.json'))
-            .writeAsString(body, flush: true);
+        await File(
+          p.join(dataDir.path, '${NativeMessagingHost.hostName}.json'),
+        ).writeAsString(body, flush: true);
       } catch (e) {
         okDebugLog('NativeMessagingHost canonical manifest write failed: $e');
       }
@@ -58,7 +58,9 @@ mixin _NativeMessagingRegister on _NativeMessagingHostBase {
       );
       return any;
     } catch (e, st) {
-      okDebugLog('NativeMessagingHost registerBrowserNativeHost failed: $e\n$st');
+      okDebugLog(
+        'NativeMessagingHost registerBrowserNativeHost failed: $e\n$st',
+      );
       return false;
     }
   }
@@ -66,14 +68,16 @@ mixin _NativeMessagingRegister on _NativeMessagingHostBase {
   Future<bool> isBrowserNativeHostRegistered() async {
     if (_isWindows) return false;
     for (final dir in await _chromiumNativeHostDirs()) {
-      if (await File(p.join(dir, '${NativeMessagingHost.hostName}.json'))
-          .exists()) {
+      if (await File(
+        p.join(dir, '${NativeMessagingHost.hostName}.json'),
+      ).exists()) {
         return true;
       }
     }
     for (final dir in await _firefoxNativeHostDirs()) {
-      if (await File(p.join(dir, '${NativeMessagingHost.hostName}.json'))
-          .exists()) {
+      if (await File(
+        p.join(dir, '${NativeMessagingHost.hostName}.json'),
+      ).exists()) {
         return true;
       }
     }
@@ -89,9 +93,7 @@ mixin _NativeMessagingRegister on _NativeMessagingHostBase {
 
     Uint8List? bytes;
     try {
-      final data = await rootBundle.load(
-        'assets/native/openkey_native_host.py.txt',
-      );
+      final data = await rootBundle.load(OpenKeyAssets.nativeHostScript);
       bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
     } catch (e) {
       okDebugLog('Failed to load native host asset: $e');
@@ -156,8 +158,9 @@ exit 1
       ]);
     } else {
       final xdg = Platform.environment['XDG_CONFIG_HOME'];
-      final config =
-          (xdg != null && xdg.isNotEmpty) ? xdg : p.join(home, '.config');
+      final config = (xdg != null && xdg.isNotEmpty)
+          ? xdg
+          : p.join(home, '.config');
       roots.addAll([
         p.join(config, 'google-chrome'),
         p.join(config, 'google-chrome-beta'),
@@ -203,14 +206,20 @@ exit 1
         p.join(support, 'Google', 'Chrome Canary', 'NativeMessagingHosts'),
         p.join(support, 'Chromium', 'NativeMessagingHosts'),
         p.join(support, 'Microsoft Edge', 'NativeMessagingHosts'),
-        p.join(support, 'BraveSoftware', 'Brave-Browser', 'NativeMessagingHosts'),
+        p.join(
+          support,
+          'BraveSoftware',
+          'Brave-Browser',
+          'NativeMessagingHosts',
+        ),
         p.join(support, 'Vivaldi', 'NativeMessagingHosts'),
         p.join(support, 'Arc', 'User Data', 'NativeMessagingHosts'),
       ];
     }
     final xdg = Platform.environment['XDG_CONFIG_HOME'];
-    final config =
-        (xdg != null && xdg.isNotEmpty) ? xdg : p.join(home, '.config');
+    final config = (xdg != null && xdg.isNotEmpty)
+        ? xdg
+        : p.join(home, '.config');
     return [
       p.join(config, 'google-chrome', 'NativeMessagingHosts'),
       p.join(config, 'google-chrome-beta', 'NativeMessagingHosts'),
@@ -228,13 +237,19 @@ exit 1
       final support = p.join(home, 'Library', 'Application Support');
       return [
         p.join(support, 'Mozilla', 'NativeMessagingHosts'),
-        p.join(home, 'Library', 'Application Support', 'librewolf',
-            'NativeMessagingHosts'),
+        p.join(
+          home,
+          'Library',
+          'Application Support',
+          'librewolf',
+          'NativeMessagingHosts',
+        ),
       ];
     }
     final xdg = Platform.environment['XDG_CONFIG_HOME'];
-    final config =
-        (xdg != null && xdg.isNotEmpty) ? xdg : p.join(home, '.config');
+    final config = (xdg != null && xdg.isNotEmpty)
+        ? xdg
+        : p.join(home, '.config');
     return [
       p.join(home, '.mozilla', 'native-messaging-hosts'),
       p.join(home, '.librewolf', 'native-messaging-hosts'),

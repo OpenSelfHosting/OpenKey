@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 @injectable
 class SettingsCubit extends Cubit<SettingsState> {
@@ -106,6 +106,16 @@ class SettingsCubit extends Cubit<SettingsState> {
     emit(state.copyWith(font: font));
   }
 
+  Future<void> setAppIconStyle(String style) async {
+    await _metadata.setAppIconStyle(style);
+    emit(state.copyWith(appIconStyle: style));
+  }
+
+  Future<void> setAppIconPalette(String palette) async {
+    await _metadata.setAppIconPalette(palette);
+    emit(state.copyWith(appIconPalette: palette));
+  }
+
   Future<void> setPasswordLength(int length) async {
     final clamped = length.clamp(8, 64);
     await _metadata.setPasswordGenerator(length: clamped);
@@ -146,6 +156,11 @@ class SettingsCubit extends Cubit<SettingsState> {
     );
     emit(next);
   }
+
+  Future<void> setMcpEnabled(bool value) async {
+    await _metadata.setMcpEnabled(value);
+    emit(state.copyWith(mcpEnabled: value));
+  }
 }
 
 class SettingsState extends Equatable {
@@ -164,12 +179,15 @@ class SettingsState extends Equatable {
     required this.paletteIndex,
     required this.useHighContrast,
     required this.font,
+    required this.appIconStyle,
+    required this.appIconPalette,
     required this.passwordLength,
     required this.passwordUpper,
     required this.passwordLower,
     required this.passwordDigits,
     required this.passwordSymbols,
     required this.passwordAvoidAmbiguous,
+    required this.mcpEnabled,
   });
 
   factory SettingsState.fromStore(VaultMetadataStore store) {
@@ -194,12 +212,15 @@ class SettingsState extends Equatable {
       paletteIndex: store.paletteIndex,
       useHighContrast: store.useHighContrast,
       font: AppFonts.fromIndex(store.fontIndex),
+      appIconStyle: store.appIconStyle,
+      appIconPalette: store.appIconPalette,
       passwordLength: store.passwordLength.clamp(8, 64),
       passwordUpper: store.passwordUpper,
       passwordLower: store.passwordLower,
       passwordDigits: store.passwordDigits,
       passwordSymbols: store.passwordSymbols,
       passwordAvoidAmbiguous: store.passwordAvoidAmbiguous,
+      mcpEnabled: store.mcpEnabled,
     );
   }
 
@@ -220,12 +241,15 @@ class SettingsState extends Equatable {
   final int paletteIndex;
   final bool useHighContrast;
   final AppFonts font;
+  final String appIconStyle;
+  final String appIconPalette;
   final int passwordLength;
   final bool passwordUpper;
   final bool passwordLower;
   final bool passwordDigits;
   final bool passwordSymbols;
   final bool passwordAvoidAmbiguous;
+  final bool mcpEnabled;
 
   bool get hasAnyCharset =>
       passwordUpper || passwordLower || passwordDigits || passwordSymbols;
@@ -266,12 +290,15 @@ class SettingsState extends Equatable {
     int? paletteIndex,
     bool? useHighContrast,
     AppFonts? font,
+    String? appIconStyle,
+    String? appIconPalette,
     int? passwordLength,
     bool? passwordUpper,
     bool? passwordLower,
     bool? passwordDigits,
     bool? passwordSymbols,
     bool? passwordAvoidAmbiguous,
+    bool? mcpEnabled,
   }) {
     return SettingsState(
       themeMode: themeMode ?? this.themeMode,
@@ -289,6 +316,8 @@ class SettingsState extends Equatable {
       paletteIndex: paletteIndex ?? this.paletteIndex,
       useHighContrast: useHighContrast ?? this.useHighContrast,
       font: font ?? this.font,
+      appIconStyle: appIconStyle ?? this.appIconStyle,
+      appIconPalette: appIconPalette ?? this.appIconPalette,
       passwordLength: passwordLength ?? this.passwordLength,
       passwordUpper: passwordUpper ?? this.passwordUpper,
       passwordLower: passwordLower ?? this.passwordLower,
@@ -296,6 +325,7 @@ class SettingsState extends Equatable {
       passwordSymbols: passwordSymbols ?? this.passwordSymbols,
       passwordAvoidAmbiguous:
           passwordAvoidAmbiguous ?? this.passwordAvoidAmbiguous,
+      mcpEnabled: mcpEnabled ?? this.mcpEnabled,
     );
   }
 
@@ -315,11 +345,14 @@ class SettingsState extends Equatable {
     paletteIndex,
     useHighContrast,
     font,
+    appIconStyle,
+    appIconPalette,
     passwordLength,
     passwordUpper,
     passwordLower,
     passwordDigits,
     passwordSymbols,
     passwordAvoidAmbiguous,
+    mcpEnabled,
   ];
 }

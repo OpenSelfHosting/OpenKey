@@ -281,7 +281,7 @@
   "delete": "حذف",
   "cancel": "إلغاء",
   "deleteEntry": "حذف الإدخال؟",
-  "deleteEntryConfirm": "سيؤدي هذا إلى إزالة كلمة المرور نهائياً من خزنتك.",
+  "deleteEntryConfirm": "سينتقل هذا إلى سلة المهملات. العناصر في السلة تُحتسب ضمن حدود الاستخدام.",
   "entryNotFound": "الإدخال غير موجود",
   "entryNotFoundMessage": "ربما تم حذف كلمة المرور هذه.",
   "goBack": "رجوع",
@@ -320,7 +320,7 @@
   "copyCvc": "نسخ CVC",
   "tapCardToFlip": "اضغط على البطاقة لقلبها",
   "deleteCard": "حذف البطاقة؟",
-  "deleteCardConfirm": "سيؤدي هذا إلى إزالة البطاقة نهائياً من محفظتك.",
+  "deleteCardConfirm": "ستنتقل البطاقة إلى سلة المهملات. العناصر في السلة تُحتسب ضمن حدود الاستخدام.",
   "cardNotFound": "البطاقة غير موجودة",
   "cardNotFoundMessage": "ربما تم حذف هذه البطاقة.",
   "bank": "البنك",
@@ -354,7 +354,7 @@
   "cryptoDetails": "تفاصيل المحفظة",
   "copyAddress": "نسخ العنوان",
   "deleteCryptoWallet": "حذف محفظة العملات؟",
-  "deleteCryptoWalletConfirm": "سيؤدي هذا إلى إزالة المحفظة وأسرارها نهائياً من خزنتك.",
+  "deleteCryptoWalletConfirm": "ستنتقل المحفظة إلى سلة المهملات. العناصر في السلة تُحتسب ضمن حدود الاستخدام.",
   "cryptoWalletNotFound": "محفظة العملات غير موجودة",
   "cryptoWalletNotFoundMessage": "ربما تم حذف هذه المحفظة.",
   "folders": "المجلدات",
@@ -395,7 +395,7 @@
   "secretDetails": "تفاصيل السر",
   "copySecret": "نسخ السر",
   "deleteSecret": "حذف السر؟",
-  "deleteSecretConfirm": "سيُزال هذا السر نهائيًا من خزنتك.",
+  "deleteSecretConfirm": "سينتقل هذا السر إلى سلة المهملات. العناصر في السلة تُحتسب ضمن حدود الاستخدام.",
   "secretNotFound": "السر غير موجود",
   "secretNotFoundMessage": "ربما تم حذف هذا السر.",
   "reverseOrderSecretsSubtitle": "عرض الأسرار بترتيب عكسي.",
@@ -587,7 +587,7 @@
   "selectedItems": "محددة",
   "authenticatorTotp": "المصادقة الثنائية (TOTP)",
   "openKeyPro": "OpenKey Pro",
-  "proSubtitle": "افتح الميزات المتقدمة وادعم تطوير OpenKey.",
+  "proSubtitle": "افتح Nearby والمشاركة والمرفقات. الخزنة والتصدير والنسخ الاحتياطي تبقى مجانية.",
   "premiumFeatureTitle": "ميزة مميزة",
   "premiumFeatureSubtitle": "اشترك لفتح هذه الميزة المميزة.",
   "premiumFeatureContent": "هذه ميزة مميزة. اشترك للوصول إليها.",
@@ -867,5 +867,89 @@
   "backupCompleteLocalDetail": "احتفظ بهذا الملف في مكان آمن. تحتاج كلمة المرور الرئيسية لاستعادته.",
   "backupError": "خطأ في النسخ الاحتياطي",
   "restoreCompleted": "اكتملت الاستعادة",
-  "restoreCompletedBody": "تمت استعادة خزنتك من النسخة المشفّرة."
+  "restoreCompletedBody": "تمت استعادة خزنتك من النسخة المشفّرة.",
+  "getOfficialApp": "حمّل التطبيق الرسمي",
+  "communityEdition": "النسخة المجتمعية",
+  "officialAppLimitBody": "النسخة المجتمعية تشمل حتى 50 دخولاً و3 مجلدات وبطاقات ومحافظ وأسرار. تطبيق OpenKey الرسمي يُبقي الخزنة والتصدير والنسخ المشفّر مجانية. Nearby والمشاركة والمرفقات ضمن OpenKey Pro.",
+  "officialAppProBody": "هذه الميزة متوفرة في تطبيق OpenKey الرسمي. Nearby والمشاركة والمرفقات ضمن OpenKey Pro.",
+  "failureOfficialAppOnly": "هذه الميزة متوفرة في تطبيق OpenKey الرسمي.",
+  "trash": "سلة المهملات",
+  "trashSubtitle": "استعد العناصر أو احذفها نهائياً.",
+  "trashEmpty": "سلة المهملات فارغة",
+  "trashEmptyMessage": "تظهر هنا كلمات المرور والبطاقات والمحافظ والأسرار المحذوفة.",
+  "restore": "استعادة",
+  "deleteForever": "حذف نهائي",
+  "deleteForeverConfirm": "سيُحذف العنصر نهائياً ولن يُحتسب بعد ذلك ضمن حدود الاستخدام.",
+  "emptyTrash": "إفراغ السلة",
+  "emptyTrashConfirm": "هل تريد حذف كل ما في سلة المهملات نهائياً؟ لا يمكن التراجع عن ذلك.",
+  "trashRestored": "تمت الاستعادة من سلة المهملات",
+  "trashDeletedForever": "تم الحذف نهائياً",
+  "trashEmptied": "تم إفراغ سلة المهملات",
+  "trashEntries": "كلمة مرور",
+  "trashCollections": "مجلد",
+  "trashCards": "بطاقة",
+  "trashCrypto": "محفظة عملات",
+  "trashSecrets": "سر",
+  "trashCountsTowardLimit": "العناصر في سلة المهملات تُحتسب ضمن حدود الاستخدام حتى تُحذف نهائياً.",
+  "unlockNearbyTitle": "مزامنة Nearby",
+  "unlockNearbySubtitle": "ادمج الخزائن أو أرسل تسجيلاً عبر Wi-Fi دون خادم.",
+  "unlockSharingTitle": "المشاركة والمنظمات",
+  "unlockSharingSubtitle": "شارك عناصر محددة مع العائلة أو الفريق على خادمك المستضاف ذاتياً.",
+  "familyMonthly": "عائلي شهري",
+  "familyYearly": "عائلي سنوي",
+  "familyMonthlySubtitle": "اشتراك واحد للأسرة. تجديد تلقائي، إلغاء في أي وقت",
+  "familyYearlySubtitle": "أفضل قيمة للأسرة. تجديد تلقائي، إلغاء في أي وقت",
+  "familyMonthlySubscribeLabel": "اشترك في العائلي مقابل {price} / شهر",
+  "@familyMonthlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYearlySubscribeLabel": "اشترك في العائلي مقابل {price} / سنة",
+  "@familyYearlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "trashTabPasswords": "كلمات المرور",
+  "mcpTitle": "MCP",
+  "mcpSubtitle": "اسمح لعملاء الذكاء الاصطناعي بحفظ الأسرار في OpenKey دون قراءة قيم الخزنة",
+  "mcpSheetSubtitle": "اربط Cursor أو Claude Code أو Codex أو أي عميل MCP. يطلب OpenKey موافقتك ولا يعيد قيم الأسرار المخزّنة إلى الوكيل.",
+  "mcpEnable": "التكامل مع عملاء MCP",
+  "mcpEnableSubtitle": "اسمح لخادم MCP محلي بإدارة البيئات بينما الخزنة مفتوحة.",
+  "mcpNeverReturnsSecrets": "أدوات MCP تعرض أسماء الأسرار وتحفظ قيماً جديدة. لا يمكنها إعادة قيم الأسرار المخزّنة إلى الذكاء الاصطناعي.",
+  "mcpInstall": "التثبيت",
+  "mcpConfigure": "إعداد عميل MCP",
+  "mcpUnavailable": "فعّل MCP وافتح الخزنة حتى يتمكن العملاء من الاتصال.",
+  "mcpApproveConnectTitle": "السماح بوصول MCP؟",
+  "mcpApproveEnvironmentTitle": "السماح بهذه البيئة؟",
+  "mcpApproveEnvFileTitle": "كتابة ملف .env محلي؟",
+  "mcpApproveConnectBody": "يريد عميل ذكاء اصطناعي استخدام OpenKey MCP. الموافقة تسمح له بإدارة البيئات حتى تُقفل الخزنة.",
+  "mcpApproveEnvironmentBody": "السماح لعميل MCP بإدارة البيئة «{name}» حتى تُقفل الخزنة؟",
+  "@mcpApproveEnvironmentBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpApproveEnvFileBody": "كتابة أسرار «{name}» إلى {path}؟ يبقى الملف على هذا الجهاز. غيّر أي سر كان محفوظاً سابقاً كنص واضح.",
+  "@mcpApproveEnvFileBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpClient": "العميل",
+  "mcpSecretNames": "أسماء الأسرار",
+  "mcpApprove": "سماح",
+  "mcpDeny": "رفض"
 }

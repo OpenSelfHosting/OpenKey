@@ -3,24 +3,14 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite3_lib;
 
 part 'app_database.g.dart';
 
 @DriftDatabase(
-  tables: [
-    AccountTable,
-    CollectionTable,
-    EntryTable,
-    PendingSyncTable,
-  ],
-  daos: [
-    AccountDao,
-    CollectionDao,
-    EntryDao,
-    PendingSyncDao,
-  ],
+  tables: [AccountTable, CollectionTable, EntryTable, PendingSyncTable],
+  daos: [AccountDao, CollectionDao, EntryDao, PendingSyncDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
@@ -31,20 +21,21 @@ class AppDatabase extends _$AppDatabase {
   static bool lastOpenRecreatedDatabase = false;
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (migrator) async => await migrator.createAll(),
-        onUpgrade: (migrator, from, to) async {
-          if (from < 2) {
-            await migrator.addColumn(
-              collectionTable,
-              collectionTable.parentUuid,
-            );
-          }
-        },
-      );
+    onCreate: (migrator) async => await migrator.createAll(),
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) {
+        await migrator.addColumn(collectionTable, collectionTable.parentUuid);
+      }
+      if (from < 3) {
+        await migrator.addColumn(collectionTable, collectionTable.isPurged);
+        await migrator.addColumn(entryTable, entryTable.isPurged);
+      }
+    },
+  );
 
   /// Opens an encrypted Drift database via SQLite3MultipleCiphers.
   static Future<AppDatabase> openEncrypted(

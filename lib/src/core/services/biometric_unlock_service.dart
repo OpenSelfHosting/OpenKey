@@ -7,7 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:local_auth_android/local_auth_android.dart';
 import 'package:local_auth_darwin/local_auth_darwin.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Stores a device-bound wrapped vault key for biometric unlock.
 class BiometricUnlockService {
@@ -213,6 +213,27 @@ class BiometricUnlockService {
         strings: s,
       );
       if (!ok) return null;
+
+      return await unlockStoredVaultKey();
+    } on PlatformException catch (e) {
+      // -128 = errSecUserCanceled (Touch ID / Keychain prompt dismissed).
+      if (_isUserCanceled(e)) return null;
+      debugPrint('Biometric unlock PlatformException: $e');
+      return null;
+    } catch (e) {
+      debugPrint('Biometric unlock error: $e');
+      return null;
+    }
+  }
+
+  /// Unwraps the stored vault key after the caller already confirmed biometrics.
+  ///
+  /// Autofill uses this so the system prompt can stay on the login screen
+  /// instead of opening the full app.
+  Future<BiometricUnlockPayload?> unlockStoredVaultKey() async {
+    try {
+      final enabled = await isEnabled;
+      if (!enabled) return null;
 
       final wrapped = await _storage.read(key: _scoped(_wrappedKey));
       final deviceKeyB64 = await _storage.read(key: _scoped(_deviceKey));

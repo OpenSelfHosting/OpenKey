@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/core/services/totp_service.dart';
-import 'package:openkey_app/src/features/vault/domain/entities/vault_entry.dart';
+import 'package:openkey/src/core/services/totp_service.dart';
+import 'package:openkey/src/features/vault/domain/entities/vault_entry.dart';
 
 void main() {
   late TotpService totp;

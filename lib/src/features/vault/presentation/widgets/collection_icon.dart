@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 /// Renders a collection icon using the shared [EntryIcon] catalog.
 class CollectionIcon extends StatelessWidget {

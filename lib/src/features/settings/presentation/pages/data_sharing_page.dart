@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 class DataSharingPage extends StatelessWidget {
   const DataSharingPage({super.key});
@@ -16,6 +16,7 @@ class DataSharingPage extends StatelessWidget {
         final s = context.s;
         final serverUrl = settings.serverUrl.trim();
         final showCli = TermuxCliSheet.isSupported;
+        final showMcp = McpSheet.isSupported;
 
         return MESliverScaffold(
           title: s.data,
@@ -52,6 +53,7 @@ class DataSharingPage extends StatelessWidget {
                         itemPosition: pos,
                         onTap: () => const ImportExportSheet().show(context),
                       ),
+                      if (OpenKeyProduct.current.hasEncryptedBackup)
                       (pos) => ActionItem(
                         title: s.localBackupRestoreTitle,
                         subtitle: Text(
@@ -107,6 +109,25 @@ class DataSharingPage extends StatelessWidget {
                           trailing: const Icon(Icons.chevron_right_rounded),
                           itemPosition: pos,
                           onTap: () => const TermuxCliSheet().show(context),
+                        ),
+                      if (showMcp)
+                        (pos) => ActionItem(
+                          title: s.mcpTitle,
+                          subtitle: Text(
+                            s.mcpSubtitle,
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                          maxSubtitleLines: 2,
+                          icon: SettingsIcon(
+                            Icons.smart_toy_outlined,
+                            backgroundColor: scheme.tertiaryContainer,
+                            foregroundColor: scheme.onTertiaryContainer,
+                          ),
+                          trailing: const Icon(Icons.chevron_right_rounded),
+                          itemPosition: pos,
+                          onTap: () => const McpSheet().show(context),
                         ),
                     ]),
                   ],

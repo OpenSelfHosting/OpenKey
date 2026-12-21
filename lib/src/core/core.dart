@@ -1,4 +1,5 @@
 export 'app_contact.dart';
+export 'assets/openkey_assets.dart';
 export 'crypto/crypto.dart';
 export 'database/database.dart';
 export 'enums/order_type.dart';
@@ -9,6 +10,7 @@ export 'l10n/l10n.dart';
 export 'models/named_group.dart';
 export 'models/vault_account.dart';
 export 'network/network.dart';
+export 'product/openkey_product.dart';
 export 'router/router.dart';
 export 'services/services.dart';
 export 'theme/app_color_schemes.dart';

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:openkey_app/dependency_injection.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/dependency_injection.dart';
+import 'package:openkey/src/src.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -54,6 +54,7 @@ class SettingsPage extends StatelessWidget {
                         itemPosition: pos,
                         onTap: () => context.push(AppRoutes.account.path),
                       ),
+                      ...OpenKeyProduct.current.extraAccountSettings(context),
                     ]),
                   ],
                 ),
@@ -105,6 +106,7 @@ class SettingsPage extends StatelessWidget {
                         itemPosition: pos,
                         onTap: () => context.push(AppRoutes.security.path),
                       ),
+                      ...OpenKeyProduct.current.extraToolSettings(context),
                       (pos) => ActionItem(
                         title: s.generatorTitle,
                         subtitle: Text(
@@ -142,11 +144,53 @@ class SettingsPage extends StatelessWidget {
                         itemPosition: pos,
                         onTap: () => context.push(AppRoutes.dataSharing.path),
                       ),
+                      (pos) => ActionItem(
+                        title: s.trash,
+                        subtitle: Text(
+                          s.trashSubtitle,
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                        maxSubtitleLines: 2,
+                        icon: SettingsIcon(
+                          Icons.delete_outline_rounded,
+                          backgroundColor: scheme.errorContainer,
+                          foregroundColor: scheme.onErrorContainer,
+                        ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ?OpenKeyProduct.current.premiumBadge(
+                              context,
+                              feature: 'trash',
+                            ),
+                            if (OpenKeyProduct.current.premiumBadge(
+                                  context,
+                                  feature: 'trash',
+                                ) !=
+                                null)
+                              const SizedBox(width: 4),
+                            const Icon(Icons.chevron_right_rounded),
+                          ],
+                        ),
+                        itemPosition: pos,
+                        onTap: () {
+                          if (!OpenKeyProduct.current.allowPro(
+                            context,
+                            'trash',
+                          )) {
+                            return;
+                          }
+                          context.push(AppRoutes.trash.path);
+                        },
+                      ),
                     ]),
                   ],
                 ),
               ),
             ),
+            ...OpenKeyProduct.current.extraSettingsSlivers(context),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.only(top: 16),

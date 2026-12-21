@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import 'package:openkey_app/src/src.dart';
+import 'package:openkey/src/src.dart';
 
 part 'entry_dao.g.dart';
 
@@ -77,11 +77,77 @@ class EntryDao extends DatabaseAccessor<AppDatabase> with _$EntryDaoMixin {
     await (update(entryTable)..where((t) => t.uuid.equals(uuid))).write(
       EntryTableCompanion(
         isDeleted: const Value(true),
+        isPurged: const Value(false),
         isSynced: const Value(false),
         revision: Value(row.revision + 1),
         updatedAt: Value(DateTime.now()),
       ),
     );
+  }
+
+  /// Soft-deleted rows that are still in Trash (not permanently purged).
+  Future<List<EntryTableData>> getTrash() {
+    return (select(entryTable)
+          ..where((t) => t.isDeleted.equals(true) & t.isPurged.equals(false))
+          ..orderBy([(t) => OrderingTerm.desc(t.updatedAt)]))
+        .get();
+  }
+
+  Stream<List<EntryTableData>> watchTrash() {
+    return (select(entryTable)
+          ..where((t) => t.isDeleted.equals(true) & t.isPurged.equals(false))
+          ..orderBy([(t) => OrderingTerm.desc(t.updatedAt)]))
+        .watch();
+  }
+
+  Future<void> restore(String uuid) async {
+    final row = await getByUuid(uuid);
+    if (row == null || !row.isDeleted || row.isPurged) return;
+    await (update(entryTable)..where((t) => t.uuid.equals(uuid))).write(
+      EntryTableCompanion(
+        isDeleted: const Value(false),
+        isPurged: const Value(false),
+        isSynced: const Value(false),
+        revision: Value(row.revision + 1),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
+
+  /// Leaves a sync tombstone and hides the row from Trash and quota counts.
+  Future<void> purge(String uuid) async {
+    final row = await getByUuid(uuid);
+    if (row == null || row.isPurged) return;
+    await (update(entryTable)..where((t) => t.uuid.equals(uuid))).write(
+      EntryTableCompanion(
+        isDeleted: const Value(true),
+        isPurged: const Value(true),
+        isSynced: const Value(false),
+        revision: Value(row.revision + 1),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
+
+  /// Live + Trash rows. Purged tombstones are excluded.
+  Future<int> countTowardQuota({
+    String? collectionUuid,
+    bool vaultOnly = false,
+  }) {
+    final query = selectOnly(entryTable)
+      ..addColumns([entryTable.uuid.count()])
+      ..where(entryTable.isPurged.equals(false));
+    if (collectionUuid != null) {
+      query.where(entryTable.collectionUuid.equals(collectionUuid));
+    } else if (vaultOnly) {
+      query.where(
+        entryTable.collectionUuid.isNull() |
+            entryTable.collectionUuid.isNotIn(ReservedCollections.all.toList()),
+      );
+    }
+    return query
+        .map((row) => row.read(entryTable.uuid.count()) ?? 0)
+        .getSingle();
   }
 
   /// Detaches entries from a collection without deleting them.
@@ -126,9 +192,9 @@ class EntryDao extends DatabaseAccessor<AppDatabase> with _$EntryDaoMixin {
     if (since == null) {
       return select(entryTable).get();
     }
-    return (select(entryTable)
-          ..where((t) => t.updatedAt.isBiggerOrEqualValue(since)))
-        .get();
+    return (select(
+      entryTable,
+    )..where((t) => t.updatedAt.isBiggerOrEqualValue(since))).get();
   }
 
   /// Applies a remote entry using last-write-wins by [revision]
@@ -143,9 +209,19 @@ class EntryDao extends DatabaseAccessor<AppDatabase> with _$EntryDaoMixin {
         ? companion.revision.value
         : existing.revision;
     if (remoteRevision < existing.revision) return;
+    final remoteDeleted = companion.isDeleted.present
+        ? companion.isDeleted.value
+        : existing.isDeleted;
+    final next = remoteDeleted
+        ? companion.copyWith(
+            isPurged: companion.isPurged.present
+                ? companion.isPurged
+                : Value(existing.isPurged),
+          )
+        : companion.copyWith(isPurged: const Value(false));
     await (update(
       entryTable,
-    )..where((t) => t.uuid.equals(companion.uuid.value))).write(companion);
+    )..where((t) => t.uuid.equals(companion.uuid.value))).write(next);
   }
 
   Future<void> clearCollection(String collectionUuid) async {

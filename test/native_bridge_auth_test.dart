@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openkey_app/src/features/bridge/passkey_sign_count.dart';
+import 'package:openkey/src/features/bridge/passkey_sign_count.dart';
 
 void main() {
   group('nativeBridgeAuthMatches', () {

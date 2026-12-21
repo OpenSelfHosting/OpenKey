@@ -255,7 +255,7 @@
   "delete": "Удалить",
   "cancel": "Отмена",
   "deleteEntry": "Удалить запись?",
-  "deleteEntryConfirm": "Пароль будет безвозвратно удалён из хранилища.",
+  "deleteEntryConfirm": "Пароль будет перемещён в корзину. Элементы в корзине по-прежнему учитываются в лимитах использования.",
   "entryNotFound": "Запись не найдена",
   "entryNotFoundMessage": "Возможно, этот пароль был удалён.",
   "goBack": "Назад",
@@ -281,7 +281,7 @@
   "copyCvc": "Копировать CVC",
   "tapCardToFlip": "Нажмите на карту, чтобы перевернуть",
   "deleteCard": "Удалить карту?",
-  "deleteCardConfirm": "Карта будет безвозвратно удалена из кошелька.",
+  "deleteCardConfirm": "Карта будет перемещена в корзину. Элементы в корзине по-прежнему учитываются в лимитах использования.",
   "cardNotFound": "Карта не найдена",
   "cardNotFoundMessage": "Возможно, эта карта была удалена.",
   "bank": "Банк",
@@ -315,7 +315,7 @@
   "cryptoDetails": "Данные кошелька",
   "copyAddress": "Копировать адрес",
   "deleteCryptoWallet": "Удалить криптокошелёк?",
-  "deleteCryptoWalletConfirm": "Кошелёк и его секреты будут безвозвратно удалены.",
+  "deleteCryptoWalletConfirm": "Кошелёк будет перемещён в корзину. Элементы в корзине по-прежнему учитываются в лимитах использования.",
   "cryptoWalletNotFound": "Криптокошелёк не найден",
   "cryptoWalletNotFoundMessage": "Возможно, этот кошелёк был удалён.",
   "folders": "Папки",
@@ -622,7 +622,7 @@
   "secretDetails": "Сведения о секрете",
   "copySecret": "Копировать секрет",
   "deleteSecret": "Удалить секрет?",
-  "deleteSecretConfirm": "Секрет будет безвозвратно удалён из хранилища.",
+  "deleteSecretConfirm": "Секрет будет перемещён в корзину. Элементы в корзине по-прежнему учитываются в лимитах использования.",
   "secretNotFound": "Секрет не найден",
   "secretNotFoundMessage": "Этот секрет мог быть удалён.",
   "reverseOrderSecretsSubtitle": "Показывать секреты в обратном порядке.",
@@ -643,7 +643,7 @@
   "secretMoved": "Секрет перемещён",
   "emptyDevice": "На этом устройстве нет секретов",
   "openKeyPro": "OpenKey Pro",
-  "proSubtitle": "Разблокируйте премиум-функции и поддержите разработку OpenKey.",
+  "proSubtitle": "Откройте Nearby, общий доступ и вложения. Хранилище, экспорт и резервные копии остаются бесплатными.",
   "premiumFeatureTitle": "Премиум-функция",
   "premiumFeatureSubtitle": "Оформите подписку, чтобы разблокировать эту премиум-функцию.",
   "premiumFeatureContent": "Это премиум-функция. Оформите подписку для доступа.",
@@ -867,5 +867,89 @@
   "invalidWebPurchaseTokenMsg": "Недействительный веб-токен покупки.",
   "purchaseBelongsToOtherUserMsg": "Эта покупка принадлежит другому пользователю.",
   "expiredWebPurchaseTokenMsg": "Срок действия веб-токена покупки истёк.",
-  "testStoreSimulatedPurchaseErrorMsg": "Ошибка имитации покупки тестового магазина."
+  "testStoreSimulatedPurchaseErrorMsg": "Ошибка имитации покупки тестового магазина.",
+  "getOfficialApp": "Get the official app",
+  "communityEdition": "Community edition",
+  "officialAppLimitBody": "Сообщественная версия включает до 50 логинов и 3 папки, карты, кошельки и секреты. Официальное приложение OpenKey оставляет хранилище, экспорт и шифрованные копии бесплатными. Nearby, общий доступ и вложения — OpenKey Pro.",
+  "officialAppProBody": "Эта функция есть в официальном приложении OpenKey. Nearby, общий доступ и вложения — OpenKey Pro.",
+  "failureOfficialAppOnly": "This feature is available in the official OpenKey app.",
+  "trash": "Корзина",
+  "trashSubtitle": "Восстановить или удалить элементы навсегда.",
+  "trashEmpty": "Корзина пуста",
+  "trashEmptyMessage": "Здесь появляются удалённые пароли, карты, кошельки и секреты.",
+  "restore": "Восстановить",
+  "deleteForever": "Удалить навсегда",
+  "deleteForeverConfirm": "Элемент будет удалён окончательно и больше не будет учитываться в лимитах использования.",
+  "emptyTrash": "Очистить корзину",
+  "emptyTrashConfirm": "Окончательно удалить всё содержимое корзины? Это действие нельзя отменить.",
+  "trashRestored": "Восстановлено из корзины",
+  "trashDeletedForever": "Удалено навсегда",
+  "trashEmptied": "Корзина очищена",
+  "trashEntries": "Пароль",
+  "trashCollections": "Папка",
+  "trashCards": "Карта",
+  "trashCrypto": "Криптокошелёк",
+  "trashSecrets": "Секрет",
+  "trashCountsTowardLimit": "Элементы в корзине учитываются в лимитах использования, пока не будут удалены окончательно.",
+  "unlockNearbyTitle": "Синхронизация Nearby",
+  "unlockNearbySubtitle": "Объединяйте хранилища или отправляйте логин по Wi-Fi без сервера.",
+  "unlockSharingTitle": "Общий доступ и организации",
+  "unlockSharingSubtitle": "Делитесь выбранными записями с семьёй или командой на своём сервере.",
+  "familyMonthly": "Семейный месяц",
+  "familyYearly": "Семейный год",
+  "familyMonthlySubtitle": "Одна подписка на семью. Автопродление, отмена в любой момент",
+  "familyYearlySubtitle": "Лучшая цена для семьи. Автопродление, отмена в любой момент",
+  "familyMonthlySubscribeLabel": "Семейная подписка за {price} / месяц",
+  "@familyMonthlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYearlySubscribeLabel": "Семейная подписка за {price} / год",
+  "@familyYearlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "trashTabPasswords": "Пароли",
+  "mcpTitle": "MCP",
+  "mcpSubtitle": "Разрешить ИИ-клиентам сохранять секреты в OpenKey, не читая значения хранилища",
+  "mcpSheetSubtitle": "Подключите Cursor, Claude Code, Codex или другой MCP-клиент. OpenKey запрашивает подтверждение и никогда не возвращает сохранённые секреты агенту.",
+  "mcpEnable": "Интеграция с MCP-клиентами",
+  "mcpEnableSubtitle": "Разрешить локальному MCP-серверу управлять окружениями, пока хранилище разблокировано.",
+  "mcpNeverReturnsSecrets": "Инструменты MCP могут показывать имена секретов и сохранять новые значения. Они не могут вернуть сохранённые значения ИИ.",
+  "mcpInstall": "Установка",
+  "mcpConfigure": "Конфиг MCP-клиента",
+  "mcpUnavailable": "Включите MCP и разблокируйте хранилище, чтобы клиенты могли подключиться.",
+  "mcpApproveConnectTitle": "Разрешить доступ MCP?",
+  "mcpApproveEnvironmentTitle": "Разрешить это окружение?",
+  "mcpApproveEnvFileTitle": "Записать локальный файл .env?",
+  "mcpApproveConnectBody": "ИИ-клиент хочет использовать OpenKey MCP. Разрешение позволит управлять окружениями до блокировки хранилища.",
+  "mcpApproveEnvironmentBody": "Разрешить MCP-клиенту управлять окружением «{name}» до блокировки хранилища?",
+  "@mcpApproveEnvironmentBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpApproveEnvFileBody": "Записать секреты из «{name}» в {path}? Файл останется на этом устройстве. Смените секреты, которые раньше хранились открытым текстом.",
+  "@mcpApproveEnvFileBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpClient": "Клиент",
+  "mcpSecretNames": "Имена секретов",
+  "mcpApprove": "Разрешить",
+  "mcpDeny": "Отклонить"
 }

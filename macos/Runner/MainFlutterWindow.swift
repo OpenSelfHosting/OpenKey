@@ -107,6 +107,8 @@ class MainFlutterWindow: BitsdojoWindow {
       username: map["username"] as? String ?? "",
       password: map["password"] as? String ?? "",
       urls: urls,
+      notes: map["notes"] as? String,
+      tags: (map["tags"] as? [Any])?.compactMap { $0 as? String },
       passkey: passkey
     )
   }

@@ -255,7 +255,7 @@
   "delete": "Eliminar",
   "cancel": "Cancelar",
   "deleteEntry": "Eliminar entrada?",
-  "deleteEntryConfirm": "Isto remove permanentemente a palavra-passe do seu cofre.",
+  "deleteEntryConfirm": "A palavra-passe será movida para o lixo. Os itens no lixo continuam a contar para os limites de utilização.",
   "entryNotFound": "Entrada não encontrada",
   "entryNotFoundMessage": "Esta palavra-passe pode ter sido eliminada.",
   "goBack": "Voltar",
@@ -281,7 +281,7 @@
   "copyCvc": "Copiar CVC",
   "tapCardToFlip": "Toque no cartão para virar",
   "deleteCard": "Eliminar cartão?",
-  "deleteCardConfirm": "Isto remove permanentemente o cartão da sua carteira.",
+  "deleteCardConfirm": "O cartão será movido para o lixo. Os itens no lixo continuam a contar para os limites de utilização.",
   "cardNotFound": "Cartão não encontrado",
   "cardNotFoundMessage": "Este cartão pode ter sido eliminado.",
   "bank": "Banco",
@@ -315,7 +315,7 @@
   "cryptoDetails": "Detalhes da carteira",
   "copyAddress": "Copiar endereço",
   "deleteCryptoWallet": "Eliminar carteira cripto?",
-  "deleteCryptoWalletConfirm": "Isto remove permanentemente a carteira e os seus segredos do cofre.",
+  "deleteCryptoWalletConfirm": "A carteira será movida para o lixo. Os itens no lixo continuam a contar para os limites de utilização.",
   "cryptoWalletNotFound": "Carteira cripto não encontrada",
   "cryptoWalletNotFoundMessage": "Esta carteira pode ter sido eliminada.",
   "folders": "Pastas",
@@ -622,7 +622,7 @@
   "secretDetails": "Detalhes do segredo",
   "copySecret": "Copiar segredo",
   "deleteSecret": "Eliminar segredo?",
-  "deleteSecretConfirm": "Isto remove permanentemente o segredo do seu cofre.",
+  "deleteSecretConfirm": "O segredo será movido para o lixo. Os itens no lixo continuam a contar para os limites de utilização.",
   "secretNotFound": "Segredo não encontrado",
   "secretNotFoundMessage": "Este segredo pode ter sido eliminado.",
   "reverseOrderSecretsSubtitle": "Mostrar segredos em ordem inversa.",
@@ -643,7 +643,7 @@
   "secretMoved": "Segredo movido",
   "emptyDevice": "Sem segredos neste dispositivo",
   "openKeyPro": "OpenKey Pro",
-  "proSubtitle": "Desbloqueie funcionalidades premium e apoie o desenvolvimento do OpenKey.",
+  "proSubtitle": "Desbloqueie Nearby, partilha e anexos. O cofre, a exportação e a cópia continuam grátis.",
   "premiumFeatureTitle": "Funcionalidade premium",
   "premiumFeatureSubtitle": "Subscreva para desbloquear esta funcionalidade premium.",
   "premiumFeatureContent": "Esta é uma funcionalidade premium. Subscreva para aceder.",
@@ -867,5 +867,89 @@
   "invalidWebPurchaseTokenMsg": "O token de compra web é inválido.",
   "purchaseBelongsToOtherUserMsg": "Esta compra pertence a outro utilizador.",
   "expiredWebPurchaseTokenMsg": "O token de compra web expirou.",
-  "testStoreSimulatedPurchaseErrorMsg": "Erro de compra simulada da loja de teste."
+  "testStoreSimulatedPurchaseErrorMsg": "Erro de compra simulada da loja de teste.",
+  "getOfficialApp": "Get the official app",
+  "communityEdition": "Community edition",
+  "officialAppLimitBody": "A edição comunitária inclui até 50 sessões e 3 pastas, cartões, carteiras e segredos. A app oficial OpenKey mantém o cofre, a exportação e as cópias encriptadas grátis. Nearby, partilha e anexos são OpenKey Pro.",
+  "officialAppProBody": "Esta função está na app oficial OpenKey. Nearby, partilha e anexos são OpenKey Pro.",
+  "failureOfficialAppOnly": "This feature is available in the official OpenKey app.",
+  "trash": "Lixo",
+  "trashSubtitle": "Restaurar ou eliminar itens permanentemente.",
+  "trashEmpty": "O lixo está vazio",
+  "trashEmptyMessage": "Palavras-passe, cartões, carteiras e segredos eliminados aparecem aqui.",
+  "restore": "Restaurar",
+  "deleteForever": "Eliminar permanentemente",
+  "deleteForeverConfirm": "O item será eliminado permanentemente e deixará de contar para os limites de utilização.",
+  "emptyTrash": "Esvaziar lixo",
+  "emptyTrashConfirm": "Eliminar permanentemente tudo o que está no lixo? Esta ação não pode ser anulada.",
+  "trashRestored": "Restaurado do lixo",
+  "trashDeletedForever": "Eliminado permanentemente",
+  "trashEmptied": "Lixo esvaziado",
+  "trashEntries": "Palavra-passe",
+  "trashCollections": "Pasta",
+  "trashCards": "Cartão",
+  "trashCrypto": "Carteira cripto",
+  "trashSecrets": "Segredo",
+  "trashCountsTowardLimit": "Os itens no lixo continuam a contar para os limites de utilização até serem eliminados permanentemente.",
+  "unlockNearbyTitle": "Sync Nearby",
+  "unlockNearbySubtitle": "Una cofres ou envie um acesso por Wi-Fi sem servidor.",
+  "unlockSharingTitle": "Partilha e organizações",
+  "unlockSharingSubtitle": "Partilhe itens escolhidos com a família ou uma equipa no seu servidor auto-hospedado.",
+  "familyMonthly": "Família mensal",
+  "familyYearly": "Família anual",
+  "familyMonthlySubtitle": "Uma subscrição para a casa. Renovação auto, cancele quando quiser",
+  "familyYearlySubtitle": "Melhor valor familiar. Renovação auto, cancele quando quiser",
+  "familyMonthlySubscribeLabel": "Subscrever Família por {price} / mês",
+  "@familyMonthlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYearlySubscribeLabel": "Subscrever Família por {price} / ano",
+  "@familyYearlySubscribeLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "trashTabPasswords": "Palavras-passe",
+  "mcpTitle": "MCP",
+  "mcpSubtitle": "Permitir que clientes de IA guardem segredos no OpenKey sem ler os valores do cofre",
+  "mcpSheetSubtitle": "Ligue o Cursor, Claude Code, Codex ou outro cliente MCP. O OpenKey pede aprovação e nunca devolve os valores secretos ao agente.",
+  "mcpEnable": "Integrar clientes MCP",
+  "mcpEnableSubtitle": "Permitir que um servidor MCP local gira ambientes enquanto o cofre estiver desbloqueado.",
+  "mcpNeverReturnsSecrets": "As ferramentas MCP podem listar nomes de segredos e guardar valores novos. Não podem devolver os valores armazenados à IA.",
+  "mcpInstall": "Instalar",
+  "mcpConfigure": "Configuração do cliente MCP",
+  "mcpUnavailable": "Ative o MCP e desbloqueie o cofre para os clientes se ligarem.",
+  "mcpApproveConnectTitle": "Permitir acesso MCP?",
+  "mcpApproveEnvironmentTitle": "Permitir este ambiente?",
+  "mcpApproveEnvFileTitle": "Escrever um ficheiro .env local?",
+  "mcpApproveConnectBody": "Um cliente de IA quer usar o OpenKey MCP. A aprovação permite gerir ambientes até o cofre bloquear.",
+  "mcpApproveEnvironmentBody": "Permitir que o cliente MCP gira o ambiente “{name}” até o cofre bloquear?",
+  "@mcpApproveEnvironmentBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpApproveEnvFileBody": "Escrever os segredos de “{name}” em {path}? O ficheiro fica neste dispositivo. Rode qualquer segredo que estava em texto simples.",
+  "@mcpApproveEnvFileBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpClient": "Cliente",
+  "mcpSecretNames": "Nomes dos segredos",
+  "mcpApprove": "Permitir",
+  "mcpDeny": "Recusar"
 }
