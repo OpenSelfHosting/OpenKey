@@ -963,6 +963,23 @@ class VaultMetadataStore {
     return out;
   }
 
+  /// Clears vault-scoped preference keys for the active account.
+  ///
+  /// Used before importing a backup so keys absent from the backup do not
+  /// linger from the vault being replaced. Secure unlock metadata is handled
+  /// separately by the caller.
+  Future<void> clearActiveVaultPreferences() async {
+    final id = activeAccountId;
+    if (id == null) return;
+    for (final leaf in [
+      ..._vaultStringLeaves,
+      ..._vaultIntLeaves,
+      ..._vaultBoolLeaves,
+    ]) {
+      await _prefs.remove(_vkFor(id, leaf));
+    }
+  }
+
   /// Applies an unprefixed `ok_*` vault-prefs map onto the active account.
   Future<void> importActiveVaultPreferences(Map<String, dynamic> data) async {
     final id = activeAccountId;

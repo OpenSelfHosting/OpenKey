@@ -23,6 +23,21 @@ enum AppFonts {
   final String assetName;
   const AppFonts(this.assetName);
 
+  /// Package that declares the shared font families in its `pubspec.yaml`.
+  static const String packageName = 'openkey';
+
+  /// Family names for a font declared by this package, in lookup order.
+  ///
+  /// When the package is consumed as a dependency (for example the official
+  /// OpenKey_app overlay), Flutter registers its fonts under
+  /// `packages/openkey/<family>`. When this package is built directly as the
+  /// root app, Flutter registers the bare `<family>` name. Passing both lets
+  /// the engine use whichever one exists.
+  static List<String> familyCandidates(String family) => [
+    'packages/$packageName/$family',
+    family,
+  ];
+
   static AppFonts fromIndex(int? index) {
     if (index == null || index < 0 || index >= values.length) {
       return AppFonts.defaultFont;
@@ -54,12 +69,23 @@ enum AppFonts {
     AppFonts.nunito => s.nunitoFontDes,
   };
 
-  /// Resolves the effective font family for [locale].
-  /// Default font uses Noto Kufi for Arabic locales.
-  String? resolveFamily(Locale locale) {
-    if (this == AppFonts.defaultFont) {
-      return locale.languageCode == 'ar' ? 'NotoKufiArabic' : null;
-    }
-    return assetName;
+  /// Resolves the effective font family candidates for [locale].
+  ///
+  /// The first entry is the primary `fontFamily`; the remaining entries are
+  /// `fontFamilyFallback`. Returns `null` when the platform default font
+  /// should be used. Default font uses Noto Kufi for Arabic locales.
+  List<String>? resolveFamilies(Locale locale) {
+    final family = switch (this) {
+      AppFonts.defaultFont =>
+        locale.languageCode == 'ar' ? 'NotoKufiArabic' : null,
+      _ => assetName,
+    };
+    if (family == null) return null;
+    return familyCandidates(family);
   }
+
+  /// Family candidates used to preview this font in pickers, or `null` for
+  /// the default theme font.
+  List<String>? get previewFamilies =>
+      this == AppFonts.defaultFont ? null : familyCandidates(assetName);
 }

@@ -39,7 +39,9 @@ class OpenKeyApp extends StatelessWidget {
           useHighContrast: settings.useHighContrast,
         );
 
-        final fontFamily = settings.font.resolveFamily(settings.locale.locale);
+        final fontFamilies = settings.font.resolveFamilies(
+          settings.locale.locale,
+        );
 
         return MaterialApp.router(
           title: lookupAppLocalizations(settings.locale.locale).appName,
@@ -52,8 +54,11 @@ class OpenKeyApp extends StatelessWidget {
             ...AppLocalizations.localizationsDelegates,
             ...OpenKeyProduct.current.extraLocalizationDelegates,
           ],
-          theme: AppTheme.build(colorScheme: light, fontFamily: fontFamily),
-          darkTheme: AppTheme.build(colorScheme: dark, fontFamily: fontFamily),
+          theme: AppTheme.build(colorScheme: light, fontFamilies: fontFamilies),
+          darkTheme: AppTheme.build(
+            colorScheme: dark,
+            fontFamilies: fontFamilies,
+          ),
           builder: (context, child) {
             OpenKeyProduct.current.onSettingsBuilt(context);
             return AppSystemUiScope(
